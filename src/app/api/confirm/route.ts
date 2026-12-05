@@ -31,6 +31,51 @@ function welcomeEmail(guideUrl: string) {
   );
 }
 
+// A membership check prevents ordinary repeated confirmation clicks from
+// generating another owner alert. If Brevo cannot answer the lookup, allow
+// the subscription to proceed and only notify for a newly created contact.
+async function alreadyOnList(email: string, listId: number, apiKey: string): Promise<boolean | null> {
+  try {
+    const response = await fetch(`${BREVO_CONTACTS_ENDPOINT}/${encodeURIComponent(email)}?identifierType=email_id`, {
+      headers: { accept: "application/json", "api-key": apiKey },
+      cache: "no-store",
+      signal: AbortSignal.timeout(5000),
+    });
+    if (response.status === 404) return false;
+    if (!response.ok) {
+      console.warn("frozen truth: membership lookup unavailable", response.status);
+      return null;
+    }
+    const contact = await response.json();
+    return Array.isArray(contact.listIds) ? contact.listIds.includes(listId) : null;
+  } catch {
+    console.warn("frozen truth: membership lookup failed");
+    return null;
+  }
+}
+
+async function notifyOwner(apiKey: string) {
+  const recipient = process.env.FROZEN_TRUTH_NOTIFICATION_EMAIL?.trim();
+  if (!recipient) {
+    console.warn("frozen truth: owner notification recipient not configured");
+    return;
+  }
+  const sent = await sendEmail({
+    to: recipient,
+    subject: "New Frozen Truth subscriber!",
+    html: emailShell(
+      `<p style="margin:0 0 12px;color:#2563c4;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;">Subscriber alert</p>
+       <h1 style="margin:0 0 16px;font-size:25px;line-height:1.3;color:#10233f;">Your readership is growing.</h1>
+       <p style="margin:0 0 24px;font-size:16px;line-height:1.65;color:#475d78;">A reader has confirmed their subscription to Frozen Truth and has been added to your subscriber list.</p>
+       ${button("https://app.brevo.com/contact/list", "View subscribers in Brevo")}`,
+      { unsubscribe: false, publication: "frozen-truth" }
+    ),
+  }, apiKey);
+  // Notifications are best-effort; their failure must never fail a signup.
+  if (!sent.ok) console.error("frozen truth: owner notification failed", sent.status);
+  else console.info("frozen truth: owner notification sent");
+}
+
 function landing(base: string, status: string) {
   const url = new URL(base);
   if (status !== "ok") url.searchParams.set("status", status);
@@ -68,6 +113,7 @@ export async function GET(request: Request) {
   };
 
   try {
+    const previousMembership = frozenTruth ? await alreadyOnList(result.email, Number(newsletterList), apiKey) : null;
     let response = await fetch(BREVO_CONTACTS_ENDPOINT, {
       method: "POST",
       headers: {
@@ -99,7 +145,11 @@ export async function GET(request: Request) {
     }
 
     if (response.status === 201 || response.status === 204) {
-      if (frozenTruth) return landing(newsletterLanding, "confirmed");
+      if (frozenTruth) {
+        console.info("frozen truth: subscription confirmed", { listId: Number(newsletterList), previouslySubscribed: previousMembership });
+        if (previousMembership === false || (previousMembership === null && response.status === 201)) await notifyOwner(apiKey);
+        return landing(newsletterLanding, "confirmed");
+      }
       // Deliver the guide. The thank-you page promises this email, so a failure
       // here is worth logging loudly — but never worth failing the confirmation
       // over, since they are subscribed and the page offers the download too.
