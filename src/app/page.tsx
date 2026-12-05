@@ -7,7 +7,6 @@ import { Reveal, Stagger, StaggerItem, HoverLift } from "@/components/motion";
 import { BrowserFrame } from "@/components/browser-frame";
 import { PhoneShowcase } from "@/components/phone-frame";
 import { PhotoBlob } from "@/components/photo-blob";
-import { Squiggle } from "@/components/doodle";
 import { SubscribeForm } from "@/components/subscribe-form";
 import { ExecutionKitBuyLink } from "@/components/execution-kit-buy-link";
 import { cn } from "@/lib/cn";
@@ -18,7 +17,7 @@ import { AGENTS_FEATURE } from "@/content/agents";
 
 export const metadata = pageMetadata("/", {
   title: { absolute: "Mubien · clarity for what comes next" },
-  description: "Practical career support for students entering risk consulting and internal audit, alongside independent AI projects, free guides, and research by Mubien.",
+  description: "Independent research, interactive experiments and practical education on AI, risk and the future of work. Understand change, explore possibilities and prepare for what comes next.",
 });
 
 const PATHS: {
@@ -102,76 +101,57 @@ export default function Home() {
 
   return (
     <>
-      {/* Hero — friendly greeting */}
-      <Container className="pt-12 sm:pt-16">
-        <Reveal>
-          <div className="relative overflow-hidden rounded-[2rem] border border-line bg-surface px-6 py-12 sm:px-12 sm:py-16">
-            {/* Soft doodle blobs. Desktop only: they are a fixed 256px, so on a
-                narrow phone card they cover most of the corner and read as a
-                hard edged shape behind the photo rather than ambient warmth. */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 -z-0 hidden md:block"
-            >
-              <div className="glow glow-gold absolute -right-64 -top-64 h-[34rem] w-[34rem] rounded-full opacity-70" />
-              <div className="glow glow-mint absolute -bottom-52 left-[15%] h-[30rem] w-[30rem] rounded-full opacity-60" />
-            </div>
-
-            <div className="relative grid items-center gap-10 md:grid-cols-[auto_1fr] lg:grid-cols-[minmax(15rem,0.8fr)_minmax(0,1.5fr)] lg:gap-16">
-              <PhotoBlob src="/me-v9.webp" />
-
-              <div>
-                <h1 className="font-display text-4xl leading-tight text-ink sm:text-5xl">
-                  Hey, I&apos;m{" "}
-                  <span className="relative inline-block">
-                    <span className="text-accent">Mubien</span>
-                    <Squiggle className="text-accent/50" />
-                  </span>{" "}
-                  <span className="inline-block">👋</span>
-                </h1>
-                <p className="mt-6 max-w-xl text-lg leading-relaxed text-muted lg:max-w-[65ch]">
-                  I build useful tools with AI and study what happens when these
-                  systems begin to make decisions, take actions, or change the
-                  way work gets done. This is where I share the products,
-                  frameworks, and evidence behind that work.
-                </p>
-                <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted lg:max-w-[65ch]">
-                  Alongside my AI projects and research, I help students and
-                  recent graduates prepare for careers in risk consulting and
-                  internal audit.
-                </p>
-                <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted lg:max-w-[65ch]">
-                  Right now, I&apos;m deep down a research rabbit hole: how
-                  neural networks are &ldquo;grown&rdquo; through training, why
-                  their behaviour isn&apos;t coded rule by rule, and what the
-                  alignment problem and{" "}
-                  <Link
-                    href="/research/learning-and-self-improvement"
-                    className="text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
-                  >
-                    recursive self-improvement
-                  </Link>{" "}
-                  could mean for us down the line.
-                </p>
-                <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted lg:max-w-[65ch]">
-                  My aim is simple: <span className="font-medium text-ink">bring
-                  calm, clarity, and depth to the noisiest topic there is.</span>{" "}
-                  That means building things, testing the assumptions around
-                  them, and being precise about what is known and what is not.
-                </p>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <CtaLink href="/launch-review">Try the launch review</CtaLink>
-                  <CtaLink href="/careers" variant="secondary">
-                    Explore career support
-                  </CtaLink>
-                  <CtaLink href="#start-here" variant="secondary">
-                    Explore the site
-                  </CtaLink>
-                </div>
+      {/* Future Lab editorial hero */}
+      <Container className="pt-8 sm:pt-12">
+        <section className="relative isolate overflow-hidden rounded-[2rem] border border-blue-900 bg-[#081a35] px-6 py-12 text-white sm:px-12 sm:py-16 lg:px-16">
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#24589c_0%,transparent_65%)]" />
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-[0.09] [background-image:linear-gradient(#93c5fd_1px,transparent_1px),linear-gradient(90deg,#93c5fd_1px,transparent_1px)] [background-size:44px_44px]" />
+          <div className="grid items-center gap-10 lg:grid-cols-[1.35fr_0.65fr]">
+            <div>
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-blue-200"><span className="h-2 w-2 rounded-full bg-[#f28b54]" /> Clarity for what comes next</p>
+              <h1 className="font-display mt-6 max-w-[16ch] text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
+                The world is changing. <span className="text-blue-300">Understand it. Explore it. Prepare for it.</span>
+              </h1>
+              <p className="mt-6 max-w-xl text-lg leading-relaxed text-blue-100/90">
+                Independent research, interactive experiments and practical education at the intersection of technology, risk and the future of work.
+              </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link href="/lab" className="rounded-full bg-blue-200 px-6 py-3 font-semibold text-[#081a35] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Explore the Future Lab →</Link>
+                <Link href="/briefing" className="rounded-full border border-blue-300/60 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10">Read the briefing</Link>
               </div>
             </div>
+            <div className="rounded-2xl border border-blue-300/25 bg-white/5 p-6 sm:p-8">
+              <div className="mx-auto max-w-44"><PhotoBlob src="/me-v9.webp" /></div>
+              <p className="mt-5 font-display text-xl font-semibold">Mubien Ahsan</p>
+              <p className="mt-2 text-sm leading-relaxed text-blue-100/85">A risk professional and independent builder exploring what emerging technology means for people, organizations and society.</p>
+              <Link href="/about" className="mt-4 inline-block text-sm font-medium text-blue-200 underline underline-offset-4">About my work →</Link>
+            </div>
           </div>
-        </Reveal>
+          <div className="mt-10 border-t border-blue-300/25 pt-5 text-xs font-medium uppercase tracking-[0.18em] text-blue-200">Understand · Experience · Adapt</div>
+        </section>
+      </Container>
+
+      <Container className="pt-10 sm:pt-14">
+        <section className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+          <Link href="/lab#career-scenario" className="group rounded-3xl border border-blue-200 bg-surface p-7 transition-colors hover:border-accent sm:p-10">
+            <Eyebrow tone="accent">Future Lab / Experiment 001</Eyebrow>
+            <h2 className="font-display mt-4 text-3xl leading-tight text-ink sm:text-4xl">Your profession in 2030</h2>
+            <p className="mt-4 text-lg leading-relaxed text-muted">Change the assumptions. Explore how AI could transform the tasks you do, and identify skills worth developing today.</p>
+            <div aria-hidden className="mt-6 space-y-3 rounded-xl bg-paper p-5">
+              {[["Routine work", "w-4/5"], ["Analysis", "w-3/5"], ["Judgment", "w-2/5"], ["Relationships", "w-1/5"]].map(([label, width]) => (
+                <div key={label} className="grid grid-cols-[7rem_1fr] items-center gap-3 text-xs text-muted"><span>{label}</span><div className="h-2 overflow-hidden rounded-full bg-blue-100"><div className={cn("h-full rounded-full bg-accent", width)} /></div></div>
+              ))}
+            </div>
+            <span className="mt-5 inline-block text-sm font-semibold text-accent">Run the experiment →</span>
+          </Link>
+          <Link href="/briefing" className="group flex flex-col justify-between rounded-3xl border border-blue-200 bg-accent-soft p-7 transition-colors hover:border-accent sm:p-10">
+            <div><Eyebrow tone="accent">The Briefing / Issue 001</Eyebrow>
+              <h2 className="font-display mt-4 text-3xl leading-tight text-ink">When intelligence becomes cheaper, what becomes valuable?</h2>
+              <p className="mt-4 leading-relaxed text-muted">A way to think about automation, trust and the changing value of human judgment.</p>
+            </div>
+            <span className="mt-8 text-sm font-semibold text-accent">Read the first issue →</span>
+          </Link>
+        </section>
       </Container>
 
       {/* Free guide — email capture */}
@@ -214,11 +194,10 @@ export default function Home() {
         <Reveal className="mb-8 text-center">
           <Eyebrow tone="flame">Start here</Eyebrow>
           <h2 className="font-display mt-3 text-3xl tracking-tight text-ink sm:text-4xl">
-            Choose where you want to begin
+            Explore the platform
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-lg leading-relaxed text-muted">
-            Pick the path that
-            best matches what brought you here.
+            Explore research, tools, courses and career support at your own pace.
           </p>
         </Reveal>
         <Stagger className="grid gap-4 sm:grid-cols-2 [&>div:first-child]:sm:col-span-2" gap={0.08} inView>
