@@ -27,9 +27,9 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/85 backdrop-blur-md">
       <Container className="flex h-16 items-center justify-between">
         <Link href="/" aria-label="Mubien home" className="group flex items-center gap-2.5">
-          <LogoMark className="h-7 w-7 text-accent transition-colors group-hover:text-accent-strong" />
+          <LogoMark className="h-7 w-7 text-[#c45529] transition-colors group-hover:text-[#a5411d]" />
           <span className="font-display text-lg font-semibold tracking-tight text-ink">
-            Mubien
+            mubienahsan<span className="text-[#c45529]">.com</span>
           </span>
           <span aria-hidden className="h-4 w-px bg-line" />
           <span className="max-w-28 text-[0.68rem] leading-[1.15] text-muted sm:max-w-none sm:text-xs">
@@ -37,7 +37,7 @@ export function SiteHeader() {
           </span>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 xl:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -45,7 +45,7 @@ export function SiteHeader() {
               title={link.summary}
               aria-current={isActive(link) ? "page" : undefined}
               className={cn(
-                "rounded-full px-3.5 py-1.5 text-sm transition-colors",
+                "rounded-full px-2.5 py-1.5 text-sm transition-colors",
                 isActive(link)
                   ? "bg-accent-soft text-accent-strong"
                   : "text-muted hover:text-ink"
@@ -62,7 +62,7 @@ export function SiteHeader() {
           aria-expanded={open}
           aria-controls="mobile-navigation"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink hover:bg-sunken lg:hidden"
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full text-ink hover:bg-sunken xl:hidden"
         >
           <svg
             width="20"
@@ -90,7 +90,7 @@ export function SiteHeader() {
       </Container>
 
       {open && (
-        <div className="border-t border-line bg-paper lg:hidden">
+        <div className="border-t border-line bg-paper xl:hidden">
           <nav id="mobile-navigation" aria-label="Mobile navigation">
             <Container className="flex flex-col py-2">
               {NAV_LINKS.map((link) => (
