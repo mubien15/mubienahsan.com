@@ -6,7 +6,6 @@ import { CtaLink, Eyebrow, Pill, type Tone } from "@/components/ui";
 import { Reveal, Stagger, StaggerItem, HoverLift } from "@/components/motion";
 import { BrowserFrame } from "@/components/browser-frame";
 import { PhoneShowcase } from "@/components/phone-frame";
-import { PhotoBlob } from "@/components/photo-blob";
 import { SubscribeForm } from "@/components/subscribe-form";
 import { ExecutionKitBuyLink } from "@/components/execution-kit-buy-link";
 import { cn } from "@/lib/cn";
@@ -121,7 +120,7 @@ export default function Home() {
               </div>
             </div>
             <div className="rounded-2xl border border-blue-300/25 bg-white/5 p-6 sm:p-8">
-              <div className="mx-auto max-w-44"><PhotoBlob src="/me-v9.webp" /></div>
+              <div className="relative mx-auto aspect-square w-36 overflow-hidden rounded-full border border-blue-300/40 bg-[#b8d6f6] sm:w-44"><Image src="/me-v9.webp" alt="Mubien Ahsan" fill sizes="176px" className="object-contain object-bottom" /></div>
               <p className="mt-5 font-display text-xl font-semibold">Mubien Ahsan</p>
               <p className="mt-2 text-sm leading-relaxed text-blue-100/85">A risk professional and independent builder exploring what emerging technology means for people, organizations and society.</p>
               <Link href="/about" className="mt-4 inline-block text-sm font-medium text-blue-200 underline underline-offset-4">About my work →</Link>
