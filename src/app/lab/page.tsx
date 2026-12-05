@@ -20,12 +20,13 @@ export default function FutureLab() {
       <section id="career-scenario" className="mt-12 scroll-mt-24">
         <p className="text-xs font-semibold uppercase tracking-widest text-accent">Experiment 001 / Future of work</p>
         <h2 className="font-display mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Your profession in 2030</h2>
-        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">Jobs are bundles of tasks. Some are easier to delegate to AI than others. This experiment helps you think through what could change, and what you might do about it.</p>
+        <p className="mt-4 max-w-3xl text-lg leading-relaxed text-muted">Explore how AI could reshape 22 occupational groups, from finance and technology to healthcare, education, skilled trades and service work. Compare research-based exposure estimates, change your 2030 adoption assumptions and discover practical ways to prepare.</p>
         <div className="mt-8"><CareerScenario /></div>
         <div className="mt-6 rounded-xl border border-line bg-surface p-6 text-sm leading-relaxed text-muted">
           <h3 className="font-semibold text-ink">How to interpret the experiment</h3>
-          <p className="mt-2">The values are deliberately hypothetical. Each adoption scenario applies the same four illustrative exposure scores to task categories ordered from routine execution to relationship-oriented work. They are not derived from labor-market data, do not predict job losses, and do not measure your personal risk. Your AI experience changes the suggested preparation strategy, not the task scores. Real outcomes depend on regulation, organizational decisions, technical capability and the nature of your role.</p>
-          <p className="mt-3">Use this as a conversation starter: which parts of your work require accountable judgment, which can be delegated, and what evidence would change your assessment?</p>
+          <p className="mt-2">The historical baseline is an approximate visual transcription of Figure 2 in the March 5, 2026 paper by Maxim Massenkoff and Peter McCrory at Anthropic, rounded to five percentage points except for figures explicitly stated in the paper. The underlying study combines US O*NET occupations, theoretical LLM task exposure and Claude usage data. Observed exposure is a weighted measure of qualifying professional usage, not a survey of all employers or AI products. The 2030 scenario adds a user-selected fraction of the gap between observed and theoretical coverage to the observed baseline. It holds the theoretical frontier fixed; it is illustrative, not a forecast.</p>
+          <p className="mt-3">Exposure is not a probability of job loss, and low LLM exposure does not mean protection from robotics or other automation. Category averages are not personal risk scores. Task examples and preparation suggestions are editorial, not findings of the study.</p>
+          <p className="mt-3"><a href="https://www.anthropic.com/research/labor-market-impacts" target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline underline-offset-4">Source: Labor market impacts of AI — Figure 2 (March 2026) ↗</a></p>
         </div>
       </section>
       <section className="mt-14">

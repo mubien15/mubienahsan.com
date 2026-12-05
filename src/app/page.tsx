@@ -86,12 +86,8 @@ export default function Home() {
           <Link href="/lab#career-scenario" className="group rounded-3xl border border-blue-200 bg-surface p-7 transition-colors hover:border-accent sm:p-10">
             <Eyebrow tone="accent">Future Lab / Experiment 001</Eyebrow>
             <h2 className="font-display mt-4 text-3xl leading-tight text-ink sm:text-4xl">Your profession in 2030</h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted">Change the assumptions. Explore how AI could transform the tasks you do, and identify skills worth developing today.</p>
-            <div aria-hidden className="mt-6 space-y-3 rounded-xl bg-paper p-5">
-              {[["Routine work", "w-4/5"], ["Analysis", "w-3/5"], ["Judgment", "w-2/5"], ["Relationships", "w-1/5"]].map(([label, width]) => (
-                <div key={label} className="grid grid-cols-[7rem_1fr] items-center gap-3 text-xs text-muted"><span>{label}</span><div className="h-2 overflow-hidden rounded-full bg-blue-100"><div className={cn("h-full rounded-full bg-accent", width)} /></div></div>
-              ))}
-            </div>
+            <p className="mt-4 text-lg leading-relaxed text-muted">Explore 22 occupational groups, compare AI capability with observed exposure, and test your own 2030 adoption scenario.</p>
+            <div className="mt-6 grid grid-cols-2 gap-3 rounded-xl bg-paper p-4"><div><p className="font-display text-3xl font-semibold text-accent">22</p><p className="mt-1 text-xs text-muted">Occupational groups</p></div><div><p className="font-display text-3xl font-semibold text-accent">2030</p><p className="mt-1 text-xs text-muted">Interactive scenarios</p></div></div>
             <span className="mt-5 inline-block text-sm font-semibold text-accent">Run the experiment →</span>
           </Link>
           <Link href="/briefing" className="group flex flex-col justify-between rounded-3xl border border-blue-200 bg-accent-soft p-7 transition-colors hover:border-accent sm:p-10">
