@@ -2,50 +2,50 @@
 
 /*
   mubienahsan.com identity
-  Warm cream base with a friendly orange accent and a vibrant category palette.
+  Cool blue editorial palette, with distinct category colors and warm brand details.
   Figtree (bold display) + Geist (sans body) + Geist Mono.
   Category colors: mint / flame / grape / gold.
   Light theme only, on purpose: no dark mode, so every visitor sees the same thing.
 */
 
 :root {
-  /* One theme for everybody: the warm light one. This also stops browsers from
+  /* One theme for everybody: the cool light one. This also stops browsers from
      auto darkening the page or drawing dark scrollbars and form controls. */
   color-scheme: light;
 
-  --paper: #f9f1e4; /* warm cream */
-  --surface: #fffdf7;
-  --surface-sunken: #f0e6d3;
-  --ink: #241a10; /* warm near-black */
-  --muted: #6f6350;
-  --line: #eaddc6;
+  --paper: #edf4fc; /* ice blue */
+  --surface: #ffffff;
+  --surface-sunken: #dce8f7;
+  --ink: #10233f; /* deep navy */
+  --muted: #475d78;
+  --line: #d2e0f0;
 
-  /* Brand / primary accent (friendly orange) */
-  --accent: #ee6a3a;
-  --accent-strong: #d5561f;
-  --accent-soft: #fbe4d5;
+  /* Brand / primary interaction accent (blue) */
+  --accent: #2563c4;
+  --accent-strong: #174a9c;
+  --accent-soft: #e0edff;
 
   /* Category colors — warm & friendly */
   --mint: #08756d; /* teal */
   --mint-soft: #cdece8;
   --flame: #c44229; /* coral */
   --flame-soft: #fde0d5;
-  --grape: #5759d5; /* friendly blue-violet */
-  --grape-soft: #e6e5fd;
+  --grape: #345eb8; /* friendly blue-violet */
+  --grape-soft: #e3ecff;
   --gold: #8c6400; /* warm yellow */
   --gold-soft: #faeac0;
 
   /* Bright brand colours remain available for decoration. The darker tokens
      above keep small text and buttons readable against light backgrounds. */
-  --accent-bright: #ee6a3a;
+  --accent-bright: #2563c4;
   --mint-bright: #10a396;
   --flame-bright: #f2603f;
-  --grape-bright: #6a6cf2;
+  --grape-bright: #6296e7;
   --gold-bright: #e9a80c;
 
   /* RGB triplets let ambient gradients vary alpha. */
-  --gold-rgb: 233 168 12;
-  --mint-rgb: 16 163 150;
+  --gold-rgb: 100 158 236;
+  --mint-rgb: 120 186 231;
 }
 
 @theme inline {
