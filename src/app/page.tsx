@@ -19,63 +19,12 @@ export const metadata = pageMetadata("/", {
   description: "Independent research, interactive experiments and practical education on AI, risk and the future of work. Understand change, explore possibilities and prepare for what comes next.",
 });
 
-const PATHS: {
-  emoji: string;
-  title: string;
-  body: string;
-  href: string;
-  tone: Tone;
-}[] = [
-  {
-    emoji: "🎓",
-    title: "Preparing for your first role?",
-    body: "Understand risk consulting and internal audit, practise a realistic assignment, and prepare to explain your experience in an interview.",
-    href: "/careers",
-    tone: "accent",
-  },
-  {
-    emoji: "🛠️",
-    title: "See what I have built",
-    body: "Working AI products and case studies showing the problem, decisions, evidence, limitations, and next tests.",
-    href: "/projects",
-    tone: "flame",
-  },
-  {
-    emoji: "🧭",
-    title: "Explore the research",
-    body: "Frameworks and explainers on autonomy, oversight, alignment, agent permissions, and how AI systems change.",
-    href: "/research",
-    tone: "grape",
-  },
-  {
-    emoji: "🧑‍💻",
-    title: "Learn to use and build with AI",
-    body: "Free guides for working with AI deliberately, judging its output, and turning an idea into something useful.",
-    href: "/courses",
-    tone: "mint",
-  },
-  {
-    emoji: "👋",
-    title: "Get to know me",
-    body: "My story, how I approach difficult AI questions, the contribution I try to make, and how to reach me.",
-    href: "/about",
-    tone: "gold",
-  },
-];
-
 const TONE_BAR: Record<Tone, string> = {
   accent: "before:bg-accent",
   mint: "before:bg-mint",
   flame: "before:bg-flame",
   grape: "before:bg-grape",
   gold: "before:bg-gold",
-};
-const TONE_SOFT_BG: Record<Tone, string> = {
-  accent: "bg-accent-soft",
-  mint: "bg-mint-soft",
-  flame: "bg-flame-soft",
-  grape: "bg-grape-soft",
-  gold: "bg-gold-soft",
 };
 const TONE_TXT: Record<Tone, string> = {
   accent: "text-accent",
@@ -133,7 +82,7 @@ export default function Home() {
       </Container>
 
       <Container className="pt-10 sm:pt-14">
-        <section className="grid gap-5 lg:grid-cols-[1.2fr_0.8fr]">
+        <section id="start-here" className="grid scroll-mt-24 gap-5 lg:grid-cols-[1.2fr_0.8fr]">
           <Link href="/lab#career-scenario" className="group rounded-3xl border border-blue-200 bg-surface p-7 transition-colors hover:border-accent sm:p-10">
             <Eyebrow tone="accent">Future Lab / Experiment 001</Eyebrow>
             <h2 className="font-display mt-4 text-3xl leading-tight text-ink sm:text-4xl">Your profession in 2030</h2>
@@ -188,85 +137,6 @@ export default function Home() {
           </div>
         </Reveal>
       </Container>
-
-      {/* First-visit overview */}
-      <section id="start-here" className="scroll-mt-24">
-      <Container className="py-14 sm:py-16">
-        <Reveal className="mb-8 text-center">
-          <Eyebrow tone="flame">Start here</Eyebrow>
-          <h2 className="font-display mt-3 text-3xl tracking-tight text-ink sm:text-4xl">
-            Explore the platform
-          </h2>
-          <p className="mx-auto mt-3 max-w-2xl text-lg leading-relaxed text-muted">
-            Explore research, tools, courses and career support at your own pace.
-          </p>
-        </Reveal>
-        <Stagger className="grid gap-4 sm:grid-cols-2 [&>div:first-child]:sm:col-span-2" gap={0.08} inView>
-          {PATHS.map((path) => (
-            <StaggerItem key={path.href}>
-              <HoverLift className="h-full">
-                <Link
-                  href={path.href}
-                  className={cn(
-                    "group relative flex h-full items-start gap-4 overflow-hidden rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-transparent",
-                    "before:absolute before:inset-y-0 before:left-0 before:w-1.5 before:content-['']",
-                    TONE_BAR[path.tone]
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "flex h-12 w-12 shrink-0 items-center justify-center rounded-full text-2xl",
-                      TONE_SOFT_BG[path.tone]
-                    )}
-                  >
-                    {path.emoji}
-                  </span>
-                  <span className="flex-1">
-                    <span className="font-display block text-xl text-ink">
-                      {path.title}
-                    </span>
-                    <span className="prose-scale-sm mt-1.5 block leading-relaxed text-ink/85">
-                      {path.body}
-                    </span>
-                    <span
-                      className={cn(
-                        "mt-3 inline-block text-sm font-medium transition-transform group-hover:translate-x-1",
-                        TONE_TXT[path.tone]
-                      )}
-                    >
-                      Open this section →
-                    </span>
-                  </span>
-                </Link>
-              </HoverLift>
-            </StaggerItem>
-          ))}
-        </Stagger>
-        <Reveal className="mt-4 sm:mx-auto sm:w-[calc(50%_-_0.5rem)]">
-          <HoverLift className="h-full">
-            <Link
-              href="/library"
-              className="group relative flex min-h-44 items-start gap-4 overflow-hidden rounded-2xl border border-line bg-surface p-6 transition-colors before:absolute before:inset-y-0 before:left-0 before:w-1.5 before:bg-accent before:content-[''] hover:border-transparent"
-            >
-              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-accent-soft text-2xl">
-                📚
-              </span>
-              <span className="flex min-h-32 flex-1 flex-col">
-                <span className="font-display block text-xl text-ink">
-                  Follow the source trail
-                </span>
-                <span className="prose-scale-sm mt-1.5 block leading-relaxed text-ink/85">
-                  The books, standards, courses, and essays that have changed or sharpened my thinking.
-                </span>
-                <span className="mt-auto pt-3 text-sm font-medium text-accent transition-transform group-hover:translate-x-1">
-                  Open the library →
-                </span>
-              </span>
-            </Link>
-          </HoverLift>
-        </Reveal>
-      </Container>
-      </section>
 
       {/* Flagship research */}
       <Container className="pb-16 pt-10 sm:pb-20 sm:pt-12">

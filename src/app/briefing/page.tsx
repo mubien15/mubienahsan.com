@@ -4,7 +4,7 @@ import { pageMetadata } from "@/lib/metadata";
 import { SubscribeForm } from "@/components/subscribe-form";
 
 export const metadata = pageMetadata("/briefing", {
-  title: "The Briefing",
+  title: "Insights",
   description: "Independent perspectives on technology, risk, society and the future of work, with practical implications and interactive experiments.",
 });
 
@@ -13,10 +13,11 @@ export default function Briefing() {
     <Container className="py-10 sm:py-16">
       <section className="rounded-3xl bg-[#081a35] p-7 text-white sm:p-12">
         <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-200">Perspective / Implications / Action</p>
-        <h1 className="font-display mt-4 text-5xl font-semibold tracking-tight sm:text-7xl">The Briefing<span className="text-[#f28b54]">.</span></h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-blue-100">A space to connect the dots between technology, risk and the future of work. Less noise, more context, and practical questions worth asking.</p>
+        <h1 className="font-display mt-4 text-5xl font-semibold tracking-tight sm:text-7xl">Insights<span className="text-[#f28b54]">.</span></h1>
+        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-blue-100">Briefings, independent research and carefully selected reading on technology, risk and the future of work. Less noise, more context.</p>
       </section>
-      <article className="mx-auto mt-12 max-w-3xl">
+      <nav aria-label="Insights topics" className="mt-5 flex flex-wrap gap-3"><Link href="#briefing" className="rounded-full bg-accent-soft px-4 py-2 text-sm font-semibold text-accent-strong">The Briefing</Link><Link href="/research" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Research →</Link><Link href="/library" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Library →</Link></nav>
+      <article id="briefing" className="mx-auto mt-12 max-w-3xl scroll-mt-24">
         <p className="text-xs font-semibold uppercase tracking-widest text-accent">Issue 001 / Founding perspective / December 2026</p>
         <h2 className="font-display mt-4 text-4xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl">When intelligence becomes cheaper, what becomes valuable?</h2>
         <p className="mt-5 text-xl leading-relaxed text-muted">A thought experiment about the economics of AI, the value of human judgment, and how to prepare for uncertainty.</p>

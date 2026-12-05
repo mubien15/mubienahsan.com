@@ -16,6 +16,7 @@ export default function FutureLab() {
         <h1 className="font-display mt-4 text-5xl font-semibold tracking-tight sm:text-7xl">The Future Lab<span className="text-[#f28b54]">.</span></h1>
         <p className="mt-5 max-w-2xl text-lg leading-relaxed text-blue-100">A place to test ideas about a changing world. Instead of simply reading about possible futures, change the assumptions and explore the consequences yourself.</p>
       </section>
+      <nav aria-label="Future Lab topics" className="mt-5 flex flex-wrap gap-3"><Link href="#career-scenario" className="rounded-full bg-accent-soft px-4 py-2 text-sm font-semibold text-accent-strong">Experiments</Link><Link href="/projects" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Projects &amp; tools →</Link></nav>
       <section id="career-scenario" className="mt-12 scroll-mt-24">
         <p className="text-xs font-semibold uppercase tracking-widest text-accent">Experiment 001 / Future of work</p>
         <h2 className="font-display mt-3 text-4xl font-semibold tracking-tight text-ink sm:text-5xl">Your profession in 2030</h2>

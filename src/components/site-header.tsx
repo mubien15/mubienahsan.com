@@ -31,13 +31,13 @@ export function SiteHeader() {
           <span className="font-display text-lg font-semibold tracking-tight text-ink">
             mubienahsan<span className="text-[#c45529]">.com</span>
           </span>
-          <span aria-hidden className="hidden h-4 w-px bg-line sm:block xl:hidden 2xl:block" />
-          <span className="hidden max-w-28 text-[0.68rem] leading-[1.15] text-muted sm:block sm:max-w-none sm:text-xs xl:hidden 2xl:block">
+          <span aria-hidden className="hidden h-4 w-px bg-line sm:block lg:hidden xl:block" />
+          <span className="hidden max-w-28 text-[0.68rem] leading-[1.15] text-muted sm:block sm:max-w-none sm:text-xs lg:hidden xl:block">
             clarity for what comes next
           </span>
         </Link>
 
-        <nav aria-label="Primary navigation" className="hidden items-center gap-1 xl:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-1 lg:flex">
           {NAV_LINKS.map((link) => (
             <Link
               key={link.href}
@@ -62,7 +62,7 @@ export function SiteHeader() {
           aria-expanded={open}
           aria-controls="mobile-navigation"
           onClick={() => setOpen((v) => !v)}
-          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink hover:bg-sunken xl:hidden"
+          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-ink hover:bg-sunken lg:hidden"
         >
           <svg
             width="20"
@@ -90,9 +90,9 @@ export function SiteHeader() {
       </Container>
 
       {open && (
-        <div className="border-t border-line bg-paper xl:hidden">
+        <div className="border-t border-line bg-paper lg:hidden">
           <nav id="mobile-navigation" aria-label="Mobile navigation">
-            <Container className="flex flex-col py-2">
+            <Container className="flex flex-col gap-1 py-3">
               {NAV_LINKS.map((link) => (
                 <Link
                   key={link.href}
@@ -100,13 +100,13 @@ export function SiteHeader() {
                   aria-current={isActive(link) ? "page" : undefined}
                   onClick={() => setOpen(false)}
                   className={cn(
-                    "rounded-xl px-3 py-3",
+                    "rounded-xl px-3 py-2.5",
                     isActive(link)
                       ? "bg-accent-soft/70 text-accent-strong"
                       : "text-ink hover:bg-sunken"
                   )}
                 >
-                  <span className="block text-base font-medium">{link.label}</span>
+                  <span className="block text-base font-semibold">{link.label}</span>
                   <span
                     className={cn(
                       "mt-0.5 block text-xs leading-5",

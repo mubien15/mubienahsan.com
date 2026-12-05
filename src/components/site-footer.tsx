@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Container } from "@/components/container";
 import { LogoMark } from "@/components/logo-mark";
-import { NAV_LINKS, SOCIAL_LINKS } from "@/lib/nav";
+import { NAV_LINKS, SECONDARY_LINKS, SOCIAL_LINKS } from "@/lib/nav";
 import { SubscribeLink } from "@/components/subscribe-link";
 
 export function SiteFooter() {
@@ -34,7 +34,7 @@ export function SiteFooter() {
             <span className="mb-1 text-xs font-medium uppercase tracking-wider text-muted">
               Explore
             </span>
-            {NAV_LINKS.map((link) => (
+            {[...NAV_LINKS, ...SECONDARY_LINKS].map((link) => (
               <Link
                 key={link.href}
                 href={link.href}

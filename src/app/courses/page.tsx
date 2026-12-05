@@ -38,6 +38,8 @@ export default function CoursesPage() {
         needs a human decision.
       </PageIntro>
 
+      <nav aria-label="Learning topics" className="mt-5 flex flex-wrap gap-3"><Link href="#guides" className="rounded-full bg-accent-soft px-4 py-2 text-sm font-semibold text-accent-strong">AI courses</Link><Link href="/careers" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Career support →</Link></nav>
+
       {/* Optional finder. The full list below is never gated behind it. */}
       <div className="mt-12">
         <Suspense fallback={<CourseQuizFallback />}>
@@ -45,7 +47,7 @@ export default function CoursesPage() {
         </Suspense>
       </div>
 
-      <h2 className="font-display mt-14 text-2xl tracking-tight text-ink">
+      <h2 id="guides" className="font-display mt-14 scroll-mt-24 text-2xl tracking-tight text-ink">
         All practical guides
       </h2>
 
