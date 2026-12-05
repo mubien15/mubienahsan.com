@@ -76,7 +76,7 @@ export async function GET(req: NextRequest) {
       const c = await getCampaign(Number(id));
       return json({ campaign: { ...summary(c), html: c.htmlContent ?? "" } });
     }
-    const [list, report] = await Promise.all([brevo("/contacts/lists/" + listId()), brevo("/emailCampaigns?limit=100&offset=0&sort=desc&excludeHtmlContent=true")]);
+    const [list, report] = await Promise.all([brevo("/contacts/lists/" + listId()), brevo("/emailCampaigns?limit=100&offset=0&sort=desc&excludeHtmlContent=true&statistics=globalStats")]);
     const campaigns: Campaign[] = Array.isArray(report.campaigns) ? report.campaigns : [];
     return json({ list: { id: listId(), name: list.name, contacts: list.uniqueSubscribers ?? list.totalSubscribers ?? null, blacklisted: list.totalBlacklisted ?? null }, campaigns: campaigns.filter(owned).map(summary), truncated: Number(report.count ?? 0) > 100 });
   } catch (e) { return errorResponse(e); }
