@@ -40,7 +40,7 @@ export default function FutureLab() {
           ].map(([href, title, description]) => <Link key={href} href={href} className="rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent"><h3 className="font-display text-xl font-semibold text-ink">{title}</h3><p className="mt-2 leading-relaxed text-muted">{description}</p><span className="mt-4 inline-block text-sm font-medium text-accent">Explore →</span></Link>)}
         </div>
       </section>
-      <div className="mt-10 flex flex-wrap gap-5 text-sm font-medium text-accent"><Link href="/briefing">Read the briefing →</Link><Link href="/research">Explore the research →</Link><Link href="/courses">Build your AI skills →</Link></div>
+      <div className="mt-10 flex flex-wrap gap-5 text-sm font-medium text-accent"><Link href="/frozentruth">Read Frozen Truth →</Link><Link href="/research">Explore the research →</Link><Link href="/courses">Build your AI skills →</Link></div>
     </Container>
   );
 }

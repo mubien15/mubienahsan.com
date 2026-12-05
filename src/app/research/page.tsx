@@ -27,7 +27,7 @@ export default function ResearchPage() {
         explore those questions in more depth.
       </PageIntro>
 
-      <nav aria-label="Insights topics" className="mt-5 flex flex-wrap gap-3"><Link href="/briefing" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">← Insights &amp; briefing</Link><Link href="/library" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Library →</Link></nav>
+      <nav aria-label="Insights topics" className="mt-5 flex flex-wrap gap-3"><Link href="/frozentruth" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">← Insights &amp; Frozen Truth</Link><Link href="/library" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Library →</Link></nav>
 
       <div className="mt-12 space-y-6 prose-scale text-[1.05rem] leading-8 text-ink/85">
         <Reveal>

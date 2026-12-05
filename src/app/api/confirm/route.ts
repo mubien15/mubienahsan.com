@@ -55,9 +55,14 @@ export async function GET(request: Request) {
     return landing(redirectBase, result.reason === "expired" ? "expired" : "invalid");
   }
 
+  const frozenTruth = result.source === "frozen-truth";
+  const newsletterList = process.env.BREVO_FROZEN_TRUTH_LIST_ID;
+  const newsletterLanding = new URL("/frozentruth#subscribe", redirectBase).toString();
+  const successLanding = frozenTruth ? newsletterLanding : redirectBase;
+  if (frozenTruth && (!newsletterList || !Number.isInteger(Number(newsletterList)) || Number(newsletterList) <= 0 || Number(newsletterList) === Number(listId))) return landing(newsletterLanding, "failed");
   const body: Record<string, unknown> = {
     email: result.email,
-    listIds: [Number(listId)],
+    listIds: [Number(frozenTruth ? newsletterList : listId)],
     updateEnabled: true,
     attributes: { SIGNUP_SOURCE: result.source },
   };
@@ -94,6 +99,7 @@ export async function GET(request: Request) {
     }
 
     if (response.status === 201 || response.status === 204) {
+      if (frozenTruth) return landing(newsletterLanding, "confirmed");
       // Deliver the guide. The thank-you page promises this email, so a failure
       // here is worth logging loudly — but never worth failing the confirmation
       // over, since they are subscribed and the page offers the download too.
@@ -117,12 +123,12 @@ export async function GET(request: Request) {
 
     // Already on the list — they clicked twice, or re-subscribed. That is a
     // success from their point of view.
-    if (data?.code === "duplicate_parameter") return landing(redirectBase, "ok");
+    if (data?.code === "duplicate_parameter") return landing(successLanding, frozenTruth ? "failed" : "ok");
 
     console.error("confirm: brevo rejected request", response.status, data);
-    return landing(redirectBase, "failed");
+    return landing(successLanding, "failed");
   } catch (error) {
     console.error("confirm: request failed", error);
-    return landing(redirectBase, "failed");
+    return landing(successLanding, "failed");
   }
 }

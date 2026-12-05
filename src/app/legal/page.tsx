@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata("/legal", {
     "How this site handles newsletter and purchase information, the terms for digital products, which privacy laws may apply, and the limits of the material published here.",
 });
 
-const UPDATED = "24 November 2026";
+const UPDATED = "5 December 2026";
 const EMAIL = "hello@mubienahsan.com";
 
 /** Small helper so every section on this page looks the same. */
@@ -212,7 +212,7 @@ export default function LegalPage() {
 
         <Section id="mail" title="The newsletter">
           <p>
-            There is now a newsletter. You are only on it if you asked to be,
+            Frozen Truth by Mubien Ahsan is a separate editorial newsletter. I keep its subscriber list separate from the First Build guide and its related updates. You are only on a list if you asked to be,
             twice: once by entering your address, and once by clicking the
             confirmation link I email you. Until you click that link nothing is
             stored, which is what Canada&apos;s anti spam legislation means by

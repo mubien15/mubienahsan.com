@@ -29,7 +29,8 @@ const ok = () => NextResponse.json({ success: true });
 const fail = (error: string, status: number) =>
   NextResponse.json({ success: false, error }, { status });
 
-function confirmationEmail(confirmUrl: string) {
+function confirmationEmail(confirmUrl: string, frozenTruth: boolean) {
+  if (frozenTruth) return emailShell(`<h1 style="margin:0 0 16px;font-size:24px;color:#081a35;">Confirm your subscription to Frozen Truth</h1><p style="font-size:16px;line-height:1.6;color:#475d78;">You requested new editions of Frozen Truth by Mubien Ahsan. Click below to confirm your subscription. You can unsubscribe anytime.</p>${button(confirmUrl, "Confirm subscription")}<p style="font-size:14px;color:#475d78;">If you did not request this, ignore this email. The link expires in 48 hours.</p><p style="font-size:14px;color:#475d78;">— Mubien</p>`, { unsubscribe: false });
   // No unsubscribe footer: nobody is subscribed yet, and this is the message
   // asking whether they want to be.
   return emailShell(
@@ -62,6 +63,7 @@ export async function POST(request: Request) {
   const source = String(payload.source ?? "unknown").slice(0, 40);
   if (!EMAIL_RE.test(email)) return fail("Please enter a valid email address.", 400);
 
+  const frozenTruth = source === "frozen-truth";
   const apiKey = process.env.BREVO_API_KEY;
   const redirectBase = process.env.CONFIRM_REDIRECT_URL;
   if (!apiKey || !redirectBase || !process.env.BREVO_LIST_ID) {
@@ -69,14 +71,16 @@ export async function POST(request: Request) {
     return fail("Signup is temporarily unavailable.", 500);
   }
 
+  const newsletterList = process.env.BREVO_FROZEN_TRUTH_LIST_ID;
+  if (frozenTruth && (!newsletterList || !Number.isInteger(Number(newsletterList)) || Number(newsletterList) <= 0 || Number(newsletterList) === Number(process.env.BREVO_LIST_ID))) return fail("Frozen Truth email signup is not available yet. Please check back soon.", 503);
   const token = createToken(email, source, apiKey);
   const confirmUrl = `${new URL(redirectBase).origin}/api/confirm?token=${encodeURIComponent(token)}`;
 
   const sent = await sendEmail(
     {
       to: email,
-      subject: "Confirm your email — The First Build",
-      html: confirmationEmail(confirmUrl),
+      subject: frozenTruth ? "Confirm your subscription — Frozen Truth" : "Confirm your email — The First Build",
+      html: confirmationEmail(confirmUrl, frozenTruth),
     },
     apiKey
   );

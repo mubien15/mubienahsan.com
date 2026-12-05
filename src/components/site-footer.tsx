@@ -43,6 +43,7 @@ export function SiteFooter() {
                 {link.label}
               </Link>
             ))}
+            <Link href="/frozentruth#subscribe" className="font-medium text-accent">Subscribe to Frozen Truth</Link>
             <SubscribeLink>Get the free guide</SubscribeLink>
           </nav>
 

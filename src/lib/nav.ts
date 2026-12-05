@@ -8,7 +8,7 @@ export type NavLink = {
 
 export const NAV_LINKS: NavLink[] = [
   { href: "/lab", label: "Future Lab", summary: "Experiments, tools and projects", owns: ["/projects", "/launch-review"] },
-  { href: "/briefing", label: "Insights", summary: "Briefings, research and reading", owns: ["/research", "/agents", "/library"] },
+  { href: "/frozentruth", label: "Insights", summary: "Frozen Truth, research and reading", owns: ["/briefing", "/research", "/agents", "/library"] },
   { href: "/courses", label: "Learn", summary: "AI skills and career preparation", owns: ["/careers"] },
   { href: "/about", label: "About", summary: "My story and contact details" },
 ];

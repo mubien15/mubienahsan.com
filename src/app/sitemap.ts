@@ -30,7 +30,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/lab`, lastModified: new Date("2026-12-04"), changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}/briefing`, lastModified: new Date("2026-12-04"), changeFrequency: "monthly", priority: 0.9 },
+    { url: `${SITE_URL}/frozentruth`, lastModified: new Date("2026-12-05"), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/frozentruth/when-intelligence-becomes-cheaper`, lastModified: new Date("2026-12-05"), changeFrequency: "yearly", priority: 0.8 },
     { url: `${SITE_URL}/careers`, lastModified: careerUpdated, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/careers/first-role`, lastModified: careerUpdated, changeFrequency: "monthly", priority: 0.8 },
     { url: SITE_URL, lastModified: lastUpdated, changeFrequency: "weekly", priority: 1 },
@@ -83,7 +84,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [...staticPages, ...projectPages, ...coursePages, ...controlPages].map((page) => ({
     ...page,
-    lastModified: page.url === SITE_URL ? new Date("2026-12-04") : careerPaths.has(page.url.slice(SITE_URL.length))
+    lastModified: page.url === SITE_URL ? new Date("2026-12-05") : careerPaths.has(page.url.slice(SITE_URL.length))
       ? careerUpdated
       : refreshedPaths.has(page.url.slice(SITE_URL.length)) || page.url.startsWith(`${SITE_URL}/agents/`)
       ? reviewed

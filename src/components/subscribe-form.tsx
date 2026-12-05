@@ -41,7 +41,7 @@ export function SubscribeForm({
   submitLabel = "Send me the guide",
 }: {
   /** Recorded on the contact in Brevo, so you can see which placement works. */
-  source: "home-band" | "popup" | "launch-review";
+  source: "home-band" | "popup" | "launch-review" | "frozen-truth";
   className?: string;
   autoFocus?: boolean;
   onSuccess?: () => void;
@@ -79,7 +79,7 @@ export function SubscribeForm({
       if (!response.ok || !data.success) {
         throw new Error(typeof data.error === "string" ? data.error : "");
       }
-      writeFlag(SUBSCRIBED_KEY, value);
+      if (source !== "frozen-truth") writeFlag(SUBSCRIBED_KEY, value);
       setState("done");
       onSuccess?.();
     } catch (err) {
@@ -99,11 +99,11 @@ export function SubscribeForm({
           className
         )}
       >
-        <span className="font-medium">Check your inbox.</span> Click the
-        confirmation link and The First Build is yours. It should land within a
-        minute — <span className="font-medium">if it isn&apos;t there, check
-        your spam folder</span>, since I&apos;m a new sender and filters are
-        cautious at first.
+        {source === "frozen-truth" ? (
+          <><span className="font-medium">Check your inbox.</span> Click the confirmation link to subscribe to Frozen Truth. If the email does not arrive, check your spam folder.</>
+        ) : (
+          <><span className="font-medium">Check your inbox.</span> Click the confirmation link and The First Build is yours. It should land within a minute — <span className="font-medium">if it isn&apos;t there, check your spam folder</span>.</>
+        )}
       </p>
     );
   }
