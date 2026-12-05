@@ -7,10 +7,11 @@ export type NavLink = {
 };
 
 export const NAV_LINKS: NavLink[] = [
-  { href: "/", label: "Overview", summary: "A clear starting point" },
+  { href: "/lab", label: "Future Lab", summary: "Interactive experiments exploring possible futures" },
+  { href: "/briefing", label: "Briefing", summary: "Make sense of technological change and its consequences" },
   {
     href: "/careers",
-    label: "Career Support",
+    label: "Careers",
     summary: "Prepare for your first role in risk consulting or internal audit",
   },
   {
