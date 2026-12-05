@@ -41,9 +41,9 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
         <p className="text-xs font-semibold uppercase tracking-widest text-accent">The archive</p>
         <h2 className="font-display mt-2 text-3xl font-semibold text-ink">Latest edition</h2>
         <Link href="/frozentruth/when-intelligence-becomes-cheaper" className="group mt-5 block rounded-3xl border border-line bg-surface p-6 transition-colors hover:border-accent sm:p-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-accent">Issue 001 · Founding perspective · December 2026</p>
+          <p className="text-xs font-semibold uppercase tracking-widest text-accent">Issue 001 · December 2026 · 9 min read</p>
           <h3 className="font-display mt-4 max-w-3xl text-3xl font-semibold leading-tight text-ink group-hover:text-accent sm:text-4xl">When intelligence becomes cheaper, what becomes valuable?</h3>
-          <p className="mt-4 max-w-2xl leading-relaxed text-muted">A thought experiment about the economics of AI, the value of human judgment, and how to prepare for uncertainty.</p>
+          <p className="mt-4 max-w-2xl leading-relaxed text-muted">A research-backed deep dive into falling AI costs, the economics of knowledge work, the verification problem, and how individuals and organizations can prepare.</p>
           <span className="mt-5 inline-block text-sm font-semibold text-accent">Read the edition →</span>
         </Link>
       </section>
