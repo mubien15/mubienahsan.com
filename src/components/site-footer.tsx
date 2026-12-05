@@ -10,11 +10,11 @@ export function SiteFooter() {
   return (
     <footer className="mt-24 bg-surface/40">
       {/* Colorful accent strip */}
-      <div className="h-1 w-full bg-gradient-to-r from-flame-bright via-grape-bright to-mint-bright" />
+      <div className="h-1 w-full bg-gradient-to-r from-blue-900 via-blue-500 to-sky-300" />
       <Container className="flex flex-col gap-8 py-12 sm:flex-row sm:items-start sm:justify-between">
         <div className="max-w-sm">
           <div className="flex items-center gap-3">
-            <LogoMark className="h-10 w-10 text-accent" />
+            <LogoMark className="h-10 w-10 text-[#c45529]" />
             <div>
               <p className="font-display text-lg font-semibold text-ink">Mubien</p>
               <p className="mt-0.5 text-xs leading-5 text-muted">
@@ -23,8 +23,7 @@ export function SiteFooter() {
             </div>
           </div>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            Building useful AI, testing the assumptions around it, and exploring
-            what meaningful human control looks like as systems become more capable.
+            Independent research, interactive experiments and practical education on technology, risk and the future of work.
             {" "}Helping students prepare for their first roles in risk consulting
             and internal audit.
           </p>
