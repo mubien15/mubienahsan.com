@@ -7,25 +7,12 @@ export type NavLink = {
 };
 
 export const NAV_LINKS: NavLink[] = [
-  { href: "/", label: "Overview", summary: "A clear starting point" },
-  {
-    href: "/careers",
-    label: "Career Support",
-    summary: "Prepare for your first role in risk consulting or internal audit",
-  },
-  {
-    href: "/projects",
-    label: "Projects",
-    summary: "Working products and case studies",
-    owns: ["/launch-review"],
-  },
-  {
-    href: "/research",
-    label: "Research",
-    summary: "Frameworks, explainers, and source trails",
-    owns: ["/agents"],
-  },
+  { href: "/lab", label: "Future Lab", summary: "Interactive experiments exploring possible futures" },
+  { href: "/briefing", label: "Briefing", summary: "Make sense of technological change and its consequences" },
+  { href: "/research", label: "Research", summary: "Frameworks, explainers, and source trails", owns: ["/agents"] },
   { href: "/courses", label: "Learn", summary: "Free, practical AI guides" },
+  { href: "/projects", label: "Projects", summary: "Working products and case studies", owns: ["/launch-review"] },
+  { href: "/careers", label: "Careers", summary: "Prepare for your first role in risk consulting or internal audit" },
   { href: "/library", label: "Library", summary: "Books, standards, and useful reading" },
   { href: "/about", label: "About", summary: "My story, approach, and contact details" },
 ];

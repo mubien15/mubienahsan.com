@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     template: "%s · Mubien",
   },
   description:
-    "Independent work by Mubien on building with AI, evaluating its limits, and designing meaningful oversight as systems become more capable.",
+    "Independent research, interactive experiments and practical education on technology, risk and the future of work.",
   keywords: [
     "AI",
     "Claude Code",
@@ -57,21 +57,21 @@ export const metadata: Metadata = {
     locale: "en_US",
     title: "Mubien · clarity for what comes next",
     description:
-      "Building useful AI, testing its assumptions, and exploring meaningful oversight with calm, clarity, and depth.",
+      "Independent research, interactive experiments and practical education on technology, risk and the future of work.",
     siteName: "Mubien",
   },
   twitter: {
     card: "summary_large_image",
     title: "Mubien · clarity for what comes next",
     description:
-      "Building useful AI, testing its assumptions, and exploring meaningful oversight with calm, clarity, and depth.",
+      "Independent research, interactive experiments and practical education on technology, risk and the future of work.",
   },
 };
 
-// Everyone sees the same warm light theme, whatever their device is set to.
+// Everyone sees the same cool light theme, whatever their device is set to.
 export const viewport: Viewport = {
   colorScheme: "light",
-  themeColor: "#f9f1e4",
+  themeColor: "#edf4fc",
 };
 
 export default function RootLayout({

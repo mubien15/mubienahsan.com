@@ -6,7 +6,7 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 /**
- * The card people see when the site is shared. Uses the site's warm cream and
+ * The card people see when the site is shared. Uses the site's deep blue and
  * orange rather than a screenshot, so it stays right as pages change.
  */
 export default function Image() {
@@ -19,7 +19,7 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f9f1e4",
+          background: "#081a35",
           padding: "72px 80px",
           fontFamily: "sans-serif",
         }}
@@ -31,7 +31,7 @@ export default function Image() {
               alignItems: "center",
               gap: 14,
               fontSize: 26,
-              color: "#6f6350",
+              color: "#c8def8",
               letterSpacing: 2,
             }}
           >
@@ -49,7 +49,7 @@ export default function Image() {
               marginTop: 40,
               fontSize: 82,
               lineHeight: 1.05,
-              color: "#241a10",
+              color: "#ffffff",
               letterSpacing: -1,
               maxWidth: 980,
               display: "flex",
@@ -64,13 +64,12 @@ export default function Image() {
               marginTop: 32,
               fontSize: 34,
               lineHeight: 1.4,
-              color: "#6f6350",
+              color: "#c8def8",
               maxWidth: 900,
               display: "flex",
             }}
           >
-            Useful builds. Clear explanations. Thoughtful questions about
-            governance and the limits of AI.
+            Independent research. Interactive experiments. Practical education for a changing world.
           </div>
         </div>
 
@@ -79,7 +78,7 @@ export default function Image() {
             style={{
               display: "flex",
               fontSize: 30,
-              color: "#241a10",
+              color: "#ffffff",
               fontWeight: 600,
             }}
           >
@@ -91,15 +90,15 @@ export default function Image() {
               height: 8,
               width: 8,
               borderRadius: 999,
-              background: "#d8c9ad",
+              background: "#f28b54",
             }}
           />
-          <div style={{ display: "flex", fontSize: 30, color: "#6f6350" }}>
+          <div style={{ display: "flex", fontSize: 30, color: "#c8def8" }}>
             A calm take on a noisy field
           </div>
         </div>
 
-        {/* Warm accent bar, echoing the footer */}
+        {/* Blue accent bar, echoing the footer */}
         <div
           style={{
             position: "absolute",
@@ -110,9 +109,9 @@ export default function Image() {
             display: "flex",
           }}
         >
-          <div style={{ flex: 1, background: "#f2603f" }} />
-          <div style={{ flex: 1, background: "#6a6cf2" }} />
-          <div style={{ flex: 1, background: "#10a396" }} />
+          <div style={{ flex: 1, background: "#174a9c" }} />
+          <div style={{ flex: 1, background: "#6296e7" }} />
+          <div style={{ flex: 1, background: "#93c5fd" }} />
         </div>
       </div>
     ),
