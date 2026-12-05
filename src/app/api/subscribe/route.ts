@@ -30,19 +30,27 @@ const fail = (error: string, status: number) =>
   NextResponse.json({ success: false, error }, { status });
 
 function confirmationEmail(confirmUrl: string, frozenTruth: boolean) {
-  if (frozenTruth) return emailShell(`<h1 style="margin:0 0 16px;font-size:24px;color:#081a35;">Confirm your subscription to Frozen Truth</h1><p style="font-size:16px;line-height:1.6;color:#475d78;">You requested new editions of Frozen Truth by Mubien Ahsan. Click below to confirm your subscription. You can unsubscribe anytime.</p>${button(confirmUrl, "Confirm subscription")}<p style="font-size:14px;color:#475d78;">If you did not request this, ignore this email. The link expires in 48 hours.</p><p style="font-size:14px;color:#475d78;">— Mubien</p>`, { unsubscribe: false });
+  if (frozenTruth) return emailShell(
+    `<p style="margin:0 0 12px;color:#2563c4;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;">One last step</p>
+     <h1 style="margin:0 0 16px;font-size:25px;line-height:1.3;color:#10233f;">Confirm your subscription</h1>
+     <p style="margin:0 0 24px;font-size:16px;line-height:1.65;color:#475d78;">Thank you for your interest in Frozen Truth. Confirm your email to receive new editions of this independent publication on technology, economics, risk and society.</p>
+     ${button(confirmUrl, "Confirm subscription")}
+     <p style="margin:0 0 20px;font-size:13px;line-height:1.6;color:#475d78;">Free to read. Unsubscribe anytime. If you did not request this email, simply ignore it. This link expires in 48 hours.</p>
+     <p style="margin:0;font-size:14px;line-height:1.6;color:#10233f;">— Mubien Ahsan</p>`,
+    { unsubscribe: false, publication: "frozen-truth" }
+  );
   // No unsubscribe footer: nobody is subscribed yet, and this is the message
   // asking whether they want to be.
   return emailShell(
-    `<h1 style="margin:0 0 16px;font-size:24px;line-height:1.3;color:#241a10;">One click and it&rsquo;s yours</h1>
-     <p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#6f6350;">
-       Thanks for asking for <strong style="color:#241a10;">The First Build</strong>. Confirm your email and I&rsquo;ll send it straight over.
+    `<h1 style="margin:0 0 16px;font-size:24px;line-height:1.3;color:#10233f;">One click and it&rsquo;s yours</h1>
+     <p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#475d78;">
+       Thanks for asking for <strong style="color:#10233f;">The First Build</strong>. Confirm your email and I&rsquo;ll send it straight over.
      </p>
      ${button(confirmUrl, "Confirm my email")}
-     <p style="margin:0 0 8px;font-size:14px;line-height:1.6;color:#6f6350;">
+     <p style="margin:0 0 8px;font-size:14px;line-height:1.6;color:#475d78;">
        If you didn&rsquo;t request this, just ignore it — nothing happens without that click, and this link expires in 48 hours.
      </p>
-     <p style="margin:20px 0 0;font-size:14px;color:#6f6350;">— Mubien</p>`,
+     <p style="margin:20px 0 0;font-size:14px;color:#475d78;">— Mubien</p>`,
     { unsubscribe: false }
   );
 }

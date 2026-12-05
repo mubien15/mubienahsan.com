@@ -16,18 +16,18 @@ export const runtime = "nodejs";
 
 function welcomeEmail(guideUrl: string) {
   return emailShell(
-    `<h1 style="margin:0 0 16px;font-size:24px;line-height:1.3;color:#241a10;">Here&rsquo;s The First Build</h1>
-     <p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#6f6350;">
+    `<h1 style="margin:0 0 16px;font-size:24px;line-height:1.3;color:#10233f;">Here&rsquo;s The First Build</h1>
+     <p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#475d78;">
        Thanks for confirming. Here is the guide — keep this email and you will always have it.
      </p>
      ${button(guideUrl, "Download the guide")}
-     <p style="margin:0 0 8px;font-size:15px;line-height:1.6;color:#6f6350;">
+     <p style="margin:0 0 8px;font-size:15px;line-height:1.6;color:#475d78;">
        It is the whole build: the actual instructions I use, every decision behind them, and the parts I got wrong. No code, and you can have it running by the end of an evening.
      </p>
-     <p style="margin:16px 0 0;font-size:15px;line-height:1.6;color:#6f6350;">
+     <p style="margin:16px 0 0;font-size:15px;line-height:1.6;color:#475d78;">
        If you get stuck, reply to this email — it comes straight to me.
      </p>
-     <p style="margin:20px 0 0;font-size:14px;color:#6f6350;">— Mubien</p>`
+     <p style="margin:20px 0 0;font-size:14px;color:#475d78;">— Mubien</p>`
   );
 }
 
