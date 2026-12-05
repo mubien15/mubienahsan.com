@@ -119,10 +119,12 @@ export default function Home() {
                 <Link href="/briefing" className="rounded-full border border-blue-300/60 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10">Read the briefing</Link>
               </div>
             </div>
-            <div className="rounded-2xl border border-blue-300/25 bg-white/5 p-6 sm:p-8">
-              <div className="relative mx-auto aspect-square w-36 overflow-hidden rounded-full border border-blue-300/40 bg-[#b8d6f6] sm:w-44"><Image src="/me-v9.webp" alt="Mubien Ahsan" fill sizes="176px" className="object-contain object-bottom" /></div>
-              <p className="mt-5 font-display text-xl font-semibold">Mubien Ahsan</p>
-              <p className="mt-2 text-sm leading-relaxed text-blue-100/85">A risk professional and independent builder exploring what emerging technology means for people, organizations and society.</p>
+            <div className="rounded-2xl border border-blue-300/25 bg-white/5 p-5 sm:p-6">
+              <div className="flex items-center gap-4">
+                <div className="relative aspect-square w-16 shrink-0 overflow-hidden rounded-full border border-blue-300/40 sm:w-20"><Image src="/images/mubien-portrait.webp" alt="Mubien Ahsan" fill sizes="80px" className="object-cover" /></div>
+                <div><p className="font-display text-xl font-semibold">Mubien Ahsan</p><p className="mt-1 text-xs text-blue-200">Independent research &amp; experiments</p></div>
+              </div>
+              <p className="mt-4 text-sm leading-relaxed text-blue-100/85">A risk professional and independent builder exploring what emerging technology means for people, organizations and society.</p>
               <Link href="/about" className="mt-4 inline-block text-sm font-medium text-blue-200 underline underline-offset-4">About my work →</Link>
             </div>
           </div>

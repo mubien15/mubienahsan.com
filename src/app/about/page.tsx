@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Container } from "@/components/container";
 import { CtaLink, Eyebrow, Pill, type Tone } from "@/components/ui";
 import { Reveal, Stagger, StaggerItem, HoverLift } from "@/components/motion";
-import { PhotoBlob } from "@/components/photo-blob";
+import Image from "next/image";
 import { SOCIAL_LINKS } from "@/lib/nav";
 
 export const metadata: Metadata = pageMetadata("/about", {
@@ -121,7 +121,7 @@ export default function AboutPage() {
             className="glow glow-gold absolute -right-56 -top-64 h-[34rem] w-[34rem] rounded-full opacity-60"
           />
           <div className="relative grid items-center gap-10 md:grid-cols-[auto_1fr] lg:grid-cols-[minmax(15rem,0.7fr)_minmax(0,1.5fr)] lg:gap-16">
-            <PhotoBlob src="/me-v9.webp" />
+            <div className="relative mx-auto aspect-square w-44 overflow-hidden rounded-3xl border border-line shadow-sm sm:w-52 lg:w-60"><Image src="/images/mubien-portrait.webp" alt="Mubien Ahsan" fill sizes="(min-width: 1024px) 240px, (min-width: 640px) 208px, 176px" className="object-cover" /></div>
             <div>
               <Eyebrow tone="gold">About · Mubien</Eyebrow>
               <h1 className="font-display mt-4 max-w-4xl text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
