@@ -1,7 +1,7 @@
 /**
  * Hero avatar. The body is clipped to a round blob so the shoulders are cut to
  * the circle, while the head rises above the top of it — two layers of the same
- * photo, perfectly aligned. Behind it sits a gold disc and a sweeping ring that
+ * photo, perfectly aligned. Behind it sits a blue disc and a sweeping ring that
  * breaks out of the circle, with a couple of small marks for asymmetry.
  *
  * Two things to keep in mind if this is ever edited:
@@ -31,14 +31,14 @@ export function PhotoBlob({
 
   return (
     <div className="relative isolate mx-auto w-44 sm:w-52 lg:w-64 xl:w-72">
-      {/* Gold disc, a little larger than the photo circle and sitting low so the
+      {/* Blue disc, a little larger than the photo circle and sitting low so the
           head clears the top of it. */}
       <div
         aria-hidden
-        className="absolute left-1/2 top-1/2 z-0 h-[124%] w-[124%] -translate-x-1/2 -translate-y-[44%] rounded-full bg-gold-bright/70"
+        className="absolute left-1/2 top-1/2 z-0 h-[124%] w-[124%] -translate-x-1/2 -translate-y-[44%] rounded-full bg-accent-soft"
       />
 
-      {/* The sweep, its coral tail, and two small marks. */}
+      {/* The sweep, its blue tail, and two small marks. */}
       <svg
         aria-hidden
         viewBox="0 0 300 300"
@@ -47,7 +47,7 @@ export function PhotoBlob({
       >
         <path
           d="M150 34 A116 116 0 1 1 70 248"
-          stroke="var(--gold-bright)"
+          stroke="var(--grape-bright)"
           strokeWidth="10"
           strokeLinecap="round"
         />
@@ -64,12 +64,12 @@ export function PhotoBlob({
           strokeLinecap="round"
           opacity="0.8"
         />
-        <circle cx="52" cy="232" r="8" fill="var(--mint-bright)" />
+        <circle cx="52" cy="232" r="8" fill="var(--accent-bright)" />
       </svg>
 
       <div className="relative z-10 aspect-square">
         {/* Round blob with the body clipped inside it */}
-        <div className="absolute inset-0 overflow-hidden rounded-full bg-gradient-to-br from-[#fdf0c6] to-[#f6d98c]">
+        <div className="absolute inset-0 overflow-hidden rounded-full bg-gradient-to-br from-[#edf4fc] to-[#b8d6f6]">
           {src ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img src={src} alt="" aria-hidden className={photo} />

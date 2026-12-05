@@ -508,7 +508,7 @@ export default function Home() {
       {/* Featured course band */}
       <Container className="py-4">
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl bg-mint-soft p-8 sm:p-12">
+          <div className="relative overflow-hidden rounded-3xl border border-blue-200 bg-accent-soft p-8 sm:p-12">
             <div
               aria-hidden
               className="glow glow-mint animate-drift absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full"
@@ -516,7 +516,7 @@ export default function Home() {
             <div className="relative">
               <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                 <div>
-                <Eyebrow tone="mint">Practical learning</Eyebrow>
+                <Eyebrow tone="accent">Practical learning</Eyebrow>
                 <h2 className="font-display mt-3 text-3xl tracking-tight text-ink sm:text-4xl">
                     Use AI deliberately. Then build with it.
                 </h2>
@@ -526,7 +526,7 @@ export default function Home() {
                     gap in your own practice is.
                   </p>
                 </div>
-                <CtaLink href="/courses" tone="mint">
+                <CtaLink href="/courses" tone="accent">
                   See all courses
                 </CtaLink>
               </div>
@@ -536,17 +536,17 @@ export default function Home() {
                   <li key={course.slug}>
                     <Link
                       href={`/courses/${course.slug}`}
-                      className="group flex h-full flex-col rounded-2xl border border-mint/25 bg-surface/70 p-5 transition-colors hover:border-mint/70"
+                      className="group flex h-full flex-col rounded-2xl border border-blue-200 bg-surface p-5 transition-colors hover:border-accent"
                     >
-                      <span className="font-display text-sm font-semibold text-mint">
+                      <span className="font-display text-sm font-semibold text-accent">
                         {String(i + 1).padStart(2, "0")}
                       </span>
-                      <span className="font-display mt-1 block text-lg leading-snug text-ink group-hover:text-mint">
+                      <span className="font-display mt-1 block text-lg leading-snug text-ink group-hover:text-accent">
                         {course.title}
                       </span>
                       <span className="mt-3 flex flex-wrap gap-2">
-                        <Pill tone="mint">{course.level}</Pill>
-                        <Pill tone="mint">
+                        <Pill tone="accent">{course.level}</Pill>
+                        <Pill tone="accent">
                           {course.lessons.length} lessons
                         </Pill>
                       </span>
@@ -557,7 +557,7 @@ export default function Home() {
 
               {/* One question inline. Answering it opens the full finder on
                   /courses already past question one. */}
-              <div className="mt-6 border-t border-mint/25 pt-5">
+              <div className="mt-6 border-t border-blue-200 pt-5">
                 <p className="text-sm font-medium text-ink">
                   {QUESTIONS[0].prompt}
                 </p>
@@ -566,7 +566,7 @@ export default function Home() {
                     <Link
                       key={option.id}
                       href={`/courses?start=${option.id}`}
-                      className="rounded-full border border-mint/40 bg-surface/70 px-3.5 py-1.5 text-sm text-ink transition-colors hover:border-mint hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-mint focus-visible:ring-offset-2 focus-visible:ring-offset-mint-soft"
+                      className="rounded-full border border-blue-200 bg-surface px-3.5 py-1.5 text-sm text-ink transition-colors hover:border-accent hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-accent-soft"
                     >
                       {option.label}
                     </Link>

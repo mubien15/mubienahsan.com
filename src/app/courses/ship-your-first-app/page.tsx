@@ -44,7 +44,7 @@ export default function CourseOverviewPage() {
       </Reveal>
 
       <Reveal>
-        <div className="mt-8 overflow-hidden rounded-2xl bg-flame-soft p-6">
+        <div className="mt-8 overflow-hidden rounded-2xl border border-blue-200 bg-accent-soft p-6">
           <h2 className="text-sm font-semibold uppercase tracking-wider text-flame">
             What you will walk away with
           </h2>

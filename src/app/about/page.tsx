@@ -158,7 +158,7 @@ export default function AboutPage() {
           <h2 className="font-display mt-3 text-3xl leading-tight text-ink sm:text-4xl">
             Curiosity first. Structure close behind.
           </h2>
-          <div className="mt-6 rounded-2xl border border-gold/25 bg-gold-soft/45 p-5">
+          <div className="mt-6 rounded-2xl border border-blue-200 bg-accent-soft/60 p-5">
             <p className="font-display text-xl leading-snug text-ink">
               I like questions that are technical enough to require careful
               investigation and practical enough to end in a decision.
@@ -317,7 +317,7 @@ export default function AboutPage() {
             <Reveal key={item.title}>
               <Link
                 href={item.href}
-                className="group grid gap-3 p-6 transition-colors hover:bg-mint-soft/25 sm:p-8 lg:grid-cols-[3rem_0.75fr_1.25fr_auto] lg:items-start lg:gap-6"
+                className="group grid gap-3 p-6 transition-colors hover:bg-accent-soft/50 sm:p-8 lg:grid-cols-[3rem_0.75fr_1.25fr_auto] lg:items-start lg:gap-6"
               >
                 <span className="font-mono text-xs text-mint">
                   {String(index + 1).padStart(2, "0")}

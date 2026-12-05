@@ -51,7 +51,7 @@ export default function CareersPage() {
               <CtaLink href="/careers/first-role" variant="secondary" className="text-base">Start with the free guide</CtaLink>
             </div>
           </div>
-          <aside className="rounded-3xl border border-mint/20 bg-mint-soft/50 p-6 sm:p-8" aria-label="A question we could work through">
+          <aside className="rounded-3xl border border-blue-200 bg-accent-soft/60 p-6 sm:p-8" aria-label="A question we could work through">
             <p className="text-sm font-medium text-mint">A question we could work through</p>
             <p className="font-display mt-4 text-2xl leading-snug text-ink sm:text-3xl">
               A company pays the same invoice twice. Where would you start?

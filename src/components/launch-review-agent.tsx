@@ -211,7 +211,7 @@ export function LaunchReviewAgent() {
     <>
       <div
         id="launch-review-tool"
-        className="scroll-mt-24 overflow-hidden rounded-[2rem] border border-grape/25 bg-surface shadow-[0_24px_80px_rgba(73,64,40,0.1)]"
+        className="scroll-mt-24 overflow-hidden rounded-[2rem] border border-grape/25 bg-surface shadow-[0_24px_80px_rgba(16,35,63,0.1)]"
       >
       <div className="border-b border-line bg-grape-soft/45 px-5 py-5 sm:px-8">
         <div className="flex flex-wrap items-center justify-between gap-4">

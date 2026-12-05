@@ -24,7 +24,7 @@ export function SiteHeader() {
       : [link.href, ...(link.owns ?? [])].some((p) => pathname.startsWith(p));
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/70 bg-paper/85 backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-line bg-paper" style={{ backgroundColor: "#edf4fc" }}>
       <Container className="flex h-16 items-center justify-between">
         <Link href="/" aria-label="Mubien home" className="group flex min-w-0 items-center gap-2.5">
           <LogoMark className="h-7 w-7 text-[#c45529] transition-colors group-hover:text-[#a5411d]" />

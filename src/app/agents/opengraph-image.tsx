@@ -16,7 +16,7 @@ export default function Image() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#e6e5fd",
+          background: "#e3ecff",
           padding: "64px 72px",
           fontFamily: "sans-serif",
           position: "relative",
@@ -31,7 +31,7 @@ export default function Image() {
             borderRadius: 999,
             right: -80,
             bottom: -170,
-            background: "#cdece8",
+            background: "#dce8f7",
             opacity: 0.82,
           }}
         />
@@ -44,13 +44,13 @@ export default function Image() {
               gap: 14,
               fontSize: 24,
               fontWeight: 700,
-              color: "#6a6cf2",
+              color: "#6296e7",
               letterSpacing: 2,
               textTransform: "uppercase",
             }}
           >
             <img
-              src={logoDataUri("#ee6a3a", 42)}
+              src={logoDataUri("#c45529", 42)}
               alt=""
               width={42}
               height={42}
@@ -65,7 +65,7 @@ export default function Image() {
               fontWeight: 800,
               lineHeight: 1.02,
               letterSpacing: -2,
-              color: "#241a10",
+              color: "#10233f",
               maxWidth: 1000,
               display: "flex",
               flexWrap: "wrap",
@@ -79,7 +79,7 @@ export default function Image() {
               marginTop: 24,
               fontSize: 31,
               lineHeight: 1.35,
-              color: "#4f463a",
+              color: "#475d78",
               maxWidth: 980,
               display: "flex",
             }}
@@ -106,12 +106,12 @@ export default function Image() {
                 key={label}
                 style={{
                   display: "flex",
-                  border: "1px solid #b9b8ef",
+                  border: "1px solid #b8d6f6",
                   borderRadius: 999,
-                  background: "rgba(255,253,247,0.82)",
+                  background: "rgba(255,255,255,0.92)",
                   padding: "10px 18px",
                   fontSize: 21,
-                  color: "#4f50c9",
+                  color: "#174a9c",
                 }}
               >
                 {label}
@@ -123,7 +123,7 @@ export default function Image() {
               display: "flex",
               fontSize: 24,
               fontWeight: 700,
-              color: "#241a10",
+              color: "#10233f",
             }}
           >
             mubienahsan.com/agents
@@ -140,9 +140,9 @@ export default function Image() {
             display: "flex",
           }}
         >
-          <div style={{ flex: 1, background: "#f2603f" }} />
-          <div style={{ flex: 1, background: "#6a6cf2" }} />
-          <div style={{ flex: 1, background: "#10a396" }} />
+          <div style={{ flex: 1, background: "#174a9c" }} />
+          <div style={{ flex: 1, background: "#6296e7" }} />
+          <div style={{ flex: 1, background: "#93c5fd" }} />
         </div>
       </div>
     ),

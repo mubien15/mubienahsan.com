@@ -18,10 +18,10 @@ export default function AppleIcon() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: "#f9f1e4",
+          background: "#edf4fc",
         }}
       >
-        <img src={logoDataUri("#ee6a3a", 116)} alt="" width={116} height={116} />
+        <img src={logoDataUri("#c45529", 116)} alt="" width={116} height={116} />
       </div>
     ),
     size

@@ -133,7 +133,7 @@ export default function LibraryPage() {
       </section>
 
       <Reveal>
-        <p className="mt-14 rounded-2xl border border-dashed border-line bg-gold-soft/50 p-6 text-sm text-ink/70">
+        <p className="mt-14 rounded-2xl border border-dashed border-line bg-accent-soft/60 p-6 text-sm text-ink/70">
           More coming as I keep learning. This library grows as I do.
         </p>
       </Reveal>

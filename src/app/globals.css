@@ -12,6 +12,7 @@
   /* One theme for everybody: the cool light one. This also stops browsers from
      auto darkening the page or drawing dark scrollbars and form controls. */
   color-scheme: light;
+  background-color: #edf4fc;
 
   --paper: #edf4fc; /* ice blue */
   --surface: #ffffff;
@@ -25,23 +26,23 @@
   --accent-strong: #174a9c;
   --accent-soft: #e0edff;
 
-  /* Category colors — warm & friendly */
+  /* Restrained supporting tones; semantic labels remain distinct. */
   --mint: #08756d; /* teal */
-  --mint-soft: #cdece8;
+  --mint-soft: #e3f1f5;
   --flame: #c44229; /* coral */
-  --flame-soft: #fde0d5;
+  --flame-soft: #f9eae6;
   --grape: #345eb8; /* friendly blue-violet */
   --grape-soft: #e3ecff;
   --gold: #8c6400; /* warm yellow */
-  --gold-soft: #faeac0;
+  --gold-soft: #f6efe1;
 
   /* Bright brand colours remain available for decoration. The darker tokens
      above keep small text and buttons readable against light backgrounds. */
   --accent-bright: #2563c4;
-  --mint-bright: #10a396;
-  --flame-bright: #f2603f;
+  --mint-bright: #4297a6;
+  --flame-bright: #ce745c;
   --grape-bright: #6296e7;
-  --gold-bright: #e9a80c;
+  --gold-bright: #b98540;
 
   /* RGB triplets let ambient gradients vary alpha. */
   --gold-rgb: 100 158 236;
@@ -83,6 +84,7 @@
 @layer base {
   html {
     -webkit-text-size-adjust: 100%;
+    background-color: var(--paper);
   }
   body {
     background: var(--paper);
@@ -206,7 +208,7 @@
     display: none !important;
   }
 
-  /* Paper is white; the warm paper tone would flood a printer's ink. */
+  /* Paper is white; a tinted paper tone would flood a printer's ink. */
   :root {
     --paper: #ffffff;
     --surface: #ffffff;
@@ -257,12 +259,12 @@
 
   /* Borders survive; tints mostly do not, so keep structure in the lines. */
   .print-rule {
-    border-color: #c9c2b4 !important;
+    border-color: #c3d0e0 !important;
   }
 
   /* Writing space has to be a real line, not a tinted box a pen can't see. */
   .print-field {
-    border-bottom: 1px solid #8c8577 !important;
+    border-bottom: 1px solid #71839a !important;
     background: none !important;
   }
 

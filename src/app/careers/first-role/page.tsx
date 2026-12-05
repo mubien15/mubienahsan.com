@@ -37,7 +37,7 @@ export default function FirstRoleGuide() {
             <p className="mt-4">A control can sound sensible and still fail in practice. Understanding its design and examining whether it operated are related but different tasks.</p>
           </section>
 
-          <section className="rounded-3xl border border-mint/25 bg-mint-soft/45 p-6 sm:p-8">
+          <section className="rounded-3xl border border-blue-200 bg-accent-soft/60 p-6 sm:p-8">
             <p className="text-sm font-semibold uppercase tracking-wider text-mint">Try it yourself</p>
             <h2 className="font-display mt-3 text-2xl text-ink">The duplicate invoice exercise</h2>
             <p className="mt-4">A fictional retailer receives invoices by email. An employee types the supplier, invoice number, amount, and bank details into a spreadsheet. A manager approves payments by replying to an email. The finance team uploads the approved payments to the bank each Friday. There is no automatic duplicate check.</p>
