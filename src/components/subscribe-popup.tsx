@@ -1,134 +1,140 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import {
   DISMISSED_KEY,
+  FROZEN_TRUTH_CONFIRMED_KEY,
+  FROZEN_TRUTH_REQUESTED_EVENT,
   SubscribeForm,
+  readFlag,
   writeFlag,
 } from "@/components/subscribe-form";
 
-/* Opened only when a reader asks for the guide. */
-
-/** Dispatched on window to open the popup deliberately (e.g. the footer link). */
+/** Existing footer invitation still opens the separate free-guide form. */
 export const OPEN_SUBSCRIBE_EVENT = "mah:open-subscribe";
+type Mode = "newsletter" | "guide";
+
+function skipAutomatic(pathname: string) {
+  return /^\/(?:api|admin|thank-you|checkout|legal)(?:\/|$)/.test(pathname) ||
+    /(?:^|\/)(?:success|cancel|download)(?:\/|$)/.test(pathname) ||
+    pathname === "/launch-review/execution-kit";
+}
 
 export function SubscribePopup() {
-  const [open, setOpen] = useState(false);
-  const dialogRef = useRef<HTMLDivElement>(null);
-  const restoreFocusRef = useRef<HTMLElement | null>(null);
+  const [mode, setMode] = useState<Mode | null>(null);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+  const returnFocus = useRef<HTMLElement | null>(null);
+  const offered = useRef(false);
+  const requested = useRef(false);
+  const pathname = usePathname();
 
   const dismiss = useCallback(() => {
-    writeFlag(DISMISSED_KEY);
-    setOpen(false);
-    restoreFocusRef.current?.focus?.();
+    setMode(null);
+    dialogRef.current?.close();
+    if (returnFocus.current?.isConnected) returnFocus.current.focus({ preventScroll: true });
   }, []);
 
-  // The footer invitation opens the guide without interrupting reading.
+  // One invitation per fresh visit/document, not on every Next.js navigation.
+  // Dismissal is deliberately not persisted: returning visitors see it again.
   useEffect(() => {
-    const onRequest = () => {
-      restoreFocusRef.current = document.activeElement as HTMLElement | null;
-      setOpen(true);
+    const onGuide = () => {
+      offered.current = true;
+      returnFocus.current = document.activeElement as HTMLElement | null;
+      setMode("guide");
     };
-    window.addEventListener(OPEN_SUBSCRIBE_EVENT, onRequest);
-    return () => window.removeEventListener(OPEN_SUBSCRIBE_EVENT, onRequest);
+    const onRequested = () => { requested.current = true; };
+    window.addEventListener(OPEN_SUBSCRIBE_EVENT, onGuide);
+    window.addEventListener(FROZEN_TRUTH_REQUESTED_EVENT, onRequested);
+    return () => {
+      window.removeEventListener(OPEN_SUBSCRIBE_EVENT, onGuide);
+      window.removeEventListener(FROZEN_TRUTH_REQUESTED_EVENT, onRequested);
+    };
   }, []);
 
-  // Escape to close, and keep Tab inside the dialog. Without the trap, tabbing
-  // walks out into the page behind and strands keyboard and screen reader users.
   useEffect(() => {
-    if (!open) return;
+    const url = new URL(window.location.href);
+    if (pathname === "/frozentruth" && url.searchParams.get("status") === "confirmed") {
+      writeFlag(FROZEN_TRUTH_CONFIRMED_KEY);
+      offered.current = true;
+      return;
+    }
+    if (offered.current || requested.current || readFlag(FROZEN_TRUTH_CONFIRMED_KEY) ||
+        skipAutomatic(pathname) || url.searchParams.has("status")) return;
+    const timer = window.setTimeout(() => {
+      if (offered.current || requested.current || readFlag(FROZEN_TRUTH_CONFIRMED_KEY)) return;
+      offered.current = true;
+      // Don't interrupt a reader actively typing into a form.
+      if (document.activeElement?.matches("input,textarea,select,[contenteditable=true]")) return;
+      returnFocus.current = document.activeElement as HTMLElement | null;
+      setMode("newsletter");
+    }, 2200);
+    return () => window.clearTimeout(timer);
+  }, [pathname]);
 
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        event.preventDefault();
-        dismiss();
-        return;
-      }
-      if (event.key !== "Tab" || !dialogRef.current) return;
-
-      const focusable = dialogRef.current.querySelectorAll<HTMLElement>(
-        'button:not([disabled]), input:not([tabindex="-1"]), a[href]'
-      );
-      if (focusable.length === 0) return;
-
-      const first = focusable[0];
-      const last = focusable[focusable.length - 1];
-      if (event.shiftKey && document.activeElement === first) {
-        event.preventDefault();
-        last.focus();
-      } else if (!event.shiftKey && document.activeElement === last) {
-        event.preventDefault();
-        first.focus();
-      }
-    };
-
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!mode || !dialog) return;
+    if (!dialog.open) dialog.showModal();
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    document.addEventListener("keydown", onKeyDown, true);
-
     return () => {
       document.body.style.overflow = previousOverflow;
-      document.removeEventListener("keydown", onKeyDown, true);
+      if (dialog.open) dialog.close();
     };
-  }, [open, dismiss]);
+  }, [mode]);
 
-  if (!open) return null;
+  // A navigation should never leave an old modal covering a new page.
+  useEffect(() => {
+    if (!mode) return;
+    const closeOnNavigation = () => dismiss();
+    window.addEventListener("popstate", closeOnNavigation);
+    return () => window.removeEventListener("popstate", closeOnNavigation);
+  }, [mode, dismiss]);
 
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-5"
-      onMouseDown={(event) => {
-        if (event.target === event.currentTarget) dismiss();
-      }}
+    <dialog
+      ref={dialogRef}
+      aria-labelledby="subscribe-popup-title"
+      data-print-hide
+      onCancel={(event) => { event.preventDefault(); dismiss(); }}
+      onClick={(event) => { if (event.target === event.currentTarget) dismiss(); }}
+      className="fixed inset-0 m-auto max-h-[calc(100dvh-2rem)] w-[calc(100%-2rem)] max-w-lg overflow-y-auto rounded-3xl border border-blue-200 bg-[#edf4fc] p-0 text-ink shadow-2xl backdrop:bg-[#081a35]/65 backdrop:backdrop-blur-sm"
     >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby="subscribe-popup-title"
-        className="relative w-full max-w-lg overflow-hidden rounded-3xl border border-line bg-surface p-7 shadow-xl sm:p-9"
-      >
-        <div
-          aria-hidden
-          className="glow glow-gold pointer-events-none absolute -right-40 -top-40 h-96 w-96 rounded-full opacity-70"
-        />
-
-        <button
-          type="button"
-          onClick={dismiss}
-          aria-label="Close"
-          className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-xl leading-none text-muted transition-colors hover:bg-sunken hover:text-ink focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
-        >
-          ×
-        </button>
-
-        <div className="relative">
-          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-accent">
-            <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-            Free guide
-          </span>
-
-          <h2
-            id="subscribe-popup-title"
-            className="font-display mt-3 text-2xl leading-tight text-ink sm:text-3xl"
-          >
-            Take The First Build with you
-          </h2>
-
-          <p className="prose-scale-sm mt-3 leading-relaxed text-muted">
-            A step-by-step guide to the AI morning brief I actually use — no
-            code, buildable in an evening. Tell me where to send it and it&apos;s
-            yours.
-          </p>
-
-          <SubscribeForm source="popup" className="mt-6" autoFocus />
-
-          <p className="mt-3 text-sm leading-relaxed text-muted">
-            You&apos;ll also get new builds as I publish them. Free, always —
-            unsubscribe anytime.
-          </p>
-        </div>
-      </div>
-    </div>
+      {mode && <div key={mode} className="relative">
+        <button type="button" onClick={dismiss} aria-label="Close signup popup"
+          className="absolute right-3 top-3 z-10 flex h-10 w-10 items-center justify-center rounded-full border border-white/30 bg-[#081a35]/80 text-2xl leading-none text-white transition-colors hover:bg-[#24589c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">×</button>
+        {mode === "newsletter" ? <>
+          <div className="relative isolate overflow-hidden bg-[#081a35] px-6 pb-7 pt-8 text-white sm:px-8 sm:pt-9">
+            <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#24589c_0%,transparent_70%)]" />
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-200">An independent publication</p>
+            <h2 id="subscribe-popup-title" className="font-display mt-3 pr-5 text-4xl font-semibold tracking-tight sm:text-5xl">Frozen Truth<span className="text-[#f28b54]">.</span></h2>
+            <p className="mt-2 text-xs font-medium text-blue-200">by Mubien Ahsan</p>
+            <p className="font-display mt-5 text-xl font-semibold text-blue-100">Clarity for what comes next.</p>
+          </div>
+          <div className="px-6 pb-6 pt-6 sm:p-8">
+            <p className="font-display text-xl font-semibold leading-snug text-[#081a35] sm:text-2xl">Understand what is changing — and why it matters.</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">Research-backed perspectives on technology, economics, risk and society. Get complete editions exclusively in your inbox.</p>
+            <SubscribeForm source="frozen-truth" submitLabel="Subscribe free" className="mt-5" />
+            <p className="mt-3 text-xs leading-relaxed text-muted">Free to subscribe. Confirm by email. Unsubscribe anytime. <Link href="/legal#mail" onClick={dismiss} className="underline">Privacy</Link></p>
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+              <button type="button" onClick={dismiss} className="text-sm font-medium text-muted underline underline-offset-4 hover:text-ink">Not now</button>
+              <Link href="/frozentruth#archive" onClick={dismiss} className="text-sm font-semibold text-accent-strong hover:underline">See edition previews →</Link>
+            </div>
+          </div>
+        </> : <>
+          <div className="bg-[#081a35] px-6 pb-6 pt-8 text-white sm:px-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue-200">Free guide</p>
+            <h2 id="subscribe-popup-title" className="font-display mt-3 pr-6 text-3xl font-semibold">Take The First Build with you</h2>
+          </div>
+          <div className="p-6 sm:p-8">
+            <p className="text-sm leading-relaxed text-muted">A step-by-step guide to the AI morning brief I actually use — no code, buildable in an evening. Tell me where to send it and it&apos;s yours.</p>
+            <SubscribeForm source="popup" className="mt-5" onSuccess={() => writeFlag(DISMISSED_KEY)} />
+            <p className="mt-3 text-sm leading-relaxed text-muted">You&apos;ll also get new builds as I publish them. Free, always — unsubscribe anytime.</p>
+          </div>
+        </>}
+      </div>}
+    </dialog>
   );
 }

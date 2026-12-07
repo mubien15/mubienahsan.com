@@ -54,7 +54,7 @@ export default function Home() {
         <section className="relative isolate overflow-hidden rounded-[2rem] border border-blue-900 bg-[#081a35] px-6 py-12 text-white sm:px-12 sm:py-16 lg:px-16">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#24589c_0%,transparent_65%)]" />
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-[0.09] [background-image:linear-gradient(#93c5fd_1px,transparent_1px),linear-gradient(90deg,#93c5fd_1px,transparent_1px)] [background-size:44px_44px]" />
-          <div className="grid items-center gap-10 lg:grid-cols-[1.35fr_0.65fr]">
+          <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
               <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-blue-200"><span className="h-2 w-2 rounded-full bg-[#f28b54]" /> Clarity for what comes next</p>
               <h1 className="font-display mt-6 max-w-[16ch] text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
@@ -64,17 +64,29 @@ export default function Home() {
                 Independent research, interactive experiments and practical education at the intersection of technology, risk and the future of work.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="/lab" className="rounded-full bg-blue-200 px-6 py-3 font-semibold text-[#081a35] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Explore the Future Lab →</Link>
-                <Link href="/frozentruth" className="rounded-full border border-blue-300/60 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10">Explore Frozen Truth</Link>
+                <Link href="#frozen-truth-signup" className="rounded-full bg-blue-200 px-6 py-3 font-semibold text-[#081a35] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Subscribe to Frozen Truth →</Link>
+                <Link href="/lab" className="rounded-full border border-blue-300/60 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10">Explore the Future Lab</Link>
               </div>
             </div>
-            <div className="rounded-2xl border border-blue-300/25 bg-white/5 p-5 sm:p-6">
+            <div className="space-y-4">
+              <section id="frozen-truth-signup" aria-labelledby="home-newsletter-title" className="scroll-mt-28 rounded-2xl border border-blue-200/60 bg-[#edf4fc] p-5 text-ink shadow-xl sm:p-6">
+                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent-strong"><span aria-hidden className="h-2 w-2 rounded-full bg-[#f28b54]" /> Free newsletter</p>
+                <h2 id="home-newsletter-title" className="font-display mt-3 text-3xl font-semibold tracking-tight text-[#081a35] sm:text-4xl">Frozen Truth<span className="text-[#c45529]">.</span></h2>
+                <p className="mt-1 text-xs font-medium text-muted">by Mubien Ahsan</p>
+                <p className="font-display mt-4 text-lg font-semibold leading-snug text-[#081a35]">Clarity for what comes next.</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">Independent, research-backed perspectives on technology, economics, risk and society. Full editions are exclusively for email subscribers.</p>
+                <SubscribeForm source="frozen-truth" submitLabel="Subscribe free" className="mt-5" />
+                <p className="mt-3 text-xs leading-relaxed text-muted">Free to read. Confirm by email. Unsubscribe anytime. <Link href="/legal#mail" className="underline underline-offset-2">Privacy</Link></p>
+                <Link href="/frozentruth#archive" className="mt-4 inline-block text-sm font-semibold text-accent-strong hover:underline">Explore edition previews →</Link>
+              </section>
+              <div className="rounded-2xl border border-blue-300/25 bg-white/5 p-5 sm:p-6">
               <div className="flex items-center gap-4">
                 <div className="relative aspect-square w-16 shrink-0 overflow-hidden rounded-full border border-blue-300/40 sm:w-20"><Image src="/images/mubien-portrait.webp" alt="Mubien Ahsan" fill sizes="80px" className="object-cover" /></div>
                 <div><p className="font-display text-xl font-semibold">Mubien Ahsan</p><p className="mt-1 text-xs text-blue-200">Independent research &amp; experiments</p></div>
               </div>
               <p className="mt-4 text-sm leading-relaxed text-blue-100/85">A risk professional and independent builder exploring what emerging technology means for people, organizations and society.</p>
               <Link href="/about" className="mt-4 inline-block text-sm font-medium text-blue-200 underline underline-offset-4">About my work →</Link>
+            </div>
             </div>
           </div>
           <div className="mt-10 border-t border-blue-300/25 pt-5 text-xs font-medium uppercase tracking-[0.18em] text-blue-200">Understand · Experience · Adapt</div>

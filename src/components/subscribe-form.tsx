@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { cn } from "@/lib/cn";
 
 /*
@@ -11,6 +11,8 @@ import { cn } from "@/lib/cn";
 
 export const SUBSCRIBED_KEY = "mah_subscribed";
 export const DISMISSED_KEY = "mah_popup_dismissed";
+export const FROZEN_TRUTH_CONFIRMED_KEY = "mah_frozen_truth_confirmed";
+export const FROZEN_TRUTH_REQUESTED_EVENT = "mah:frozen-truth-requested";
 
 // localStorage throws in Safari private mode and behind some cookie blockers,
 // so every access is guarded. A capture form must never be the reason a page
@@ -47,6 +49,7 @@ export function SubscribeForm({
   onSuccess?: () => void;
   submitLabel?: string;
 }) {
+  const id = useId();
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
@@ -80,6 +83,7 @@ export function SubscribeForm({
         throw new Error(typeof data.error === "string" ? data.error : "");
       }
       if (source !== "frozen-truth") writeFlag(SUBSCRIBED_KEY, value);
+      else window.dispatchEvent(new Event(FROZEN_TRUTH_REQUESTED_EVENT));
       setState("done");
       onSuccess?.();
     } catch (err) {
@@ -111,11 +115,11 @@ export function SubscribeForm({
   return (
     <form onSubmit={handleSubmit} noValidate className={cn("w-full", className)}>
       <div className="flex flex-col gap-2.5 sm:flex-row">
-        <label htmlFor={`email-${source}`} className="sr-only">
+        <label htmlFor={`email-${id}`} className="sr-only">
           Email address
         </label>
         <input
-          id={`email-${source}`}
+          id={`email-${id}`}
           type="email"
           name="email"
           value={email}
@@ -124,7 +128,7 @@ export function SubscribeForm({
           placeholder="you@example.com"
           onChange={(e) => setEmail(e.target.value)}
           aria-invalid={!!error}
-          aria-describedby={error ? `error-${source}` : undefined}
+          aria-describedby={error ? `error-${id}` : undefined}
           className="min-w-0 flex-1 rounded-full border border-line bg-surface px-5 py-2.5 text-sm text-ink transition-colors placeholder:text-muted/70 focus:border-accent focus:outline-none focus-visible:ring-2 focus-visible:ring-accent/40"
         />
 
@@ -149,7 +153,7 @@ export function SubscribeForm({
       </div>
 
       {error ? (
-        <p id={`error-${source}`} role="alert" className="mt-2.5 text-sm text-accent-strong">
+        <p id={`error-${id}`} role="alert" className="mt-2.5 text-sm text-accent-strong">
           {error}
         </p>
       ) : null}
