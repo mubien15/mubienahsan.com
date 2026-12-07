@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Container } from "@/components/container";
 import { pageMetadata } from "@/lib/metadata";
 import { SubscribeForm } from "@/components/subscribe-form";
@@ -42,7 +43,9 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
         <h2 className="font-display mt-2 text-3xl font-semibold text-ink">Edition previews</h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-muted">Explore the ideas behind Frozen Truth, from the founding edition onward. Every complete article is reserved for email subscribers.</p>
         <div className="mt-6 grid gap-5">
-          <article id="issue-001" className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10">
+          <article id="issue-001" className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
+            <Image src="/images/frozen-truth/issue-001.svg" alt="A single amber crystal stands out among countless blue crystalline shapes on a frozen landscape." width={1200} height={675} unoptimized className="aspect-video w-full rounded-2xl object-cover" />
+            <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-accent">Issue 001 · December 2026 · AI / Economics / Work</p>
             <h3 className="font-display mt-4 max-w-3xl text-3xl font-semibold leading-tight text-ink sm:text-4xl">When intelligence becomes cheaper, what becomes valuable?</h3>
             <p className="mt-4 max-w-2xl leading-relaxed text-muted">As AI lowers the cost of producing answers, the economics of knowledge work could change fundamentally. This edition examines where economic value may move, why cheaper output is not necessarily more productive work, and what the growing importance of judgment, verification and trust could mean for careers and organizations.</p>
@@ -51,8 +54,11 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
               <Link href="#subscribe" className="text-sm font-semibold text-accent hover:underline">Subscribe free →</Link>
               <span className="text-xs text-muted">Full edition reserved for subscribers</span>
             </div>
+            </div>
           </article>
-          <article id="issue-002" className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10">
+          <article id="issue-002" className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
+            <Image src="/images/frozen-truth/issue-002.svg" alt="A lone figure approaches a dark monolith with a narrow glowing edge in a vast frozen landscape." width={1200} height={675} unoptimized className="aspect-video w-full rounded-2xl object-cover" />
+            <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-accent">Issue 002 · December 2026 · AI / Society / Governance</p>
             <h3 className="font-display mt-4 max-w-3xl text-3xl font-semibold leading-tight text-ink sm:text-4xl">The Singularity Won’t Announce Itself</h3>
             <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed text-ink">What happens when technological progress moves faster than humanity’s ability to comprehend it?</p>
@@ -60,6 +66,7 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
               <Link href="#subscribe" className="text-sm font-semibold text-accent hover:underline">Subscribe free →</Link>
               <span className="text-xs text-muted">Full edition reserved for subscribers</span>
+            </div>
             </div>
           </article>
         </div>
