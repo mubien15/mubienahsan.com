@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Container } from "@/components/container";
 import { pageMetadata } from "@/lib/metadata";
 import { SubscribeForm } from "@/components/subscribe-form";
@@ -14,6 +15,7 @@ export default function FirstEdition() {
       <div className="mx-auto max-w-3xl">
         <Link href="/frozentruth" className="text-sm font-semibold text-accent">← Frozen Truth by Mubien Ahsan</Link>
         <article className="mt-8">
+          <Image src="/images/frozen-truth/issue-001.svg" alt="A single amber crystal stands out among countless blue crystalline shapes on a frozen landscape." width={1200} height={675} unoptimized className="mb-8 aspect-video w-full rounded-2xl object-cover" />
           <header className="border-b border-line pb-8">
             <p className="text-xs font-semibold uppercase tracking-widest text-accent">Issue 001 · December 2026 · Editorial preview</p>
             <h1 className="font-display mt-4 text-4xl font-semibold leading-tight tracking-tight text-ink sm:text-5xl">When intelligence becomes cheaper, what becomes valuable?</h1>
