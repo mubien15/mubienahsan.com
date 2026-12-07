@@ -65,7 +65,7 @@ export default function Home() {
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="/lab" className="rounded-full bg-blue-200 px-6 py-3 font-semibold text-[#081a35] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Explore the Future Lab →</Link>
-                <Link href="/frozentruth" className="rounded-full border border-blue-300/60 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10">Read Frozen Truth</Link>
+                <Link href="/frozentruth" className="rounded-full border border-blue-300/60 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10">Explore Frozen Truth</Link>
               </div>
             </div>
             <div className="rounded-2xl border border-blue-300/25 bg-white/5 p-5 sm:p-6">
@@ -90,12 +90,12 @@ export default function Home() {
             <div className="mt-6 grid grid-cols-2 gap-3 rounded-xl bg-paper p-4"><div><p className="font-display text-3xl font-semibold text-accent">22</p><p className="mt-1 text-xs text-muted">Occupational groups</p></div><div><p className="font-display text-3xl font-semibold text-accent">2030</p><p className="mt-1 text-xs text-muted">Interactive scenarios</p></div></div>
             <span className="mt-5 inline-block text-sm font-semibold text-accent">Run the experiment →</span>
           </Link>
-          <Link href="/frozentruth/when-intelligence-becomes-cheaper" className="group flex flex-col justify-between rounded-3xl border border-blue-200 bg-accent-soft p-7 transition-colors hover:border-accent sm:p-10">
-            <div><Eyebrow tone="accent">Frozen Truth / Issue 001</Eyebrow>
-              <h2 className="font-display mt-4 text-3xl leading-tight text-ink">When intelligence becomes cheaper, what becomes valuable?</h2>
-              <p className="mt-4 leading-relaxed text-muted">A way to think about automation, trust and the changing value of human judgment.</p>
+          <Link href="/frozentruth#archive" className="group flex flex-col justify-between rounded-3xl border border-blue-200 bg-accent-soft p-7 transition-colors hover:border-accent sm:p-10">
+            <div><Eyebrow tone="accent">Frozen Truth / Upcoming issue 002</Eyebrow>
+              <h2 className="font-display mt-4 text-3xl leading-tight text-ink">The Singularity Won’t Announce Itself</h2>
+              <p className="mt-4 leading-relaxed text-muted">What happens when technological progress moves faster than humanity’s ability to comprehend it? Full editions are exclusive to email subscribers.</p>
             </div>
-            <span className="mt-8 text-sm font-semibold text-accent">Read the first issue →</span>
+            <span className="mt-8 text-sm font-semibold text-accent">Explore the preview →</span>
           </Link>
         </section>
       </Container>
