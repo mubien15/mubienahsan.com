@@ -90,8 +90,8 @@ export default function Home() {
             <div className="mt-6 grid grid-cols-2 gap-3 rounded-xl bg-paper p-4"><div><p className="font-display text-3xl font-semibold text-accent">22</p><p className="mt-1 text-xs text-muted">Occupational groups</p></div><div><p className="font-display text-3xl font-semibold text-accent">2030</p><p className="mt-1 text-xs text-muted">Interactive scenarios</p></div></div>
             <span className="mt-5 inline-block text-sm font-semibold text-accent">Run the experiment →</span>
           </Link>
-          <Link href="/frozentruth#archive" className="group flex flex-col justify-between rounded-3xl border border-blue-200 bg-accent-soft p-7 transition-colors hover:border-accent sm:p-10">
-            <div><Eyebrow tone="accent">Frozen Truth / Upcoming issue 002</Eyebrow>
+          <Link href="/frozentruth#issue-002" className="group flex flex-col justify-between rounded-3xl border border-blue-200 bg-accent-soft p-7 transition-colors hover:border-accent sm:p-10">
+            <div><Eyebrow tone="accent">Frozen Truth / Issue 002</Eyebrow>
               <h2 className="font-display mt-4 text-3xl leading-tight text-ink">The Singularity Won’t Announce Itself</h2>
               <p className="mt-4 leading-relaxed text-muted">What happens when technological progress moves faster than humanity’s ability to comprehend it? Full editions are exclusive to email subscribers.</p>
             </div>
