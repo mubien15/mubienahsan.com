@@ -40,20 +40,29 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
       <section id="archive" className="mt-12 scroll-mt-24">
         <p className="text-xs font-semibold uppercase tracking-widest text-accent">The editorial archive</p>
         <h2 className="font-display mt-2 text-3xl font-semibold text-ink">Edition previews</h2>
-        <p className="mt-3 max-w-2xl leading-relaxed text-muted">Explore the questions behind each edition. Subscribe to receive the full articles in your inbox.</p>
-        <div className="mt-5 rounded-3xl border border-blue-200 bg-accent-soft p-6 sm:p-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-accent">Upcoming · Issue 002 · AI / Society</p>
-          <h3 className="font-display mt-4 max-w-3xl text-3xl font-semibold leading-tight text-ink sm:text-4xl">The Singularity Won’t Announce Itself</h3>
-          <p className="mt-4 text-lg font-medium text-ink">What happens when technological progress moves faster than humanity’s ability to comprehend it?</p>
-          <p className="mt-3 max-w-2xl leading-relaxed text-muted">What if the technological singularity arrives without a recognizable beginning? This upcoming edition examines recursive self-improvement, the divide between machine time and human time, and whether our institutions can keep pace with accelerating intelligence.</p>
-          <Link href="#subscribe" className="mt-5 inline-block rounded-full bg-accent px-5 py-2.5 text-sm font-semibold text-white">Subscribe to receive this edition →</Link>
+        <p className="mt-3 max-w-2xl leading-relaxed text-muted">Explore the ideas behind Frozen Truth, from the founding edition onward. Every complete article is reserved for email subscribers.</p>
+        <div className="mt-6 grid gap-5">
+          <article id="issue-001" className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10">
+            <p className="text-xs font-semibold uppercase tracking-widest text-accent">Issue 001 · December 2026 · AI / Economics / Work</p>
+            <h3 className="font-display mt-4 max-w-3xl text-3xl font-semibold leading-tight text-ink sm:text-4xl">When intelligence becomes cheaper, what becomes valuable?</h3>
+            <p className="mt-4 max-w-2xl leading-relaxed text-muted">As AI lowers the cost of producing answers, the economics of knowledge work could change fundamentally. This edition examines where economic value may move, why cheaper output is not necessarily more productive work, and what the growing importance of judgment, verification and trust could mean for careers and organizations.</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
+              <Link href="/frozentruth/when-intelligence-becomes-cheaper" className="text-sm font-semibold text-accent hover:underline">Read the preview →</Link>
+              <Link href="#subscribe" className="text-sm font-semibold text-accent hover:underline">Subscribe free →</Link>
+              <span className="text-xs text-muted">Full edition reserved for subscribers</span>
+            </div>
+          </article>
+          <article id="issue-002" className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10">
+            <p className="text-xs font-semibold uppercase tracking-widest text-accent">Issue 002 · December 2026 · AI / Society / Governance</p>
+            <h3 className="font-display mt-4 max-w-3xl text-3xl font-semibold leading-tight text-ink sm:text-4xl">The Singularity Won’t Announce Itself</h3>
+            <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed text-ink">What happens when technological progress moves faster than humanity’s ability to comprehend it?</p>
+            <p className="mt-3 max-w-2xl leading-relaxed text-muted">The technological singularity is often imagined as a dramatic turning point. But what if it arrives gradually, through breakthroughs that become ordinary before we understand their consequences? Taking Sam Altman’s remarks about living through the singularity as a starting point, this edition explores how AI-assisted research could accelerate the development of AI itself, why human institutions operate on a different clock, and how the gap between technological capability and meaningful oversight could become a systemic risk. It distinguishes what is already happening from what remains hypothetical.</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
+              <Link href="#subscribe" className="text-sm font-semibold text-accent hover:underline">Subscribe free →</Link>
+              <span className="text-xs text-muted">Full edition reserved for subscribers</span>
+            </div>
+          </article>
         </div>
-        <Link href="/frozentruth/when-intelligence-becomes-cheaper" className="group mt-5 block rounded-3xl border border-line bg-surface p-6 transition-colors hover:border-accent sm:p-10">
-          <p className="text-xs font-semibold uppercase tracking-widest text-accent">Issue 001 · December 2026 · Subscriber exclusive</p>
-          <h3 className="font-display mt-4 max-w-3xl text-3xl font-semibold leading-tight text-ink group-hover:text-accent sm:text-4xl">When intelligence becomes cheaper, what becomes valuable?</h3>
-          <p className="mt-4 max-w-2xl leading-relaxed text-muted">A research-backed deep dive into falling AI costs, the economics of knowledge work, the verification problem, and how individuals and organizations can prepare.</p>
-          <span className="mt-5 inline-block text-sm font-semibold text-accent">Read the preview →</span>
-        </Link>
       </section>
       <section className="mt-12 grid gap-4 sm:grid-cols-2">
         <Link href="/research" className="rounded-2xl border border-line bg-surface p-6 hover:border-accent"><h2 className="font-display text-xl font-semibold text-ink">Go deeper</h2><p className="mt-2 text-sm leading-relaxed text-muted">Independent research, frameworks and sources.</p><span className="mt-4 inline-block text-sm font-semibold text-accent">Explore research →</span></Link>
