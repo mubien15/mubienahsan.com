@@ -6,6 +6,7 @@ import { CtaLink, Eyebrow, Pill, type Tone } from "@/components/ui";
 import { Reveal, Stagger, StaggerItem, HoverLift } from "@/components/motion";
 import Image from "next/image";
 import { SOCIAL_LINKS } from "@/lib/nav";
+import { SubscribeForm } from "@/components/subscribe-form";
 
 export const metadata: Metadata = pageMetadata("/about", {
   title: "About Mubien",
@@ -375,50 +376,60 @@ export default function AboutPage() {
         </Reveal>
       </section>
 
-      <section className="grid gap-4 pt-20 lg:grid-cols-[0.8fr_1.2fr]">
+      <section className="grid gap-5 pt-20 lg:grid-cols-[0.9fr_1.1fr]">
         <Reveal>
-          <div className="h-full rounded-3xl border border-line bg-surface p-7 sm:p-8">
-            <Eyebrow tone="gold">Away from the screen</Eyebrow>
-            <h2 className="font-display mt-3 text-2xl text-ink">
-              Travel changes the frame
+          <div className="h-full rounded-3xl border border-blue-200 bg-surface p-7 sm:p-9">
+            <Eyebrow tone="accent">Beyond technology</Eyebrow>
+            <h2 className="font-display mt-4 text-3xl leading-tight tracking-tight text-ink">
+              The world is bigger than our own perspective.
             </h2>
-            <p className="mt-4 leading-relaxed text-ink/75">
-              I travel whenever I can. New York, Moscow, Cairo, and London stayed
-              with me less for the landmarks than for the people and the
-              different assumptions each city makes about how life should work.
-              Seeing those assumptions up close is a useful reminder that the
-              defaults around us are choices, even when they feel inevitable.
-            </p>
+            <div className="mt-5 space-y-4 leading-relaxed text-ink/75">
+              <p>
+                Growing up in Germany, building a career in Frankfurt and
+                starting a new chapter in Canada have shaped how I think about
+                change.
+              </p>
+              <p>
+                Different societies approach technology, progress,
+                responsibility and uncertainty in different ways. What seems
+                inevitable in one environment may be questioned in another.
+              </p>
+              <p>
+                That perspective informs my research and writing. Understanding
+                the future requires more than understanding technology. It
+                requires understanding people, institutions, history and the
+                assumptions that shape our decisions.
+              </p>
+            </div>
           </div>
         </Reveal>
 
         <Reveal>
-          <div className="h-full rounded-3xl border border-grape/25 bg-grape-soft/45 p-7 sm:p-8">
-            <Eyebrow tone="grape">Start a conversation</Eyebrow>
-            <h2 className="font-display mt-3 text-3xl text-ink">
-              Difficult AI questions are usually the interesting ones.
+          <div className="relative isolate flex h-full flex-col overflow-hidden rounded-3xl border border-blue-900 bg-[#081a35] p-7 text-white sm:p-9">
+            <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#24589c_0%,transparent_70%)]" />
+            <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.17em] text-blue-200"><span aria-hidden className="h-2 w-2 rounded-full bg-[#f28b54]" /> Continue the conversation</p>
+            <h2 className="font-display mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+              Frozen Truth<span className="text-[#f28b54]">.</span>
             </h2>
-            <p className="mt-4 leading-relaxed text-ink/75">
-              I am especially interested in thoughtful work where AI, product
-              decisions, governance, and risk meet. If that overlaps with what
-              you are building, if something here raised a useful disagreement,
-              or if you see a better way to test one of these ideas, I would
-              like to hear from you.
+            <p className="mt-2 text-xs font-medium text-blue-200">by Mubien Ahsan</p>
+            <p className="font-display mt-5 text-xl font-semibold text-white sm:text-2xl">Clarity for what comes next.</p>
+            <p className="mt-3 max-w-xl leading-relaxed text-blue-100">
+              I started Frozen Truth to explore the bigger questions behind
+              technological change: what is changing, why it matters and what
+              it means for the way we work, live and make decisions.
+              Get complete, research-backed editions exclusively by email.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
-              <a
-                href="mailto:hello@mubienahsan.com"
-                className="inline-flex items-center justify-center rounded-full bg-grape px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-all hover:-translate-y-0.5 hover:brightness-95"
-              >
-                Email me
-              </a>
-              <CtaLink
-                href={SOCIAL_LINKS.linkedin}
-                external
-                variant="secondary"
-              >
-                Connect on LinkedIn
-              </CtaLink>
+            <div className="mt-6 rounded-2xl border border-blue-200/60 bg-[#edf4fc] p-4 text-ink sm:p-5">
+              <SubscribeForm source="frozen-truth" submitLabel="Subscribe free" />
+              <p className="mt-3 text-xs leading-relaxed text-muted">Free to read. Confirm by email. Unsubscribe anytime. <Link href="/legal#mail" className="underline underline-offset-2">Privacy</Link></p>
+            </div>
+            <Link href="/frozentruth#archive" className="mt-4 text-sm font-semibold text-blue-200 hover:underline">Explore edition previews →</Link>
+            <div className="mt-auto pt-7">
+              <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-blue-300/25 pt-5 text-sm text-blue-100">
+                <span>Prefer a direct conversation?</span>
+                <a href="mailto:hello@mubienahsan.com" className="font-semibold text-blue-200 underline underline-offset-4">Email me</a>
+                <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-200 underline underline-offset-4">Connect on LinkedIn</a>
+              </div>
             </div>
           </div>
         </Reveal>
