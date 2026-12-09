@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata("/legal", {
     "How this site handles newsletter and purchase information, the terms for digital products, which privacy laws may apply, and the limits of the material published here.",
 });
 
-const UPDATED = "5 December 2026";
+const UPDATED = "9 December 2026";
 const EMAIL = "hello@mubienahsan.com";
 
 /** Small helper so every section on this page looks the same. */
@@ -46,7 +46,7 @@ export default function LegalPage() {
         tone="accent"
       >
         Written in plain language, because a policy nobody can read is not
-        transparency. Reading remains private. If you request the newsletter or
+        transparency. Ordinary visits are measured using aggregate, cookie-free analytics. If you request the newsletter or
         send a career enquiry, or buy a digital product, the information needed to deliver that service is
         handled as described below.
       </PageIntro>
@@ -109,33 +109,24 @@ export default function LegalPage() {
 
         <Section id="collect" title="What this site collects">
           <p>
-            <strong className="text-ink">
-              I do not add analytics, advertising trackers, or profiling to ordinary reading.
-            </strong>{" "}
-            The exceptions are the newsletter, a career enquiry, and a purchase you choose to make,
-            both covered below. To be specific:
+            I use Vercel Web Analytics to understand how many people visit,
+            which public pages they read, and how they discover the site.
+            This helps me decide what to write, build and improve. I do not
+            use advertising trackers or build individual reader profiles.
           </p>
           <ul className="my-4 list-disc space-y-2 pl-6 marker:text-accent">
-            <li>No analytics of any kind, and no tracking pixels</li>
-            <li>
-              No cookies. The one thing kept in your browser is a note that you
-              have already seen the newsletter box, so it does not ask you
-              twice. It stays on your device and is never sent anywhere
-            </li>
-            <li>
-              Newsletter signup and career enquiry forms. Your form details are sent
-              only when you choose to submit them
-            </li>
-            <li>No advertising and no sale of personal information</li>
-            <li>
-              No third party requests while you read ordinary pages. Fonts are served from this
-              site rather than loaded from Google. Choosing the purchase button takes
-              you to Stripe, under the purchase terms below
-            </li>
+            <li>Aggregate website traffic, including page views, estimated unique visitors, referrers, approximate location, device and browser information</li>
+            <li>Vercel Web Analytics does not use tracking cookies; its visitor session identifier is discarded after 24 hours. The analytics integration excludes private and transaction routes and strips query strings and fragments from tracked page URLs.</li>
+            <li>Local browser storage may remember signup-related preferences and whether this browser has confirmed a newsletter subscription. It is not used to identify readers in analytics.</li>
+            <li>Newsletter signup, career enquiries and purchases are handled separately as described below. I do not send form email addresses or purchase details as analytics events.</li>
+            <li>No advertising and no sale of personal information.</li>
           </ul>
           <p>
-            There is no consent banner here because there is nothing to consent
-            to. If that ever changes, so will this page.
+            Website analytics is provided by Vercel and is used only for
+            aggregated measurement. See{" "}
+            <a href="https://vercel.com/docs/analytics/privacy-policy" target="_blank" rel="noopener noreferrer" className="font-medium text-accent underline">
+              Vercel&apos;s Web Analytics privacy information
+            </a>. You can use your browser&apos;s privacy controls to limit analytics requests.
           </p>
         </Section>
 
@@ -145,8 +136,7 @@ export default function LegalPage() {
             record standard technical information when a page is requested,
             which typically includes your IP address, the page you asked for,
             the time, and your browser type. That happens for delivery,
-            security, and to keep the site running, and it is the only personal
-            information involved in an ordinary visit. I do not use it to build
+            security, and to keep the site running, alongside the aggregate analytics described above. I do not use logs to build
             a profile of you and I do not combine it with anything else.
           </p>
           <p>
@@ -378,7 +368,7 @@ export default function LegalPage() {
         <Section id="changes" title="Changes to this page">
           <p>
             If I add anything that changes the answers here, such as a
-            community or analytics, I will update this page and change the date
+            community or a different analytics service, I will update this page and change the date
             at the top before it goes live rather than after.
             Until then, what is written above is what happens.
           </p>

@@ -4,6 +4,7 @@ import "./globals.css";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
 import { SubscribePopup } from "@/components/subscribe-popup";
+import { SiteAnalytics } from "@/components/site-analytics";
 
 // Bold geometric sans for headlines: confident, warm, high x-height.
 const figtree = Figtree({
@@ -100,6 +101,7 @@ export default function RootLayout({
         </main>
         <SiteFooter />
         <SubscribePopup />
+        <SiteAnalytics />
       </body>
     </html>
   );
