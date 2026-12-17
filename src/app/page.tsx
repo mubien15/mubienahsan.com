@@ -406,11 +406,19 @@ export default function Home() {
                     gap in your own practice is.
                   </p>
                 </div>
-                <CtaLink href="/courses" tone="accent">
-                  See all courses
-                </CtaLink>
+                <div className="flex flex-wrap gap-3">
+                  <CtaLink href="/courses" tone="accent">See all courses</CtaLink>
+                  <CtaLink href="/ai-workshop" variant="secondary">AI Workshop</CtaLink>
+                </div>
               </div>
 
+              <Link href="/ai-workshop" className="mt-6 block rounded-2xl border border-accent/25 bg-accent-soft/50 p-5 transition-colors hover:border-accent sm:p-6">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <h3 className="font-display text-2xl text-ink">Bring a real problem. Build with AI.</h3>
+                  <span className="font-medium text-accent-strong">90 minutes · CA$99 →</span>
+                </div>
+                <p className="mt-2 text-base leading-relaxed text-muted">A live, individual workshop to understand AI, choose the right tools, and work on your own idea or workflow.</p>
+              </Link>
               <ol className={cn("mt-8 grid gap-3", ladderCols)}>
                 {ladder.map((course, i) => (
                   <li key={course.slug}>

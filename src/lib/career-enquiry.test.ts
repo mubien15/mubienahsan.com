@@ -2,21 +2,21 @@ import assert from "node:assert/strict";
 import test from "node:test";
 import { careerEnquiryHtml, parseCareerEnquiry } from "./career-enquiry.ts";
 
-const valid = { name: "A Student", email: "student@example.com", stage: "student", targetRole: "Internal audit internship", challenge: "I would like help explaining my experience.", deadline: "2026-12-10" };
+const valid = { name: "A Learner", email: "learner@example.com", experience: "occasional", goal: "Summarize weekly research", challenge: "I want to build a repeatable research workflow.", deadline: "2026-12-20" };
 
 test("accepts an enquiry, normalises whitespace and email, and ignores unknown fields", () => {
-  const result = parseCareerEnquiry({ ...valid, name: "  A Student  ", email: " Student@Example.com ", newsletter: true });
+  const result = parseCareerEnquiry({ ...valid, name: "  A Learner  ", email: " Learner@Example.com ", newsletter: true });
   assert.deepEqual(result, { ok: true, enquiry: valid });
 });
 
-test("rejects malformed bodies, missing details, unsupported stages, and invalid email", () => {
-  for (const body of [null, [], "text", {}, { ...valid, email: "invalid" }, { ...valid, email: "a@example.com\r\nBcc:other@example.com" }, { ...valid, stage: "unexpected" }, { ...valid, targetRole: 42 }, { ...valid, challenge: "short" }, { ...valid, name: "A\nB" }]) {
+test("rejects malformed bodies, missing details, unsupported experience levels, and invalid email", () => {
+  for (const body of [null, [], "text", {}, { ...valid, email: "invalid" }, { ...valid, email: "a@example.com\r\nBcc:other@example.com" }, { ...valid, experience: "unexpected" }, { ...valid, goal: 42 }, { ...valid, challenge: "short" }, { ...valid, name: "A\nB" }]) {
     assert.equal(parseCareerEnquiry(body).ok, false);
   }
 });
 
 test("enforces field size bounds", () => {
-  for (const body of [{ ...valid, name: "a".repeat(101) }, { ...valid, targetRole: "a".repeat(501) }, { ...valid, challenge: "a".repeat(2001) }, { ...valid, email: `${"a".repeat(250)}@example.com` }]) {
+  for (const body of [{ ...valid, name: "a".repeat(101) }, { ...valid, goal: "a".repeat(501) }, { ...valid, challenge: "a".repeat(2001) }, { ...valid, email: `${"a".repeat(250)}@example.com` }]) {
     assert.equal(parseCareerEnquiry(body).ok, false);
   }
 });
@@ -33,5 +33,5 @@ test("escapes user content in the notification and keeps links fixed", () => {
   assert.ok(!html.includes("<script>"));
   assert.ok(html.includes("&lt;script&gt;"));
   assert.ok(html.includes("&amp;"));
-  assert.ok(html.includes("mailto:student%40example.com"));
+  assert.ok(html.includes("mailto:learner%40example.com"));
 });

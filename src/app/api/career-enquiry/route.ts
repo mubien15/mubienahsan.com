@@ -45,7 +45,7 @@ export async function POST(request: Request) {
   if (!apiKey) return fail("The enquiry form is temporarily unavailable. Please email me directly.", 503);
   const sent = await sendEmail({
     to: SENDER.email,
-    subject: "New career preparation enquiry",
+    subject: "New AI workshop enquiry",
     html: emailShell(careerEnquiryHtml(parsed.enquiry), { unsubscribe: false }),
   }, apiKey);
 

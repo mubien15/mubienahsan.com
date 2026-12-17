@@ -9,7 +9,7 @@ export type NavLink = {
 export const NAV_LINKS: NavLink[] = [
   { href: "/lab", label: "Future Lab", summary: "Experiments, tools and projects", owns: ["/projects", "/launch-review"] },
   { href: "/frozentruth", label: "Insights", summary: "Frozen Truth, research and reading", owns: ["/briefing", "/research", "/agents", "/library"] },
-  { href: "/courses", label: "Learn", summary: "AI skills and career preparation", owns: ["/careers"] },
+  { href: "/courses", label: "Learn", summary: "Free AI courses and individual workshops", owns: ["/ai-workshop", "/careers"] },
   { href: "/about", label: "About", summary: "My story and contact details" },
 ];
 
@@ -17,7 +17,7 @@ export const SECONDARY_LINKS = [
   { href: "/research", label: "Research" },
   { href: "/library", label: "Library" },
   { href: "/projects", label: "Projects" },
-  { href: "/careers", label: "Career support" },
+  { href: "/ai-workshop", label: "AI Workshop" },
 ];
 
 export const SOCIAL_LINKS = {

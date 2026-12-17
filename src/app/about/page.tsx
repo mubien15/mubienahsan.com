@@ -11,7 +11,7 @@ import { SubscribeForm } from "@/components/subscribe-form";
 export const metadata: Metadata = pageMetadata("/about", {
   title: "About Mubien",
   description:
-    "Mubien's background in business law, internal audit, and risk consulting in Germany and Canada, alongside independent AI projects, research, and career support.",
+    "Mubien's background in business law, internal audit, and risk consulting in Germany and Canada, alongside independent AI projects, research, and practical AI workshops.",
 });
 
 const STRENGTHS: {
@@ -196,12 +196,9 @@ export default function AboutPage() {
           </Reveal>
           <Reveal>
             <p>
-              I also help students and recent graduates understand these
-              careers and prepare for their first opportunities. We work
-              through realistic exercises, connect their experience to the
-              role, and practise explaining their thinking. You can{" "}
-              <Link href="/careers" className="text-accent-strong underline underline-offset-4">
-                explore the career preparation pilot
+              I also help people understand AI and apply it to real problems, regardless of their background. In an individual workshop, we choose a useful goal, learn the relevant concepts, and build something together. You can{" "}
+              <Link href="/ai-workshop" className="text-accent-strong underline underline-offset-4">
+                explore the AI workshop
               </Link>.
             </p>
           </Reveal>

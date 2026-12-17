@@ -38,7 +38,13 @@ export default function CoursesPage() {
         needs a human decision.
       </PageIntro>
 
-      <nav aria-label="Learning topics" className="mt-5 flex flex-wrap gap-3"><Link href="#guides" className="rounded-full bg-accent-soft px-4 py-2 text-sm font-semibold text-accent-strong">AI courses</Link><Link href="/careers" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Career support →</Link></nav>
+      <nav aria-label="Learning topics" className="mt-5 flex flex-wrap gap-3"><Link href="#guides" className="rounded-full bg-accent-soft px-4 py-2 text-sm font-semibold text-accent-strong">AI courses</Link><Link href="/ai-workshop" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">AI Workshop →</Link></nav>
+
+      <div className="mt-6 rounded-3xl border border-accent/25 bg-accent-soft/50 p-6 sm:p-8">
+        <h2 className="font-display text-2xl text-ink">Bring a real problem. Build with AI.</h2>
+        <p className="mt-3 max-w-[70ch] leading-relaxed text-muted">A personal, live 90-minute workshop to build AI literacy and put AI to work on your own idea, task, or workflow. Introductory price: CA$99.</p>
+        <Link href="/ai-workshop" className="mt-4 inline-block font-medium text-accent-strong underline underline-offset-4">Explore the AI Workshop →</Link>
+      </div>
 
       {/* Optional finder. The full list below is never gated behind it. */}
       <div className="mt-12">

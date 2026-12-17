@@ -15,6 +15,8 @@ const nextConfig: NextConfig = {
   // single clean address and avoids routing through any URL forwarder.
   async redirects() {
     return [
+      { source: "/careers", destination: "/ai-workshop", permanent: true },
+      { source: "/careers/first-role", destination: "/ai-workshop", permanent: true },
       {
         source: "/:path*",
         has: [{ type: "host", value: "www.mubienahsan.com" }],

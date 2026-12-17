@@ -24,8 +24,7 @@ export function SiteFooter() {
           </div>
           <p className="mt-2 text-sm leading-relaxed text-muted">
             Independent research, interactive experiments and practical education on technology, risk and the future of work.
-            {" "}Helping students prepare for their first roles in risk consulting
-            and internal audit.
+            {" "}Helping people understand AI and build useful solutions with it.
           </p>
         </div>
 

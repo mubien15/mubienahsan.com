@@ -47,7 +47,7 @@ export default function LegalPage() {
       >
         Written in plain language, because a policy nobody can read is not
         transparency. Ordinary visits are measured using aggregate, cookie-free analytics. If you request the newsletter or
-        send a career enquiry, or buy a digital product, the information needed to deliver that service is
+        send an AI workshop enquiry, or buy a digital product, the information needed to deliver that service is
         handled as described below.
       </PageIntro>
 
@@ -118,7 +118,7 @@ export default function LegalPage() {
             <li>Aggregate website traffic, including page views, estimated unique visitors, referrers, approximate location, device and browser information</li>
             <li>Vercel Web Analytics does not use tracking cookies; its visitor session identifier is discarded after 24 hours. The analytics integration excludes private and transaction routes and strips query strings and fragments from tracked page URLs.</li>
             <li>Local browser storage may remember signup-related preferences and whether this browser has confirmed a newsletter subscription. It is not used to identify readers in analytics.</li>
-            <li>Newsletter signup, career enquiries and purchases are handled separately as described below. I do not send form email addresses or purchase details as analytics events.</li>
+            <li>Newsletter signup, AI workshop enquiries and purchases are handled separately as described below. I do not send form email addresses or purchase details as analytics events.</li>
             <li>No advertising and no sale of personal information.</li>
           </ul>
           <p>
@@ -174,29 +174,25 @@ export default function LegalPage() {
           </p>
         </Section>
 
-        <Section id="career-enquiries" title="Career preparation enquiries">
+        <Section id="workshop-enquiries" title="AI workshop enquiries">
           <p>
-            The career enquiry form asks for your name, email address, current
-            career stage, target role, preparation needs, and an optional
-            application or interview date. The form runs on Vercel and uses
+            The AI workshop enquiry form asks for your name, email address, AI experience level, learning goal, problem or challenge, and an optional preferred date. The form runs on Vercel and uses
             Brevo to deliver those details to my email inbox. I use them to
-            respond to your enquiry and discuss the preparation package. They
+            respond to your enquiry and discuss the workshop. They
             are not added to a newsletter or marketing list.
           </p>
           <p>
             Email providers may process your information outside Canada.
-            Please leave out confidential information and do not include a CV
-            in the enquiry form. You can email me to ask for your enquiry to
+            Please leave out confidential information or material you do not have permission to share in the enquiry form. You can email me to ask for your enquiry to
             be deleted. I keep correspondence only as needed to handle the
             enquiry or any service you choose to arrange.
           </p>
           <p>
-            Career preparation is an independent educational service. Sending
+            The AI workshop is an independent educational service. Sending
             an enquiry does not make a booking or take a payment. Before any
             payment, I will confirm scope, dates, price, and cancellation and
             rescheduling terms in writing. The service does not include
-            recruitment, employer referrals, a professional qualification, or
-            a guarantee of an interview or job offer.
+            a professional qualification or a guarantee of a production-ready result.
           </p>
         </Section>
 

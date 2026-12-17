@@ -45,10 +45,10 @@ export function CareerEnquiryForm() {
         )}
       </div>
       {status !== "sent" && (
-        <form onSubmit={submit} className="space-y-5" aria-label="Career preparation enquiry">
+        <form onSubmit={submit} className="space-y-5" aria-label="AI workshop enquiry">
           <p className="text-sm text-muted">All fields are required unless marked optional.</p>
           <fieldset disabled={status === "sending"} className="space-y-5">
-            <legend className="sr-only">Your details and preparation needs</legend>
+            <legend className="sr-only">Your details and AI workshop goals</legend>
             <div className="grid gap-5 sm:grid-cols-2">
               <label className="block text-base font-medium text-ink">Name
                 <input name="name" autoComplete="name" required maxLength={100} className={FIELD} />
@@ -57,35 +57,35 @@ export function CareerEnquiryForm() {
                 <input name="email" type="email" autoComplete="email" required maxLength={254} className={FIELD} />
               </label>
             </div>
-            <label className="block text-base font-medium text-ink">Where are you now?
+            <label className="block text-base font-medium text-ink">How much have you used AI?
               <span className="relative block">
-                <select name="stage" required defaultValue="" className={`${FIELD} appearance-none pr-10`}>
-                  <option value="" disabled>Select your stage</option>
-                  <option value="student">Currently studying</option>
-                  <option value="graduate">Recently graduated</option>
-                  <option value="early-career">Early in my career</option>
-                  <option value="other">Another stage</option>
+                <select name="experience" required defaultValue="" className={`${FIELD} appearance-none pr-10`}>
+                  <option value="" disabled>Select your experience level</option>
+                  <option value="new">New to AI</option>
+                  <option value="occasional">Use it occasionally</option>
+                  <option value="regular">Use it regularly</option>
+                  <option value="building">Already experimenting with building</option>
                 </select>
                 <svg aria-hidden viewBox="0 0 20 20" fill="none" className="pointer-events-none absolute right-4 top-1/2 mt-1 h-4 w-4 -translate-y-1/2 text-muted"><path d="m5 7 5 5 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" /></svg>
               </span>
             </label>
-            <label className="block text-base font-medium text-ink">What role are you targeting?
-              <input name="targetRole" required maxLength={500} placeholder="Role title, employer, or a link to the job posting" className={FIELD} />
+            <label className="block text-base font-medium text-ink">What would you like to build or improve?
+              <input name="goal" required maxLength={500} placeholder="A task, project, workflow, or idea" className={FIELD} />
             </label>
             <label className="block text-base font-medium text-ink">What would you like help with?
-              <textarea name="challenge" required minLength={10} maxLength={2000} rows={4} placeholder="Tell me what feels difficult and what you would like to be better prepared for." className={`${FIELD} resize-y`} />
+              <textarea name="challenge" required minLength={10} maxLength={2000} rows={4} placeholder="Describe your problem, what you have tried, and what you would like to achieve." className={`${FIELD} resize-y`} />
             </label>
-            <label className="block text-base font-medium text-ink">Application or interview date <span className="font-normal text-muted">(optional)</span>
+            <label className="block text-base font-medium text-ink">Preferred date <span className="font-normal text-muted">(optional)</span>
               <input name="deadline" type="date" className={`${FIELD} min-w-0`} />
             </label>
             <div className="hidden" aria-hidden="true">
               <label>Website<input name="website" tabIndex={-1} autoComplete="off" /></label>
             </div>
           </fieldset>
-          <p className="text-sm leading-relaxed text-muted">Please leave out confidential information. Your details are used to respond to this enquiry; submitting does not subscribe you to any mailing list. <Link href="/legal#career-enquiries" className="text-accent-strong underline underline-offset-4">How your enquiry is handled</Link>.</p>
-          {status === "error" && <p role="alert" className="rounded-xl border border-flame/25 bg-flame-soft p-4 text-base text-flame">{error} You can also email <a href="mailto:hello@mubienahsan.com?subject=Career%20preparation%20pilot" className="break-all underline underline-offset-4">hello@mubienahsan.com</a>.</p>}
+          <p className="text-sm leading-relaxed text-muted">Please leave out confidential information. Your details are used to respond to this enquiry; submitting does not subscribe you to any mailing list. <Link href="/legal#workshop-enquiries" className="text-accent-strong underline underline-offset-4">How your enquiry is handled</Link>.</p>
+          {status === "error" && <p role="alert" className="rounded-xl border border-flame/25 bg-flame-soft p-4 text-base text-flame">{error} You can also email <a href="mailto:hello@mubienahsan.com?subject=AI%20workshop%20enquiry" className="break-all underline underline-offset-4">hello@mubienahsan.com</a>.</p>}
           <button type="submit" disabled={status === "sending"} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent-strong px-6 py-3 text-base font-medium text-white transition-colors hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-strong disabled:cursor-wait disabled:opacity-60">
-            {status === "sending" ? "Sending your enquiry…" : "Ask about the pilot"}
+            {status === "sending" ? "Sending your enquiry…" : "Enquire about the workshop"}
           </button>
           <p className="text-center text-sm text-muted">No payment or booking commitment.</p>
         </form>

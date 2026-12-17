@@ -14,8 +14,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
   // on every request tells crawlers that every page changed when it did not.
   const lastUpdated = new Date("2026-09-24");
   const reviewed = new Date("2026-11-23");
-  const careerUpdated = new Date("2026-11-24");
-  const careerPaths = new Set(["", "/about", "/legal", "/careers", "/careers/first-role"]);
+  const workshopPaths = new Set(["/ai-workshop", "/about", "/legal", "/courses"]);
+  const workshopUpdated = new Date("2026-12-17");
   const refreshedPaths = new Set([
     "", "/launch-review/execution-kit", "/projects", "/projects/ai-launch-review", "/research", "/research/autonomy-governance",
     "/research/learning-and-self-improvement", "/agents", "/courses",
@@ -32,8 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/lab`, lastModified: new Date("2026-12-04"), changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/frozentruth`, lastModified: new Date("2026-12-05"), changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/frozentruth/when-intelligence-becomes-cheaper`, lastModified: new Date("2026-12-05"), changeFrequency: "yearly", priority: 0.8 },
-    { url: `${SITE_URL}/careers`, lastModified: careerUpdated, changeFrequency: "monthly", priority: 0.9 },
-    { url: `${SITE_URL}/careers/first-role`, lastModified: careerUpdated, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/ai-workshop`, lastModified: workshopUpdated, changeFrequency: "monthly", priority: 0.9 },
     { url: SITE_URL, lastModified: lastUpdated, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/courses`, lastModified: lastUpdated, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/projects`, lastModified: lastUpdated, changeFrequency: "monthly", priority: 0.8 },
@@ -84,9 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [...staticPages, ...projectPages, ...coursePages, ...controlPages].map((page) => ({
     ...page,
-    lastModified: page.url === SITE_URL ? new Date("2026-12-05") : careerPaths.has(page.url.slice(SITE_URL.length))
-      ? careerUpdated
-      : refreshedPaths.has(page.url.slice(SITE_URL.length)) || page.url.startsWith(`${SITE_URL}/agents/`)
+    lastModified: page.url === SITE_URL ? workshopUpdated : workshopPaths.has(page.url.slice(SITE_URL.length)) ? workshopUpdated : refreshedPaths.has(page.url.slice(SITE_URL.length)) || page.url.startsWith(`${SITE_URL}/agents/`)
       ? reviewed
       : page.lastModified,
   }));
