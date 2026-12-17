@@ -28,7 +28,7 @@ export function CareerEnquiryForm() {
       }
       setStatus("sent");
     } catch (err) {
-      setError(err instanceof Error && err.name !== "TimeoutError" ? err.message : "The request timed out. Please try again or email me directly.");
+      setError(err instanceof Error && err.name !== "TimeoutError" ? err.message : "The request timed out. Please try again later.");
       setStatus("error");
     }
   }
