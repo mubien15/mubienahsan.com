@@ -24,7 +24,7 @@ export function CareerEnquiryForm() {
       });
       const result = await response.json();
       if (!response.ok || result.success !== true) {
-        throw new Error(result.error || "Your enquiry could not be sent. Please try again or email me directly.");
+        throw new Error(result.error || "Your enquiry could not be sent. Please try again later.");
       }
       setStatus("sent");
     } catch (err) {
@@ -83,7 +83,7 @@ export function CareerEnquiryForm() {
             </div>
           </fieldset>
           <p className="text-sm leading-relaxed text-muted">Please leave out confidential information. Your details are used to respond to this enquiry; submitting does not subscribe you to any mailing list. <Link href="/legal#workshop-enquiries" className="text-accent-strong underline underline-offset-4">How your enquiry is handled</Link>.</p>
-          {status === "error" && <p role="alert" className="rounded-xl border border-flame/25 bg-flame-soft p-4 text-base text-flame">{error} You can also email <a href="mailto:hello@mubienahsan.com?subject=AI%20workshop%20enquiry" className="break-all underline underline-offset-4">hello@mubienahsan.com</a>.</p>}
+          {status === "error" && <p role="alert" className="rounded-xl border border-flame/25 bg-flame-soft p-4 text-base text-flame">{error}</p>}
           <button type="submit" disabled={status === "sending"} className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-accent-strong px-6 py-3 text-base font-medium text-white transition-colors hover:brightness-95 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent-strong disabled:cursor-wait disabled:opacity-60">
             {status === "sending" ? "Sending your enquiry…" : "Enquire about the workshop"}
           </button>

@@ -134,7 +134,6 @@ export default function AIWorkshopPage() {
           <h2 id="enquiry-title" className="font-display mt-3 text-3xl tracking-tight text-ink sm:text-4xl">What would you like to solve?</h2>
           <p className="mt-5 text-lg leading-relaxed text-muted">Tell me how you use AI today and what you would like to achieve. I&apos;ll reply by email to discuss whether the workshop is a good fit.</p>
           <p className="mt-4 text-base leading-relaxed text-muted">The self-paced AI courses remain free. The workshop is individual, live, and tailored to your problem.</p>
-          <p className="mt-5 text-base leading-relaxed text-muted">Prefer email? Write to <a href="mailto:hello@mubienahsan.com?subject=AI%20workshop%20enquiry" className="break-all text-accent-strong underline underline-offset-4">hello@mubienahsan.com</a>.</p>
         </div>
         <CareerEnquiryForm />
       </section>

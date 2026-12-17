@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { emailShell, sendEmail, SENDER } from "@/lib/brevo";
+import { emailShell, sendEmail } from "@/lib/brevo";
 import { careerEnquiryHtml, parseCareerEnquiry } from "@/lib/career-enquiry";
 
 export const runtime = "nodejs";
@@ -42,9 +42,10 @@ export async function POST(request: Request) {
   if (!parsed.ok) return fail(parsed.error, 400);
 
   const apiKey = process.env.BREVO_API_KEY;
-  if (!apiKey) return fail("The enquiry form is temporarily unavailable. Please email me directly.", 503);
+  const recipient = process.env.WORKSHOP_ENQUIRY_EMAIL?.trim();
+  if (!apiKey || !recipient) return fail("The enquiry form is temporarily unavailable. Please try again later.", 503);
   const sent = await sendEmail({
-    to: SENDER.email,
+    to: recipient,
     subject: "New AI workshop enquiry",
     html: emailShell(careerEnquiryHtml(parsed.enquiry), { unsubscribe: false }),
   }, apiKey);
@@ -52,7 +53,7 @@ export async function POST(request: Request) {
   if (!sent.ok) {
     // Do not log the enquiry, its email address, or the provider response body.
     console.error("career-enquiry: delivery unavailable", sent.status ?? "network");
-    return fail("Your enquiry could not be delivered. Please try again or email me directly.", 503);
+    return fail("Your enquiry could not be delivered. Please try again later.", 503);
   }
   return NextResponse.json({ success: true });
 }
