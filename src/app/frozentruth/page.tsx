@@ -69,6 +69,19 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
             </div>
             </div>
           </article>
+          <article id="issue-003" className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
+            <Image src="/images/frozen-truth/issue-003.png" alt="A towering wave of ice rises above distant data-center lights on a frozen horizon." width={1672} height={1005} unoptimized className="aspect-video w-full rounded-2xl object-cover" />
+            <div>
+            <p className="text-xs font-semibold uppercase tracking-widest text-accent">Issue 003 · December 2026 · AI / Cybersecurity / Economics</p>
+            <h3 className="font-display mt-4 max-w-3xl text-3xl font-semibold leading-tight text-ink sm:text-4xl">The AI Tsunami of 2027</h3>
+            <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed text-ink">What if the next wave of AI is defined less by its capabilities than by the consequences of its adoption?</p>
+            <p className="mt-3 max-w-2xl leading-relaxed text-muted">In a departure from the usual format, I share three personal predictions for the year ahead: cyberattacks that force businesses offline and threaten AI infrastructure, the privacy and security paradox of voice-first technology, and the possibility that OpenAI explores an acquisition partner instead of pursuing an IPO. These are scenarios to think through, not outcomes set in stone.</p>
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
+              <Link href="#subscribe" className="text-sm font-semibold text-accent hover:underline">Subscribe free →</Link>
+              <span className="text-xs text-muted">Full edition reserved for subscribers</span>
+            </div>
+            </div>
+          </article>
         </div>
       </section>
       <section className="mt-12 grid gap-4 sm:grid-cols-2">
