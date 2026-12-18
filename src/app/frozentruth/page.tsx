@@ -13,15 +13,15 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
   const { status } = await searchParams;
   return (
     <Container className="py-10 sm:py-16">
-      <section className="relative overflow-hidden rounded-3xl bg-[#081a35] px-6 py-10 text-white sm:p-12 lg:p-16">
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,#2563c455,transparent_65%)]" />
+      <section className="brand-hero relative isolate overflow-hidden rounded-3xl bg-[#081a35] px-6 py-10 text-white sm:p-12 lg:p-16">
+        <div aria-hidden className="brand-hero-light pointer-events-none absolute inset-0 -z-10" />
         <div className="relative max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.19em] text-blue-200">An independent publication</p>
-          <h1 className="font-display mt-5 text-5xl font-semibold leading-none tracking-tight sm:text-7xl lg:text-8xl">Frozen Truth<span className="text-[#f28b54]">.</span></h1>
-          <p className="mt-3 text-sm font-medium text-blue-200">by Mubien Ahsan</p>
-          <p className="font-display mt-7 text-2xl font-semibold sm:text-3xl">Clarity for what comes next.</p>
-          <p className="mt-4 max-w-xl leading-relaxed text-blue-100">Independent perspectives on technology, economics, risk and a rapidly changing world. What is changing, why it matters, and what could happen next. Full editions are delivered exclusively to subscribers by email.</p>
-          <p className="mt-5 text-xs font-medium uppercase tracking-wider text-blue-200">Technology · Economics · Risk · Society · Subscriber-exclusive editions</p>
+          <p className="brand-enter text-xs font-semibold uppercase tracking-[0.19em] text-blue-200">An independent publication</p>
+          <h1 className="brand-phrase brand-delay-1 font-display mt-5 text-5xl font-semibold leading-none tracking-tight sm:text-7xl lg:text-8xl">Frozen Truth<span className="text-[#f28b54]">.</span></h1>
+          <p className="brand-enter brand-delay-2 mt-3 text-sm font-medium text-blue-200">by Mubien Ahsan</p>
+          <p className="brand-enter brand-delay-3 font-display mt-7 text-2xl font-semibold sm:text-3xl">Clarity for what comes next.</p>
+          <p className="brand-enter brand-delay-3 mt-4 max-w-xl leading-relaxed text-blue-100">Independent perspectives on technology, economics, risk and a rapidly changing world. What is changing, why it matters, and what could happen next. Full editions are delivered exclusively to subscribers by email.</p>
+          <p className="brand-enter brand-delay-4 mt-5 text-xs font-medium uppercase tracking-wider text-blue-200">Technology · Economics · Risk · Society · Subscriber-exclusive editions</p>
         </div>
       </section>
       <nav aria-label="Publication navigation" className="mt-5 flex flex-wrap gap-3">
@@ -43,7 +43,7 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
         <h2 className="font-display mt-2 text-3xl font-semibold text-ink">Edition previews</h2>
         <p className="mt-3 max-w-2xl leading-relaxed text-muted">Explore the ideas behind Frozen Truth, from the founding edition onward. Every complete article is reserved for email subscribers.</p>
         <div className="mt-6 grid gap-5">
-          <article id="issue-001" className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
+          <article id="issue-001" className="brand-scroll-in scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
             <Image src="/images/frozen-truth/issue-001.svg" alt="A single amber crystal stands out among countless blue crystalline shapes on a frozen landscape." width={1200} height={675} unoptimized className="aspect-video w-full rounded-2xl object-cover" />
             <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-accent">Issue 001 · December 2026 · AI / Economics / Work</p>
@@ -56,7 +56,7 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
             </div>
             </div>
           </article>
-          <article id="issue-002" className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
+          <article id="issue-002" className="brand-scroll-in scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
             <Image src="/images/frozen-truth/issue-002.svg" alt="A lone figure approaches a dark monolith with a narrow glowing edge in a vast frozen landscape." width={1200} height={675} unoptimized className="aspect-video w-full rounded-2xl object-cover" />
             <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-accent">Issue 002 · December 2026 · AI / Society / Governance</p>
@@ -69,7 +69,7 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
             </div>
             </div>
           </article>
-          <article id="issue-003" className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
+          <article id="issue-003" className="brand-scroll-in scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
             <div className="relative overflow-hidden rounded-2xl aspect-video">
               <Image src="/images/frozen-truth/issue-003.png" alt="A towering wave of ice rises above distant data-center lights on a frozen horizon." width={1672} height={1005} unoptimized className="h-full w-full object-cover" />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#081a35]/65 via-[#081a35]/15 to-transparent" />
@@ -89,8 +89,8 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
         </div>
       </section>
       <section className="mt-12 grid gap-4 sm:grid-cols-2">
-        <Link href="/research" className="rounded-2xl border border-line bg-surface p-6 hover:border-accent"><h2 className="font-display text-xl font-semibold text-ink">Go deeper</h2><p className="mt-2 text-sm leading-relaxed text-muted">Independent research, frameworks and sources.</p><span className="mt-4 inline-block text-sm font-semibold text-accent">Explore research →</span></Link>
-        <Link href="/lab" className="rounded-2xl border border-line bg-surface p-6 hover:border-accent"><h2 className="font-display text-xl font-semibold text-ink">Explore the implications</h2><p className="mt-2 text-sm leading-relaxed text-muted">Interactive experiments in the Future Lab.</p><span className="mt-4 inline-block text-sm font-semibold text-accent">Open the lab →</span></Link>
+        <Link href="/research" className="brand-flow-card rounded-2xl border border-line bg-surface p-6 hover:border-accent"><h2 className="font-display text-xl font-semibold text-ink">Go deeper</h2><p className="mt-2 text-sm leading-relaxed text-muted">Independent research, frameworks and sources.</p><span className="mt-4 inline-block text-sm font-semibold text-accent">Explore research →</span></Link>
+        <Link href="/lab" className="brand-flow-card rounded-2xl border border-line bg-surface p-6 hover:border-accent"><h2 className="font-display text-xl font-semibold text-ink">Explore the implications</h2><p className="mt-2 text-sm leading-relaxed text-muted">Interactive experiments in the Future Lab.</p><span className="mt-4 inline-block text-sm font-semibold text-accent">Open the lab →</span></Link>
       </section>
     </Container>
   );

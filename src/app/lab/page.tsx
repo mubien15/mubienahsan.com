@@ -11,10 +11,11 @@ export const metadata = pageMetadata("/lab", {
 export default function FutureLab() {
   return (
     <Container className="py-10 sm:py-16">
-      <section className="rounded-3xl bg-[#081a35] p-7 text-white sm:p-12">
-        <p className="text-xs font-semibold uppercase tracking-[0.2em] text-blue-200">Understand · Experience · Adapt</p>
-        <h1 className="font-display mt-4 text-5xl font-semibold tracking-tight sm:text-7xl">The Future Lab<span className="text-[#f28b54]">.</span></h1>
-        <p className="mt-5 max-w-2xl text-lg leading-relaxed text-blue-100">A place to test ideas about a changing world. Instead of simply reading about possible futures, change the assumptions and explore the consequences yourself.</p>
+      <section className="brand-hero relative isolate overflow-hidden rounded-3xl bg-[#081a35] p-7 text-white sm:p-12">
+        <div aria-hidden className="brand-hero-light pointer-events-none absolute inset-0 -z-10" />
+        <p className="brand-enter text-xs font-semibold uppercase tracking-[0.2em] text-blue-200">Understand · Experience · Adapt</p>
+        <h1 className="brand-phrase brand-delay-1 font-display mt-4 text-5xl font-semibold tracking-tight sm:text-7xl">The Future Lab<span className="text-[#f28b54]">.</span></h1>
+        <p className="brand-enter brand-delay-3 mt-5 max-w-2xl text-lg leading-relaxed text-blue-100">A place to test ideas about a changing world. Instead of simply reading about possible futures, change the assumptions and explore the consequences yourself.</p>
       </section>
       <nav aria-label="Future Lab topics" className="mt-5 flex flex-wrap gap-3"><Link href="#career-scenario" className="rounded-full bg-accent-soft px-4 py-2 text-sm font-semibold text-accent-strong">Experiments</Link><Link href="/projects" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Projects &amp; tools →</Link></nav>
       <section id="career-scenario" className="mt-12 scroll-mt-24">
@@ -29,7 +30,7 @@ export default function FutureLab() {
           <p className="mt-3"><a href="https://www.anthropic.com/research/labor-market-impacts" target="_blank" rel="noopener noreferrer" className="font-semibold text-accent underline underline-offset-4">Source: Labor market impacts of AI — Figure 2 (March 2026) ↗</a></p>
         </div>
       </section>
-      <section className="mt-14">
+      <section className="brand-scroll-in mt-14">
         <h2 className="font-display text-3xl font-semibold text-ink">More experiments to explore</h2>
         <div className="mt-5 grid gap-4 sm:grid-cols-2">
           {[
@@ -37,7 +38,7 @@ export default function FutureLab() {
             ["/research/autonomy-governance", "The oversight threshold", "Explore when human oversight stops being a meaningful safeguard."],
             ["/launch-review", "AI product launch review", "Work through the risks and evidence needed for a responsible AI launch."],
             ["/projects/fable", "Fable", "Explore a different way to practise difficult conversations."],
-          ].map(([href, title, description]) => <Link key={href} href={href} className="rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent"><h3 className="font-display text-xl font-semibold text-ink">{title}</h3><p className="mt-2 leading-relaxed text-muted">{description}</p><span className="mt-4 inline-block text-sm font-medium text-accent">Explore →</span></Link>)}
+          ].map(([href, title, description]) => <Link key={href} href={href} className="brand-flow-card rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-accent"><h3 className="font-display text-xl font-semibold text-ink">{title}</h3><p className="mt-2 leading-relaxed text-muted">{description}</p><span className="mt-4 inline-block text-sm font-medium text-accent">Explore →</span></Link>)}
         </div>
       </section>
       <div className="mt-10 flex flex-wrap gap-5 text-sm font-medium text-accent"><Link href="/frozentruth">Read Frozen Truth →</Link><Link href="/research">Explore the research →</Link><Link href="/courses">Build your AI skills →</Link></div>

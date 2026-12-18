@@ -298,3 +298,141 @@
     line-height: 1.7;
   }
 }
+
+
+/* Brand motion — one short, editorial reveal, then a settled page.
+   Pure CSS: no loader, autoplay video, layout animation or new dependency.
+   Decorative contours stay behind content and never capture pointer input. */
+.brand-hero-light {
+  background:
+    radial-gradient(ellipse at 86% 12%, rgb(57 112 184 / 0.46), transparent 65%),
+    radial-gradient(ellipse at 8% 105%, rgb(77 118 174 / 0.22), transparent 55%);
+}
+
+.brand-hero::before,
+.brand-hero::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid rgb(147 197 253 / 0.17);
+}
+
+.brand-hero::before {
+  width: 58%;
+  height: 50%;
+  top: -21%;
+  right: -11%;
+  border-radius: 0 0 4rem 4rem;
+  border-top: 0;
+  transform: rotate(-12deg);
+}
+
+.brand-hero::after {
+  width: 74%;
+  height: 54%;
+  bottom: -31%;
+  left: -19%;
+  border-radius: 5rem 5rem 0 0;
+  border-bottom: 0;
+  border-color: rgb(147 197 253 / 0.13);
+  transform: rotate(-12deg);
+}
+
+.brand-phrase { display: block; }
+.brand-delay-1 { --brand-delay: 75ms; }
+.brand-delay-2 { --brand-delay: 150ms; }
+.brand-delay-3 { --brand-delay: 225ms; }
+.brand-delay-4 { --brand-delay: 300ms; }
+.brand-delay-5 { --brand-delay: 375ms; }
+
+.brand-rule { position: relative; }
+.brand-rule::before {
+  content: "";
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: linear-gradient(90deg, #f28b54, #93c5fd 34%, transparent 78%);
+  opacity: 0.65;
+  pointer-events: none;
+}
+
+.brand-flow-card {
+  position: relative;
+  transition: border-color 220ms ease, background-color 220ms ease, box-shadow 280ms ease, transform 280ms ease;
+}
+.brand-flow-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 1.25rem;
+  right: 1.25rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #80ace3 35%, #f28b54 65%, transparent);
+  opacity: 0;
+  pointer-events: none;
+  transform: scaleX(0.15);
+  transition: opacity 250ms ease, transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.brand-flow-card:focus-visible::after { opacity: 1; transform: scaleX(1); }
+
+@media (hover: hover) and (pointer: fine) {
+  .brand-flow-card:hover {
+    box-shadow: 0 14px 32px -23px rgb(16 35 63 / 0.35);
+  }
+  .brand-flow-card:hover::after { opacity: 1; transform: scaleX(1); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .brand-hero::before { animation: brand-trace 950ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .brand-hero::after { animation: brand-trace 1150ms cubic-bezier(0.22, 1, 0.36, 1) 90ms both; }
+  .brand-enter {
+    animation: brand-enter 560ms cubic-bezier(0.22, 1, 0.36, 1) var(--brand-delay, 0ms) backwards;
+  }
+  .brand-phrase {
+    animation: brand-phrase 740ms cubic-bezier(0.22, 1, 0.36, 1) var(--brand-delay, 0ms) backwards;
+  }
+  .brand-signal { animation: brand-signal 1050ms ease-out both; }
+  .brand-rule::before { animation: brand-trace 950ms cubic-bezier(0.22, 1, 0.36, 1) 180ms backwards; }
+  .brand-enter:focus-within, .brand-enter:target { animation: none; }
+  @media (hover: hover) and (pointer: fine) {
+    .brand-flow-card:hover { transform: translateY(-3px); }
+  }
+
+  /* A progressive enhancement: older browsers keep the static archive.
+     Even at the start of the timeline, text remains readable. */
+  @supports (animation-timeline: view()) {
+    .brand-scroll-in {
+      animation: brand-scroll-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 75%;
+    }
+    .brand-scroll-in:focus-within, .brand-scroll-in:target { animation: none; }
+  }
+}
+
+@keyframes brand-trace {
+  from { clip-path: inset(-10% 100% -10% -10%); opacity: 0; }
+  to { clip-path: inset(-10% -10% -10% -10%); }
+}
+@keyframes brand-phrase {
+  from { opacity: 0.12; transform: translateY(0.32em); clip-path: inset(0 0 48% 0); }
+  to { opacity: 1; transform: translateY(0); clip-path: inset(-0.15em -0.1em -0.25em -0.1em); }
+}
+@keyframes brand-enter {
+  from { opacity: 0.45; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes brand-signal {
+  0% { box-shadow: 0 0 0 0 rgb(242 139 84 / 0.65); }
+  100% { box-shadow: 0 0 0 12px rgb(242 139 84 / 0); }
+}
+@keyframes brand-scroll-in {
+  from { opacity: 0.72; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 639px) {
+  .brand-hero::before { width: 88%; height: 31%; top: -12%; right: -30%; }
+  .brand-hero::after { width: 105%; height: 25%; bottom: -13%; left: -35%; }
+}
