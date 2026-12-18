@@ -51,25 +51,27 @@ export default function Home() {
     <>
       {/* Future Lab editorial hero */}
       <Container className="pt-8 sm:pt-12">
-        <section className="relative isolate overflow-hidden rounded-[2rem] border border-blue-900 bg-[#081a35] px-6 py-12 text-white sm:px-12 sm:py-16 lg:px-16">
-          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#24589c_0%,transparent_65%)]" />
-          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-[0.09] [background-image:linear-gradient(#93c5fd_1px,transparent_1px),linear-gradient(90deg,#93c5fd_1px,transparent_1px)] [background-size:44px_44px]" />
-          <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
+        <section className="brand-hero relative isolate overflow-hidden rounded-[2rem] border border-blue-900 bg-[#081a35] px-6 py-12 text-white sm:px-12 sm:py-16 lg:px-16">
+          <div aria-hidden className="brand-hero-light pointer-events-none absolute inset-0 -z-10" />
+          <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
             <div>
-              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-blue-200"><span className="h-2 w-2 rounded-full bg-[#f28b54]" /> Clarity for what comes next</p>
-              <h1 className="font-display mt-6 max-w-[16ch] text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
-                The world is changing. <span className="text-blue-300">Understand it. Explore it. Prepare for it.</span>
+              <p className="brand-enter flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-blue-200"><span className="brand-signal h-2 w-2 rounded-full bg-[#f28b54]" /> Clarity for what comes next</p>
+              <h1 className="font-display mt-6 max-w-[18ch] text-[clamp(2.05rem,10.3vw,2.65rem)] font-semibold leading-[1.06] tracking-tight sm:text-6xl lg:text-[clamp(3.6rem,5.25vw,5rem)]">
+                <span className="brand-phrase brand-delay-1">The world is changing.</span>{" "}
+                <span className="brand-phrase brand-delay-2 text-blue-300">Understand it.</span>{" "}
+                <span className="brand-phrase brand-delay-3 text-blue-300">Explore it.</span>{" "}
+                <span className="brand-phrase brand-delay-4 text-blue-300">Prepare for it.</span>
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-relaxed text-blue-100/90">
+              <p className="brand-enter brand-delay-4 mt-6 max-w-xl text-lg leading-relaxed text-blue-100/90">
                 Independent research, interactive experiments and practical education at the intersection of technology, risk and the future of work.
               </p>
-              <div className="mt-8 flex flex-wrap gap-3">
+              <div className="brand-enter brand-delay-5 mt-8 flex flex-wrap gap-3">
                 <Link href="#frozen-truth-signup" className="rounded-full bg-blue-200 px-6 py-3 font-semibold text-[#081a35] transition-colors hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Subscribe to Frozen Truth →</Link>
                 <Link href="/lab" className="rounded-full border border-blue-300/60 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10">Explore the Future Lab</Link>
               </div>
             </div>
             <div className="space-y-4">
-              <section id="frozen-truth-signup" aria-labelledby="home-newsletter-title" className="scroll-mt-28 rounded-2xl border border-blue-200/60 bg-[#edf4fc] p-5 text-ink shadow-xl sm:p-6">
+              <section id="frozen-truth-signup" aria-labelledby="home-newsletter-title" className="brand-enter brand-delay-3 scroll-mt-28 rounded-2xl border border-blue-200/60 bg-[#edf4fc] p-5 text-ink shadow-xl sm:p-6">
                 <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent-strong"><span aria-hidden className="h-2 w-2 rounded-full bg-[#f28b54]" /> Free newsletter</p>
                 <h2 id="home-newsletter-title" className="font-display mt-3 text-3xl font-semibold tracking-tight text-[#081a35] sm:text-4xl">Frozen Truth<span className="text-[#c45529]">.</span></h2>
                 <p className="mt-1 text-xs font-medium text-muted">by Mubien Ahsan</p>
@@ -79,7 +81,7 @@ export default function Home() {
                 <p className="mt-3 text-xs leading-relaxed text-muted">Free to read. Confirm by email. Unsubscribe anytime. <Link href="/legal#mail" className="underline underline-offset-2">Privacy</Link></p>
                 <Link href="/frozentruth#archive" className="mt-4 inline-block text-sm font-semibold text-accent-strong hover:underline">Explore edition previews →</Link>
               </section>
-              <div className="rounded-2xl border border-blue-300/25 bg-white/5 p-5 sm:p-6">
+              <div className="brand-enter brand-delay-5 rounded-2xl border border-blue-300/25 bg-white/5 p-5 sm:p-6">
               <div className="flex items-center gap-4">
                 <div className="relative aspect-square w-16 shrink-0 overflow-hidden rounded-full border border-blue-300/40 sm:w-20"><Image src="/images/mubien-portrait.webp" alt="Mubien Ahsan" fill sizes="80px" className="object-cover" /></div>
                 <div><p className="font-display text-xl font-semibold">Mubien Ahsan</p><p className="mt-1 text-xs text-blue-200">Independent research &amp; experiments</p></div>
@@ -89,26 +91,30 @@ export default function Home() {
             </div>
             </div>
           </div>
-          <div className="mt-10 border-t border-blue-300/25 pt-5 text-xs font-medium uppercase tracking-[0.18em] text-blue-200">Understand · Experience · Adapt</div>
+          <div className="brand-rule mt-10 border-t border-blue-300/25 pt-5 text-xs font-medium uppercase tracking-[0.18em] text-blue-200">Understand · Experience · Adapt</div>
         </section>
       </Container>
 
       <Container className="pt-10 sm:pt-14">
         <section id="start-here" className="grid scroll-mt-24 gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-          <Link href="/lab#career-scenario" className="group rounded-3xl border border-blue-200 bg-surface p-7 transition-colors hover:border-accent sm:p-10">
+          <Reveal className="h-full" y={14}>
+          <Link href="/lab#career-scenario" className="brand-flow-card group block h-full rounded-3xl border border-blue-200 bg-surface p-7 transition-colors hover:border-accent sm:p-10">
             <Eyebrow tone="accent">Future Lab / Experiment 001</Eyebrow>
             <h2 className="font-display mt-4 text-3xl leading-tight text-ink sm:text-4xl">Your profession in 2030</h2>
             <p className="mt-4 text-lg leading-relaxed text-muted">Explore 22 occupational groups, compare AI capability with observed exposure, and test your own 2030 adoption scenario.</p>
             <div className="mt-6 grid grid-cols-2 gap-3 rounded-xl bg-paper p-4"><div><p className="font-display text-3xl font-semibold text-accent">22</p><p className="mt-1 text-xs text-muted">Occupational groups</p></div><div><p className="font-display text-3xl font-semibold text-accent">2030</p><p className="mt-1 text-xs text-muted">Interactive scenarios</p></div></div>
             <span className="mt-5 inline-block text-sm font-semibold text-accent">Run the experiment →</span>
           </Link>
-          <Link href="/frozentruth#issue-002" className="group flex flex-col justify-between rounded-3xl border border-blue-200 bg-accent-soft p-7 transition-colors hover:border-accent sm:p-10">
+          </Reveal>
+          <Reveal className="h-full" delay={0.1} y={14}>
+          <Link href="/frozentruth#issue-002" className="brand-flow-card group flex h-full flex-col justify-between rounded-3xl border border-blue-200 bg-accent-soft p-7 transition-colors hover:border-accent sm:p-10">
             <div><Eyebrow tone="accent">Frozen Truth / Issue 002</Eyebrow>
               <h2 className="font-display mt-4 text-3xl leading-tight text-ink">The Singularity Won’t Announce Itself</h2>
               <p className="mt-4 leading-relaxed text-muted">What happens when technological progress moves faster than humanity’s ability to comprehend it? Full editions are exclusive to email subscribers.</p>
             </div>
             <span className="mt-8 text-sm font-semibold text-accent">Explore the preview →</span>
           </Link>
+          </Reveal>
         </section>
       </Container>
 
@@ -180,7 +186,7 @@ export default function Home() {
               <div className="mt-8 grid gap-4 lg:grid-cols-[1.45fr_0.85fr]">
                 <Link
                   href="/agents#permission-test"
-                  className="group flex min-h-[24rem] flex-col justify-between rounded-3xl border border-grape/30 bg-surface p-6 transition-colors hover:border-grape/75 sm:p-8"
+                  className="brand-flow-card group flex min-h-[24rem] flex-col justify-between rounded-3xl border border-grape/30 bg-surface p-6 transition-colors hover:border-grape/75 sm:p-8"
                 >
                   <div>
                     <div className="flex flex-wrap items-center gap-3">
@@ -273,7 +279,7 @@ export default function Home() {
               <div>
                 <Link
                   href="/launch-review/execution-kit"
-                  className="group block overflow-hidden rounded-2xl border border-line bg-paper shadow-sm"
+                  className="brand-flow-card group block overflow-hidden rounded-2xl border border-line bg-paper shadow-sm"
                 >
                   <Image
                     src="/images/execution-kit/workbook-overview.png"
@@ -412,7 +418,7 @@ export default function Home() {
                 </div>
               </div>
 
-              <Link href="/ai-workshop" className="mt-6 block rounded-2xl border border-accent/25 bg-accent-soft/50 p-5 transition-colors hover:border-accent sm:p-6">
+              <Link href="/ai-workshop" className="brand-flow-card mt-6 block rounded-2xl border border-accent/25 bg-accent-soft/50 p-5 transition-colors hover:border-accent sm:p-6">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <h3 className="font-display text-2xl text-ink">Bring a real problem. Build with AI.</h3>
                   <span className="font-medium text-accent-strong">90 minutes · CA$99 →</span>
@@ -424,7 +430,7 @@ export default function Home() {
                   <li key={course.slug}>
                     <Link
                       href={`/courses/${course.slug}`}
-                      className="group flex h-full flex-col rounded-2xl border border-blue-200 bg-surface p-5 transition-colors hover:border-accent"
+                      className="brand-flow-card group flex h-full flex-col rounded-2xl border border-blue-200 bg-surface p-5 transition-colors hover:border-accent"
                     >
                       <span className="font-display text-sm font-semibold text-accent">
                         {String(i + 1).padStart(2, "0")}
