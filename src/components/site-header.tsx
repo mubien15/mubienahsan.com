@@ -27,9 +27,9 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-line bg-paper" style={{ backgroundColor: "#edf4fc" }}>
       <Container className="flex h-16 items-center justify-between">
         <Link href="/" aria-label="Mubien home" className="group flex min-w-0 items-center gap-2.5">
-          <LogoMark className="h-7 w-7 text-[#c45529] transition-colors group-hover:text-[#a5411d]" />
+          <LogoMark className="h-7 w-7 text-orange transition-colors group-hover:text-orange-strong" />
           <span className="font-display text-lg font-semibold tracking-tight text-ink">
-            mubienahsan<span className="text-[#c45529]">.com</span>
+            mubienahsan<span className="text-orange">.com</span>
           </span>
           <span aria-hidden className="hidden h-4 w-px bg-line sm:block lg:hidden xl:block" />
           <span className="hidden max-w-28 text-[0.68rem] leading-[1.15] text-muted sm:block sm:max-w-none sm:text-xs lg:hidden xl:block">
@@ -47,7 +47,7 @@ export function SiteHeader() {
               className={cn(
                 "rounded-full px-2.5 py-1.5 text-sm transition-colors",
                 isActive(link)
-                  ? "bg-accent-soft text-accent-strong"
+                  ? "bg-orange-soft text-orange-strong"
                   : "text-muted hover:text-ink"
               )}
             >
@@ -102,7 +102,7 @@ export function SiteHeader() {
                   className={cn(
                     "rounded-xl px-3 py-2.5",
                     isActive(link)
-                      ? "bg-accent-soft/70 text-accent-strong"
+                      ? "bg-orange-soft text-orange-strong"
                       : "text-ink hover:bg-sunken"
                   )}
                 >
@@ -110,7 +110,7 @@ export function SiteHeader() {
                   <span
                     className={cn(
                       "mt-0.5 block text-xs leading-5",
-                      isActive(link) ? "text-accent-strong/75" : "text-muted"
+                      isActive(link) ? "text-orange-strong" : "text-muted"
                     )}
                   >
                     {link.summary}

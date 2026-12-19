@@ -10,11 +10,11 @@ export function SiteFooter() {
   return (
     <footer className="mt-24 bg-surface/40">
       {/* Colorful accent strip */}
-      <div className="h-1 w-full bg-gradient-to-r from-blue-900 via-blue-500 to-sky-300" />
+      <div className="h-1 w-full bg-gradient-to-r from-blue-900 via-blue-500 to-orange-bright" />
       <Container className="flex flex-col gap-8 py-12 sm:flex-row sm:items-start sm:justify-between">
         <div className="max-w-sm">
           <div className="flex items-center gap-3">
-            <LogoMark className="h-10 w-10 text-[#c45529]" />
+            <LogoMark className="h-10 w-10 text-orange" />
             <div>
               <p className="font-display text-lg font-semibold text-ink">Mubien</p>
               <p className="mt-0.5 text-xs leading-5 text-muted">
@@ -42,7 +42,7 @@ export function SiteFooter() {
                 {link.label}
               </Link>
             ))}
-            <Link href="/frozentruth#subscribe" className="font-medium text-accent">Subscribe to Frozen Truth</Link>
+            <Link href="/frozentruth#subscribe" className="font-medium text-orange-strong">Subscribe to Frozen Truth</Link>
             <SubscribeLink>Get the free guide</SubscribeLink>
           </nav>
 

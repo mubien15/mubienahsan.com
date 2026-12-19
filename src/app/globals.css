@@ -2,7 +2,7 @@
 
 /*
   mubienahsan.com identity
-  Cool blue editorial palette, with distinct category colors and warm brand details.
+  Cool blue editorial palette with a restrained, high-contrast orange brand accent.
   Figtree (bold display) + Geist (sans body) + Geist Mono.
   Category colors: mint / flame / grape / gold.
   Light theme only, on purpose: no dark mode, so every visitor sees the same thing.
@@ -25,6 +25,12 @@
   --accent: #2563c4;
   --accent-strong: #174a9c;
   --accent-soft: #e0edff;
+
+  /* Orange is reserved for key actions and editorial highlights. */
+  --orange: #b84920;
+  --orange-strong: #9e3d17;
+  --orange-bright: #ff9b61;
+  --orange-soft: #fff0e5;
 
   /* Restrained supporting tones; semantic labels remain distinct. */
   --mint: #08756d; /* teal */
@@ -60,6 +66,10 @@
   --color-accent: var(--accent);
   --color-accent-strong: var(--accent-strong);
   --color-accent-soft: var(--accent-soft);
+  --color-orange: var(--orange);
+  --color-orange-strong: var(--orange-strong);
+  --color-orange-bright: var(--orange-bright);
+  --color-orange-soft: var(--orange-soft);
 
   --color-mint: var(--mint);
   --color-mint-soft: var(--mint-soft);
