@@ -26,11 +26,12 @@
   --accent-strong: #174a9c;
   --accent-soft: #e0edff;
 
-  /* Orange is reserved for key actions and editorial highlights. */
-  --orange: #b84920;
-  --orange-strong: #9e3d17;
-  --orange-bright: #ff9b61;
-  --orange-soft: #fff0e5;
+  /* One brand orange: the same exact color on the logo, highlights and buttons.
+     Older accent names deliberately resolve to the same color for compatibility. */
+  --orange: #e5651f;
+  --orange-strong: var(--orange);
+  --orange-bright: var(--orange);
+  --orange-soft: var(--surface);
 
   /* Restrained supporting tones; semantic labels remain distinct. */
   --mint: #08756d; /* teal */

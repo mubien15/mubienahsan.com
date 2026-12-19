@@ -27,7 +27,7 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-line bg-paper" style={{ backgroundColor: "#edf4fc" }}>
       <Container className="flex h-16 items-center justify-between">
         <Link href="/" aria-label="Mubien home" className="group flex min-w-0 items-center gap-2.5">
-          <LogoMark className="h-7 w-7 text-orange transition-colors group-hover:text-orange-strong" />
+          <LogoMark className="h-7 w-7 text-orange transition-transform group-hover:scale-105" />
           <span className="font-display text-lg font-semibold tracking-tight text-ink">
             mubienahsan<span className="text-orange">.com</span>
           </span>
@@ -47,7 +47,7 @@ export function SiteHeader() {
               className={cn(
                 "rounded-full px-2.5 py-1.5 text-sm transition-colors",
                 isActive(link)
-                  ? "bg-orange-soft text-orange-strong"
+                  ? "bg-orange text-ink"
                   : "text-muted hover:text-ink"
               )}
             >
@@ -102,7 +102,7 @@ export function SiteHeader() {
                   className={cn(
                     "rounded-xl px-3 py-2.5",
                     isActive(link)
-                      ? "bg-orange-soft text-orange-strong"
+                      ? "bg-orange text-ink"
                       : "text-ink hover:bg-sunken"
                   )}
                 >
@@ -110,7 +110,7 @@ export function SiteHeader() {
                   <span
                     className={cn(
                       "mt-0.5 block text-xs leading-5",
-                      isActive(link) ? "text-orange-strong" : "text-muted"
+                      isActive(link) ? "text-ink" : "text-muted"
                     )}
                   >
                     {link.summary}

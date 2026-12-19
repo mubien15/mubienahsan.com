@@ -56,28 +56,28 @@ export default function Home() {
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-[0.09] [background-image:linear-gradient(#93c5fd_1px,transparent_1px),linear-gradient(90deg,#93c5fd_1px,transparent_1px)] [background-size:44px_44px]" />
           <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
-              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-blue-200"><span className="h-2 w-2 rounded-full bg-orange-bright" /> Clarity for what comes next</p>
+              <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-blue-200"><span className="h-2 w-2 rounded-full bg-orange" /> Clarity for what comes next</p>
               <h1 className="font-display mt-6 max-w-[16ch] text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
-                The world is changing. <span className="text-blue-300">Understand it. Explore it.</span>{" "}<span className="text-orange-bright">Prepare for it.</span>
+                The world is changing. <span className="text-blue-300">Understand it. Explore it.</span>{" "}<span className="text-orange">Prepare for it.</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-blue-100/90">
                 Independent research, interactive experiments and practical education at the intersection of technology, risk and the future of work.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="#frozen-truth-signup" className="rounded-full bg-orange-bright px-6 py-3 font-semibold text-[#081a35] transition-colors hover:bg-orange-soft focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Subscribe to Frozen Truth →</Link>
+                <Link href="#frozen-truth-signup" className="rounded-full bg-orange px-6 py-3 font-semibold text-[#081a35] transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Subscribe to Frozen Truth →</Link>
                 <Link href="/lab" className="rounded-full border border-blue-300/60 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10">Explore the Future Lab</Link>
               </div>
             </div>
             <div className="space-y-4">
-              <section id="frozen-truth-signup" aria-labelledby="home-newsletter-title" className="scroll-mt-28 rounded-2xl border border-orange-bright/60 bg-[#fffaf5] p-5 text-ink shadow-xl sm:p-6">
-                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent-strong"><span aria-hidden className="h-2 w-2 rounded-full bg-orange-bright" /> Free newsletter</p>
+              <section id="frozen-truth-signup" aria-labelledby="home-newsletter-title" className="scroll-mt-28 rounded-2xl border border-orange bg-surface p-5 text-ink shadow-xl sm:p-6">
+                <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent-strong"><span aria-hidden className="h-2 w-2 rounded-full bg-orange" /> Free newsletter</p>
                 <h2 id="home-newsletter-title" className="font-display mt-3 text-3xl font-semibold tracking-tight text-[#081a35] sm:text-4xl">Frozen Truth<span className="text-orange">.</span></h2>
                 <p className="mt-1 text-xs font-medium text-muted">by Mubien Ahsan</p>
                 <p className="font-display mt-4 text-lg font-semibold leading-snug text-[#081a35]">Clarity for what comes next.</p>
                 <p className="mt-2 text-sm leading-relaxed text-muted">Independent, research-backed perspectives on technology, economics, risk and society. Full editions are exclusively for email subscribers.</p>
                 <SubscribeForm source="frozen-truth" submitLabel="Subscribe free" className="mt-5" />
                 <p className="mt-3 text-xs leading-relaxed text-muted">Free to read. Confirm by email. Unsubscribe anytime. <Link href="/legal#mail" className="underline underline-offset-2">Privacy</Link></p>
-                <Link href="/frozentruth#archive" className="mt-4 inline-block text-sm font-semibold text-orange-strong hover:underline">Explore edition previews →</Link>
+                <Link href="/frozentruth#archive" className="mt-4 inline-block text-sm font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Explore edition previews →</Link>
               </section>
               <div className="rounded-2xl border border-blue-300/25 bg-white/5 p-5 sm:p-6">
               <div className="flex items-center gap-4">
@@ -102,12 +102,12 @@ export default function Home() {
             <div className="mt-6 grid grid-cols-2 gap-3 rounded-xl bg-paper p-4"><div><p className="font-display text-3xl font-semibold text-accent">22</p><p className="mt-1 text-xs text-muted">Occupational groups</p></div><div><p className="font-display text-3xl font-semibold text-accent">2030</p><p className="mt-1 text-xs text-muted">Interactive scenarios</p></div></div>
             <span className="mt-5 inline-block text-sm font-semibold text-accent">Run the experiment →</span>
           </Link>
-          <Link href="/frozentruth#issue-002" className="group flex flex-col justify-between rounded-3xl border border-orange/20 bg-orange-soft p-7 transition-colors hover:border-orange sm:p-10">
-            <div><Eyebrow tone="flame">Frozen Truth / Issue 002</Eyebrow>
+          <Link href="/frozentruth#issue-002" className="group flex flex-col justify-between rounded-3xl border border-line bg-surface p-7 transition-colors hover:border-orange sm:p-10">
+            <div><span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-ink"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-orange" />Frozen Truth / Issue 002</span>
               <h2 className="font-display mt-4 text-3xl leading-tight text-ink">The Singularity Won’t Announce Itself</h2>
               <p className="mt-4 leading-relaxed text-muted">What happens when technological progress moves faster than humanity’s ability to comprehend it? Full editions are exclusive to email subscribers.</p>
             </div>
-            <span className="mt-8 text-sm font-semibold text-orange-strong">Explore the preview →</span>
+            <span className="mt-8 text-sm font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Explore the preview →</span>
           </Link>
         </section>
       </Container>
@@ -310,14 +310,14 @@ export default function Home() {
       <Container className="py-16">
         <Reveal className="mb-8 flex items-end justify-between">
           <div>
-            <Eyebrow tone="flame">Selected builds</Eyebrow>
+            <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-ink"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-orange" />Selected builds</span>
             <h2 className="font-display mt-3 text-3xl tracking-tight text-ink sm:text-4xl">
               Ideas tested by making them real
             </h2>
           </div>
           <Link
             href="/projects"
-            className="hidden text-sm font-medium text-flame hover:underline sm:block"
+            className="hidden text-sm font-medium text-ink underline decoration-orange decoration-2 underline-offset-4 sm:block"
           >
             All projects →
           </Link>

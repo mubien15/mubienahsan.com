@@ -108,8 +108,8 @@ export function SubscribePopup() {
         {mode === "newsletter" ? <>
           <div className="relative isolate overflow-hidden bg-[#081a35] px-6 pb-7 pt-8 text-white sm:px-8 sm:pt-9">
             <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#24589c_0%,transparent_70%)]" />
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange-bright">An independent publication</p>
-            <h2 id="subscribe-popup-title" className="font-display mt-3 pr-5 text-4xl font-semibold tracking-tight sm:text-5xl">Frozen Truth<span className="text-orange-bright">.</span></h2>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">An independent publication</p>
+            <h2 id="subscribe-popup-title" className="font-display mt-3 pr-5 text-4xl font-semibold tracking-tight sm:text-5xl">Frozen Truth<span className="text-orange">.</span></h2>
             <p className="mt-2 text-xs font-medium text-blue-200">by Mubien Ahsan</p>
             <p className="font-display mt-5 text-xl font-semibold text-blue-100">Clarity for what comes next.</p>
           </div>
@@ -120,7 +120,7 @@ export function SubscribePopup() {
             <p className="mt-3 text-xs leading-relaxed text-muted">Free to subscribe. Confirm by email. Unsubscribe anytime. <Link href="/legal#mail" onClick={dismiss} className="underline">Privacy</Link></p>
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
               <button type="button" onClick={dismiss} className="text-sm font-medium text-muted underline underline-offset-4 hover:text-ink">Not now</button>
-              <Link href="/frozentruth#archive" onClick={dismiss} className="text-sm font-semibold text-orange-strong hover:underline">See edition previews →</Link>
+              <Link href="/frozentruth#archive" onClick={dismiss} className="text-sm font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">See edition previews →</Link>
             </div>
           </div>
         </> : <>

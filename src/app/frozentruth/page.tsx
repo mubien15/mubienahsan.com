@@ -16,8 +16,8 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
       <section className="relative overflow-hidden rounded-3xl bg-[#081a35] px-6 py-10 text-white sm:p-12 lg:p-16">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,#2563c455,transparent_65%)]" />
         <div className="relative max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.19em] text-orange-bright">An independent publication</p>
-          <h1 className="font-display mt-5 text-5xl font-semibold leading-none tracking-tight sm:text-7xl lg:text-8xl">Frozen Truth<span className="text-orange-bright">.</span></h1>
+          <p className="text-xs font-semibold uppercase tracking-[0.19em] text-orange">An independent publication</p>
+          <h1 className="font-display mt-5 text-5xl font-semibold leading-none tracking-tight sm:text-7xl lg:text-8xl">Frozen Truth<span className="text-orange">.</span></h1>
           <p className="mt-3 text-sm font-medium text-blue-200">by Mubien Ahsan</p>
           <p className="font-display mt-7 text-2xl font-semibold sm:text-3xl">Clarity for what comes next.</p>
           <p className="mt-4 max-w-xl leading-relaxed text-blue-100">Independent perspectives on technology, economics, risk and a rapidly changing world. What is changing, why it matters, and what could happen next. Full editions are delivered exclusively to subscribers by email.</p>
@@ -25,11 +25,11 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
         </div>
       </section>
       <nav aria-label="Publication navigation" className="mt-5 flex flex-wrap gap-3">
-        <Link href="#archive" className="rounded-full bg-orange-soft px-4 py-2 text-sm font-semibold text-orange-strong">Edition previews</Link>
+        <Link href="#archive" className="rounded-full bg-orange px-4 py-2 text-sm font-semibold text-ink">Edition previews</Link>
         <Link href="/research" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Research →</Link>
         <Link href="/library" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Library →</Link>
       </nav>
-      <section id="subscribe" className="mt-8 scroll-mt-24 rounded-3xl border border-orange/20 bg-orange-soft p-6 sm:p-9">
+      <section id="subscribe" className="mt-8 scroll-mt-24 rounded-3xl border border-orange bg-surface p-6 sm:p-9">
         <div className="max-w-2xl">
           <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">Independent thinking. Delivered to your inbox.</h2>
           <p className="mt-3 leading-relaxed text-muted">Get the complete research-backed articles, original perspectives and references exclusively by email. The website publishes only previews. Free to subscribe. Unsubscribe anytime.</p>
@@ -51,7 +51,7 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
             <p className="mt-4 max-w-2xl leading-relaxed text-muted">As AI lowers the cost of producing answers, the economics of knowledge work could change fundamentally. This edition examines where economic value may move, why cheaper output is not necessarily more productive work, and what the growing importance of judgment, verification and trust could mean for careers and organizations.</p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
               <Link href="/frozentruth/when-intelligence-becomes-cheaper" className="text-sm font-semibold text-accent hover:underline">Read the preview →</Link>
-              <Link href="#subscribe" className="text-sm font-semibold text-orange-strong hover:underline">Subscribe free →</Link>
+              <Link href="#subscribe" className="text-sm font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Subscribe free →</Link>
               <span className="text-xs text-muted">Full edition reserved for subscribers</span>
             </div>
             </div>
@@ -64,7 +64,7 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
             <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed text-ink">What happens when technological progress moves faster than humanity’s ability to comprehend it?</p>
             <p className="mt-3 max-w-2xl leading-relaxed text-muted">The technological singularity is often imagined as a dramatic turning point. But what if it arrives gradually, through breakthroughs that become ordinary before we understand their consequences? Taking Sam Altman’s remarks about living through the singularity as a starting point, this edition explores how AI-assisted research could accelerate the development of AI itself, why human institutions operate on a different clock, and how the gap between technological capability and meaningful oversight could become a systemic risk. It distinguishes what is already happening from what remains hypothetical.</p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
-              <Link href="#subscribe" className="text-sm font-semibold text-orange-strong hover:underline">Subscribe free →</Link>
+              <Link href="#subscribe" className="text-sm font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Subscribe free →</Link>
               <span className="text-xs text-muted">Full edition reserved for subscribers</span>
             </div>
             </div>
@@ -73,7 +73,7 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
             <div className="relative overflow-hidden rounded-2xl aspect-video">
               <Image src="/images/frozen-truth/issue-003.png" alt="A towering wave of ice rises above distant data-center lights on a frozen horizon." width={1672} height={1005} unoptimized className="h-full w-full object-cover" />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#081a35]/65 via-[#081a35]/15 to-transparent" />
-              <span className="absolute bottom-4 left-5 font-display text-5xl font-semibold tracking-tight text-white drop-shadow-lg sm:text-6xl">2027<span className="text-orange-bright">.</span></span>
+              <span className="absolute bottom-4 left-5 font-display text-5xl font-semibold tracking-tight text-white drop-shadow-lg sm:text-6xl">2027<span className="text-orange">.</span></span>
             </div>
             <div>
             <p className="text-xs font-semibold uppercase tracking-widest text-accent">Issue 003 · December 2026 · AI / Cybersecurity / Society</p>
@@ -81,7 +81,7 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
             <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed text-ink">My view on the year ahead: what happens when technology accelerates faster than our ability to adapt?</p>
             <p className="mt-3 max-w-2xl leading-relaxed text-muted">The final months of 2026 offered a glimpse of a more connected, more vulnerable world. In this edition, I explore why businesses may deliberately disconnect to protect critical operations, why AI infrastructure could become a major target, how voice-first technology could change our relationship with screens, and how accelerating AI development may shift us from convenience to dependence. These are personal views grounded in developments already underway, not certainties about the future.</p>
             <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
-              <Link href="#subscribe" className="text-sm font-semibold text-orange-strong hover:underline">Subscribe free →</Link>
+              <Link href="#subscribe" className="text-sm font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Subscribe free →</Link>
               <span className="text-xs text-muted">Full edition reserved for subscribers</span>
             </div>
             </div>
