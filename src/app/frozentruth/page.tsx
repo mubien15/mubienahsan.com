@@ -25,7 +25,7 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
         </div>
       </section>
       <nav aria-label="Publication navigation" className="mt-5 flex flex-wrap gap-3">
-        <Link href="#archive" className="rounded-full bg-orange px-4 py-2 text-sm font-semibold text-ink">Edition previews</Link>
+        <Link href="#archive" className="rounded-full bg-orange px-4 py-2 text-sm font-semibold text-white">Edition previews</Link>
         <Link href="/research" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Research →</Link>
         <Link href="/library" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Library →</Link>
       </nav>

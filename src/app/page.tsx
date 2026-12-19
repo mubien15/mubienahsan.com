@@ -64,7 +64,7 @@ export default function Home() {
                 Independent research, interactive experiments and practical education at the intersection of technology, risk and the future of work.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="#frozen-truth-signup" className="rounded-full bg-orange px-6 py-3 font-semibold text-[#081a35] transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Subscribe to Frozen Truth →</Link>
+                <Link href="#frozen-truth-signup" className="rounded-full bg-orange px-6 py-3 font-semibold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Subscribe to Frozen Truth →</Link>
                 <Link href="/lab" className="rounded-full border border-blue-300/60 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10">Explore the Future Lab</Link>
               </div>
             </div>

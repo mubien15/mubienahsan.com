@@ -47,7 +47,7 @@ export function SiteHeader() {
               className={cn(
                 "rounded-full px-2.5 py-1.5 text-sm transition-colors",
                 isActive(link)
-                  ? "bg-orange text-ink"
+                  ? "bg-orange text-white"
                   : "text-muted hover:text-ink"
               )}
             >
@@ -102,7 +102,7 @@ export function SiteHeader() {
                   className={cn(
                     "rounded-xl px-3 py-2.5",
                     isActive(link)
-                      ? "bg-orange text-ink"
+                      ? "bg-orange text-white"
                       : "text-ink hover:bg-sunken"
                   )}
                 >
@@ -110,7 +110,7 @@ export function SiteHeader() {
                   <span
                     className={cn(
                       "mt-0.5 block text-xs leading-5",
-                      isActive(link) ? "text-ink" : "text-muted"
+                      isActive(link) ? "text-white" : "text-muted"
                     )}
                   >
                     {link.summary}
