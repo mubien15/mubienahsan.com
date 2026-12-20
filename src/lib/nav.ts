@@ -7,7 +7,7 @@ export type NavLink = {
 };
 
 export const NAV_LINKS: NavLink[] = [
-  { href: "/frozentruth", label: "Frozen Truth", summary: "Independent newsletter", owns: ["/briefing"] },
+  { href: "/frozentruth", label: "Frozen Truth", summary: "Independent newsletter", owns: ["/briefing", "/topics", "/playbooks"] },
   { href: "/research", label: "Research", summary: "In-depth investigations and frameworks", owns: ["/agents", "/library"] },
   { href: "/projects", label: "Builds", summary: "AI products, tools and experiments", owns: ["/lab", "/launch-review"] },
   { href: "/courses", label: "Learn", summary: "Free AI courses and individual workshops", owns: ["/ai-workshop", "/careers"] },

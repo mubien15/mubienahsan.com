@@ -7,3 +7,5 @@ This version has breaking changes — APIs, conventions, and file structure may 
 # Personal website editorial policy
 
 Keep Mubien's employer anonymous in all public-facing bios and website copy. Refer to the role at “a Big Four firm” or in “Big Four consulting” when relevant. All site content and projects are personal and independent; do not imply employer endorsement.
+
+Keep full Frozen Truth editions email-exclusive. Do not modify the existing signup forms, sources, pop-up, or confirmation flow as part of editorial changes. Use src/content/editorial.ts as the shared edition/topic/resource index; add new public previews there and retain existing issue anchors. AI playbooks are separate public educational resources, not newsletter editions.

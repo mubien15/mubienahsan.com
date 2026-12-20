@@ -1,0 +1,246 @@
+import type { Tone } from "@/components/ui";
+
+export type TopicSlug = "understanding-ai" | "building-with-ai" | "trusting-ai" | "working-with-ai";
+export type Topic = { slug: TopicSlug; title: string; question: string; description: string; tone: Tone };
+export type Resource = { title: string; href: string; kind: string; description: string; topics: TopicSlug[] };
+export type Edition = { id: string; title: string; summary: string; subtitle?: string; meta: string; image: string; alt: string; width: number; height: number; href: string; topics: TopicSlug[]; companion: { title: string; href: string; description: string } };
+
+export const TOPICS: Topic[] = [
+  {
+    "slug": "understanding-ai",
+    "title": "Understanding AI",
+    "question": "I want to understand what is changing",
+    "description": "Make sense of AI breakthroughs, the economics of intelligence and the future we are moving toward.",
+    "tone": "accent"
+  },
+  {
+    "slug": "building-with-ai",
+    "title": "Building with AI",
+    "question": "I want to build something useful",
+    "description": "Start with a real problem, learn the tools and turn an idea into something you can use.",
+    "tone": "mint"
+  },
+  {
+    "slug": "trusting-ai",
+    "title": "Trusting AI",
+    "question": "I want to know when to trust AI",
+    "description": "Think through evaluations, governance, verification, permissions and the risks of automation.",
+    "tone": "grape"
+  },
+  {
+    "slug": "working-with-ai",
+    "title": "Working with AI",
+    "question": "I want to stay relevant at work",
+    "description": "Explore how AI changes professional work and learn to use it with intention.",
+    "tone": "gold"
+  }
+];
+
+// Newest first. These are public previews only; complete issues are delivered by email.
+export const EDITIONS: Edition[] = [
+  {
+    "id": "issue-003",
+    "title": "2027: A world struggling to keep up",
+    "summary": "The final months of 2026 offered a glimpse of a more connected, more vulnerable world. In this edition, I explore why businesses may deliberately disconnect to protect critical operations, why AI infrastructure could become a major target, how voice-first technology could change our relationship with screens, and how accelerating AI development may shift us from convenience to dependence. These are personal views grounded in developments already underway, not certainties about the future.",
+    "subtitle": "My view on the year ahead: what happens when technology accelerates faster than our ability to adapt?",
+    "meta": "Issue 003 · December 2026 · AI / Cybersecurity / Society",
+    "image": "/images/frozen-truth/issue-003.png",
+    "alt": "A towering wave of ice rises above distant data-center lights on a frozen horizon.",
+    "width": 1672,
+    "height": 1005,
+    "href": "/frozentruth#issue-003",
+    "topics": [
+      "understanding-ai",
+      "trusting-ai",
+      "working-with-ai"
+    ],
+    "companion": {
+      "title": "Your profession in 2030",
+      "href": "/lab#career-scenario",
+      "description": "Explore your own future-of-work scenario."
+    }
+  },
+  {
+    "id": "issue-002",
+    "title": "The Singularity Won’t Announce Itself",
+    "summary": "The technological singularity is often imagined as a dramatic turning point. But what if it arrives gradually, through breakthroughs that become ordinary before we understand their consequences? Taking Sam Altman’s remarks about living through the singularity as a starting point, this edition explores how AI-assisted research could accelerate the development of AI itself, why human institutions operate on a different clock, and how the gap between technological capability and meaningful oversight could become a systemic risk. It distinguishes what is already happening from what remains hypothetical.",
+    "subtitle": "What happens when technological progress moves faster than humanity’s ability to comprehend it?",
+    "meta": "Issue 002 · December 2026 · AI / Society / Governance",
+    "image": "/images/frozen-truth/issue-002.svg",
+    "alt": "A lone figure approaches a dark monolith with a narrow glowing edge in a vast frozen landscape.",
+    "width": 1200,
+    "height": 675,
+    "href": "/frozentruth#issue-002",
+    "topics": [
+      "understanding-ai",
+      "trusting-ai"
+    ],
+    "companion": {
+      "title": "When AI learns: what actually changes?",
+      "href": "/research/learning-and-self-improvement",
+      "description": "Go deeper into learning and self-improvement."
+    }
+  },
+  {
+    "id": "issue-001",
+    "title": "When intelligence becomes cheaper, what becomes valuable?",
+    "summary": "As AI lowers the cost of producing answers, the economics of knowledge work could change fundamentally. This edition examines where economic value may move, why cheaper output is not necessarily more productive work, and what the growing importance of judgment, verification and trust could mean for careers and organizations.",
+    "meta": "Issue 001 · December 2026 · AI / Economics / Work",
+    "image": "/images/frozen-truth/issue-001.svg",
+    "alt": "A single amber crystal stands out among countless blue crystalline shapes on a frozen landscape.",
+    "width": 1200,
+    "height": 675,
+    "href": "/frozentruth/when-intelligence-becomes-cheaper",
+    "topics": [
+      "understanding-ai",
+      "working-with-ai",
+      "trusting-ai"
+    ],
+    "companion": {
+      "title": "The Verification Gap",
+      "href": "/essays/the-verification-gap.pdf",
+      "description": "Explore why verification matters when generating answers becomes cheap."
+    }
+  }
+];
+
+export const RESOURCES: Resource[] = [
+  {
+    "title": "Start with one workflow, not an AI strategy",
+    "href": "/playbooks#one-workflow",
+    "kind": "Playbook",
+    "description": "Map a repeatable task and define a small, useful prototype.",
+    "topics": [
+      "building-with-ai",
+      "working-with-ai"
+    ]
+  },
+  {
+    "title": "Getting started with Claude Code",
+    "href": "/courses/getting-started-with-claude-code",
+    "kind": "Free course",
+    "description": "Learn the basics of an AI coding assistant from setup to your first change.",
+    "topics": [
+      "building-with-ai"
+    ]
+  },
+  {
+    "title": "Ship your first app",
+    "href": "/courses/ship-your-first-app",
+    "kind": "Free course",
+    "description": "Build and publish a small application.",
+    "topics": [
+      "building-with-ai"
+    ]
+  },
+  {
+    "title": "Fable",
+    "href": "/projects/fable",
+    "kind": "Build",
+    "description": "A case study of an interactive scenario and reflection tool.",
+    "topics": [
+      "building-with-ai",
+      "working-with-ai"
+    ]
+  },
+  {
+    "title": "A small evaluation before a big rollout",
+    "href": "/playbooks#evaluate-first",
+    "kind": "Playbook",
+    "description": "A practical way to test an AI workflow before trusting it.",
+    "topics": [
+      "trusting-ai",
+      "building-with-ai"
+    ]
+  },
+  {
+    "title": "Agents that Spend",
+    "href": "/agents",
+    "kind": "Interactive research",
+    "description": "Explore agent permissions, controls and accountability.",
+    "topics": [
+      "trusting-ai",
+      "understanding-ai"
+    ]
+  },
+  {
+    "title": "The Oversight Threshold",
+    "href": "/research/autonomy-governance",
+    "kind": "Research",
+    "description": "When autonomy outpaces effective human oversight.",
+    "topics": [
+      "trusting-ai",
+      "understanding-ai"
+    ]
+  },
+  {
+    "title": "AI Product Launch Review",
+    "href": "/launch-review",
+    "kind": "Interactive tool",
+    "description": "Examine your assumptions and review readiness before launch.",
+    "topics": [
+      "building-with-ai",
+      "trusting-ai"
+    ]
+  },
+  {
+    "title": "The Verification Gap",
+    "href": "/essays/the-verification-gap.pdf",
+    "kind": "Essay",
+    "description": "Consider the growing importance of checking AI-generated output.",
+    "topics": [
+      "trusting-ai",
+      "working-with-ai",
+      "understanding-ai"
+    ]
+  },
+  {
+    "title": "Redesign one part of your working day",
+    "href": "/playbooks#redesign-work",
+    "kind": "Playbook",
+    "description": "Identify what to delegate to AI, what to verify and what to keep human.",
+    "topics": [
+      "working-with-ai"
+    ]
+  },
+  {
+    "title": "Your profession in 2030",
+    "href": "/lab#career-scenario",
+    "kind": "Interactive experiment",
+    "description": "Explore occupational exposure and your own AI adoption scenario.",
+    "topics": [
+      "working-with-ai",
+      "understanding-ai"
+    ]
+  },
+  {
+    "title": "Prompting basics",
+    "href": "/courses/prompting-basics",
+    "kind": "Free course",
+    "description": "Learn how to give an AI system clearer instructions.",
+    "topics": [
+      "working-with-ai",
+      "building-with-ai"
+    ]
+  },
+  {
+    "title": "When AI learns: what actually changes?",
+    "href": "/research/learning-and-self-improvement",
+    "kind": "Research",
+    "description": "Untangle what learning and self-improvement actually mean for AI systems.",
+    "topics": [
+      "understanding-ai"
+    ]
+  },
+  {
+    "title": "The reading library",
+    "href": "/library",
+    "kind": "Curated resources",
+    "description": "Selected books, essays and courses on AI and technology.",
+    "topics": [
+      "understanding-ai"
+    ]
+  }
+];
+
+export function topicHref(slug: TopicSlug) { return "/topics/" + slug; }

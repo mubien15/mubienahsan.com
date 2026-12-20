@@ -1,5 +1,7 @@
 import Link from "next/link";
-import Image from "next/image";
+import { EditionArtwork, TopicGrid, ReaderQuestion } from "@/components/editorial";
+import { EDITIONS, TOPICS, topicHref } from "@/content/editorial";
+import { Pill } from "@/components/ui";
 import { Container } from "@/components/container";
 import { pageMetadata } from "@/lib/metadata";
 import { SubscribeForm } from "@/components/subscribe-form";
@@ -20,14 +22,15 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
           <h1 className="font-display mt-5 text-5xl font-semibold leading-none tracking-tight sm:text-7xl lg:text-8xl">Frozen Truth<span className="text-orange">.</span></h1>
           <p className="mt-3 text-sm font-medium text-blue-200">by Mubien Ahsan</p>
           <p className="font-display mt-7 text-2xl font-semibold sm:text-3xl">Clarity for what comes next.</p>
-          <p className="mt-4 max-w-xl leading-relaxed text-blue-100">Independent perspectives on technology, economics, risk and a rapidly changing world. What is changing, why it matters, and what could happen next. Full editions are delivered exclusively to subscribers by email.</p>
-          <p className="mt-5 text-xs font-medium uppercase tracking-wider text-blue-200">Technology · Economics · Risk · Society · Subscriber-exclusive editions</p>
+          <p className="mt-4 max-w-xl leading-relaxed text-blue-100">I write about what is changing in AI, what it means for our work and society, and how we can respond with better judgment. Full editions are delivered exclusively to subscribers by email.</p>
+          <p className="mt-5 text-xs font-medium uppercase tracking-wider text-blue-200">AI · Economics · Risk · Future of work</p>
         </div>
       </section>
       <nav aria-label="Publication navigation" className="mt-5 flex flex-wrap gap-3">
         <Link href="#archive" className="rounded-full bg-orange px-4 py-2 text-sm font-semibold text-white">Edition previews</Link>
-        <Link href="/research" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Research →</Link>
-        <Link href="/library" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Library →</Link>
+        <Link href="#topics" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Browse topics</Link>
+        <Link href="/playbooks" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">AI playbooks</Link>
+        <Link href="#reader-questions" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Ask a question</Link>
       </nav>
       <section id="subscribe" className="mt-8 scroll-mt-24 rounded-3xl border border-orange bg-surface p-6 sm:p-9">
         <div className="max-w-2xl">
@@ -39,59 +42,33 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
         </div>
       </section>
       <section id="archive" className="mt-12 scroll-mt-24">
-        <p className="text-xs font-semibold uppercase tracking-widest text-accent">The editorial archive</p>
-        <h2 className="font-display mt-2 text-3xl font-semibold text-ink">Edition previews</h2>
-        <p className="mt-3 max-w-2xl leading-relaxed text-muted">Explore the ideas behind Frozen Truth, from the founding edition onward. Every complete article is reserved for email subscribers.</p>
+        <h2 className="font-display text-3xl font-semibold text-ink">Latest editions</h2>
+        <p className="mt-3 max-w-2xl leading-relaxed text-muted">Explore the editorial archive, newest first. Every complete article is reserved for email subscribers.</p>
         <div className="mt-6 grid gap-5">
-          <article id="issue-001" className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
-            <Image src="/images/frozen-truth/issue-001.svg" alt="A single amber crystal stands out among countless blue crystalline shapes on a frozen landscape." width={1200} height={675} unoptimized className="aspect-video w-full rounded-2xl object-cover" />
+          {EDITIONS.map(edition => <article key={edition.id} id={edition.id} className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
+            <EditionArtwork edition={edition} />
             <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-accent">Issue 001 · December 2026 · AI / Economics / Work</p>
-            <h3 className="font-display mt-4 max-w-3xl text-3xl font-semibold leading-tight text-ink sm:text-4xl">When intelligence becomes cheaper, what becomes valuable?</h3>
-            <p className="mt-4 max-w-2xl leading-relaxed text-muted">As AI lowers the cost of producing answers, the economics of knowledge work could change fundamentally. This edition examines where economic value may move, why cheaper output is not necessarily more productive work, and what the growing importance of judgment, verification and trust could mean for careers and organizations.</p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
-              <Link href="/frozentruth/when-intelligence-becomes-cheaper" className="text-sm font-semibold text-accent hover:underline">Read the preview →</Link>
-              <Link href="#subscribe" className="text-sm font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Subscribe free →</Link>
-              <span className="text-xs text-muted">Full edition reserved for subscribers</span>
+              <p className="text-xs font-semibold uppercase tracking-widest text-accent">{edition.meta}</p>
+              <h3 className="font-display mt-4 max-w-3xl text-3xl font-semibold leading-tight text-ink sm:text-4xl">{edition.title}</h3>
+              {edition.subtitle && <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed text-ink">{edition.subtitle}</p>}
+              <p className="mt-4 max-w-2xl leading-relaxed text-muted">{edition.summary}</p>
+              <div className="mt-5 flex flex-wrap gap-2">{TOPICS.filter(topic => edition.topics.includes(topic.slug)).map(topic => <Link key={topic.slug} href={topicHref(topic.slug)}><Pill tone={topic.tone}>{topic.title}</Pill></Link>)}</div>
+              <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
+                {edition.id === "issue-001" && <Link href={edition.href} className="text-sm font-semibold text-accent hover:underline">Read the preview →</Link>}
+                <Link href="#subscribe" className="text-sm font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Subscribe free →</Link>
+                <span className="text-xs text-muted">Full edition reserved for subscribers</span>
+              </div>
+              <div className="mt-5 rounded-xl border border-line bg-accent-soft p-4"><p className="text-xs font-semibold uppercase tracking-widest text-accent">Go deeper · Public resource</p><Link href={edition.companion.href} className="mt-2 inline-block font-semibold text-ink hover:text-accent">{edition.companion.title} →</Link><p className="mt-1 text-sm leading-relaxed text-muted">{edition.companion.description}</p></div>
             </div>
-            </div>
-          </article>
-          <article id="issue-002" className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
-            <Image src="/images/frozen-truth/issue-002.svg" alt="A lone figure approaches a dark monolith with a narrow glowing edge in a vast frozen landscape." width={1200} height={675} unoptimized className="aspect-video w-full rounded-2xl object-cover" />
-            <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-accent">Issue 002 · December 2026 · AI / Society / Governance</p>
-            <h3 className="font-display mt-4 max-w-3xl text-3xl font-semibold leading-tight text-ink sm:text-4xl">The Singularity Won’t Announce Itself</h3>
-            <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed text-ink">What happens when technological progress moves faster than humanity’s ability to comprehend it?</p>
-            <p className="mt-3 max-w-2xl leading-relaxed text-muted">The technological singularity is often imagined as a dramatic turning point. But what if it arrives gradually, through breakthroughs that become ordinary before we understand their consequences? Taking Sam Altman’s remarks about living through the singularity as a starting point, this edition explores how AI-assisted research could accelerate the development of AI itself, why human institutions operate on a different clock, and how the gap between technological capability and meaningful oversight could become a systemic risk. It distinguishes what is already happening from what remains hypothetical.</p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
-              <Link href="#subscribe" className="text-sm font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Subscribe free →</Link>
-              <span className="text-xs text-muted">Full edition reserved for subscribers</span>
-            </div>
-            </div>
-          </article>
-          <article id="issue-003" className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
-            <div className="relative overflow-hidden rounded-2xl aspect-video">
-              <Image src="/images/frozen-truth/issue-003.png" alt="A towering wave of ice rises above distant data-center lights on a frozen horizon." width={1672} height={1005} unoptimized className="h-full w-full object-cover" />
-              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#081a35]/65 via-[#081a35]/15 to-transparent" />
-              <span className="absolute bottom-4 left-5 font-display text-5xl font-semibold tracking-tight text-white drop-shadow-lg sm:text-6xl">2027<span className="text-orange">.</span></span>
-            </div>
-            <div>
-            <p className="text-xs font-semibold uppercase tracking-widest text-accent">Issue 003 · December 2026 · AI / Cybersecurity / Society</p>
-            <h3 className="font-display mt-4 max-w-3xl text-3xl font-semibold leading-tight text-ink sm:text-4xl">2027: A world struggling to keep up</h3>
-            <p className="mt-4 max-w-2xl text-lg font-medium leading-relaxed text-ink">My view on the year ahead: what happens when technology accelerates faster than our ability to adapt?</p>
-            <p className="mt-3 max-w-2xl leading-relaxed text-muted">The final months of 2026 offered a glimpse of a more connected, more vulnerable world. In this edition, I explore why businesses may deliberately disconnect to protect critical operations, why AI infrastructure could become a major target, how voice-first technology could change our relationship with screens, and how accelerating AI development may shift us from convenience to dependence. These are personal views grounded in developments already underway, not certainties about the future.</p>
-            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
-              <Link href="#subscribe" className="text-sm font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Subscribe free →</Link>
-              <span className="text-xs text-muted">Full edition reserved for subscribers</span>
-            </div>
-            </div>
-          </article>
+          </article>)}
         </div>
       </section>
+      <section id="topics" className="mt-12 scroll-mt-24"><h2 className="font-display text-3xl font-semibold text-ink">Browse by topic</h2><p className="mb-5 mt-3 text-muted">Find the ideas, public resources and guides that answer your questions.</p><TopicGrid /></section>
       <section className="mt-12 grid gap-4 sm:grid-cols-2">
+        <Link href="/playbooks" className="rounded-2xl border border-line bg-surface p-6 hover:border-accent"><h2 className="font-display text-xl font-semibold text-ink">Put ideas into practice</h2><p className="mt-2 text-sm leading-relaxed text-muted">Three open playbooks on building useful workflows, evaluating AI and redesigning work.</p><span className="mt-4 inline-block text-sm font-semibold text-accent">Read the playbooks →</span></Link>
         <Link href="/research" className="rounded-2xl border border-line bg-surface p-6 hover:border-accent"><h2 className="font-display text-xl font-semibold text-ink">Go deeper</h2><p className="mt-2 text-sm leading-relaxed text-muted">Independent research, frameworks and sources.</p><span className="mt-4 inline-block text-sm font-semibold text-accent">Explore research →</span></Link>
-        <Link href="/lab" className="rounded-2xl border border-line bg-surface p-6 hover:border-accent"><h2 className="font-display text-xl font-semibold text-ink">Explore the implications</h2><p className="mt-2 text-sm leading-relaxed text-muted">Interactive experiments in the Future Lab.</p><span className="mt-4 inline-block text-sm font-semibold text-accent">Open the lab →</span></Link>
       </section>
+      <div className="mt-12"><ReaderQuestion /></div>
     </Container>
   );
 }

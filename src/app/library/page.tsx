@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
+import Link from "next/link";
 import type { Metadata } from "next";
 import { Container } from "@/components/container";
 import { PageIntro, Pill, TONE_TEXT } from "@/components/ui";
@@ -34,6 +35,8 @@ export default function LibraryPage() {
         essays on governance and safety worth your time, and the books that
         shaped how I think.
       </PageIntro>
+
+      <nav aria-label="Explore resources" className="mt-6 flex flex-wrap gap-3"><Link href="/frozentruth#topics" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Browse by topic →</Link><Link href="/playbooks" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">AI playbooks →</Link></nav>
 
       {/* Certifications */}
       <section className="mt-14">

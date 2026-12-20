@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { COURSES } from "@/content/courses";
 import { PUBLISHED_CONTROLS } from "@/content/agents";
+import { TOPICS, topicHref } from "@/content/editorial";
 import { PROJECTS } from "@/content/projects";
 
 const SITE_URL = "https://mubienahsan.com";
@@ -81,9 +82,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...projectPages, ...coursePages, ...controlPages].map((page) => ({
+  const editorialUpdated = new Date("2026-12-20");
+  const editorialPages: MetadataRoute.Sitemap = [
+    { url: SITE_URL + "/playbooks", lastModified: editorialUpdated, changeFrequency: "monthly", priority: 0.8 },
+    ...TOPICS.map(topic => ({ url: SITE_URL + topicHref(topic.slug), lastModified: editorialUpdated, changeFrequency: "monthly" as const, priority: 0.8 })),
+  ];
+  const editorialPaths = new Set(["", "/frozentruth", "/research", "/library"]);
+  return [...staticPages, ...editorialPages, ...projectPages, ...coursePages, ...controlPages].map((page) => ({
     ...page,
-    lastModified: page.url === SITE_URL ? workshopUpdated : workshopPaths.has(page.url.slice(SITE_URL.length)) ? workshopUpdated : refreshedPaths.has(page.url.slice(SITE_URL.length)) || page.url.startsWith(`${SITE_URL}/agents/`)
+    lastModified: editorialPaths.has(page.url.slice(SITE_URL.length)) ? editorialUpdated : workshopPaths.has(page.url.slice(SITE_URL.length)) ? workshopUpdated : refreshedPaths.has(page.url.slice(SITE_URL.length)) || page.url.startsWith(`${SITE_URL}/agents/`)
       ? reviewed
       : page.lastModified,
   }));
