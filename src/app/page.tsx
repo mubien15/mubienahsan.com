@@ -7,16 +7,13 @@ import { Reveal, Stagger, StaggerItem, HoverLift } from "@/components/motion";
 import { BrowserFrame } from "@/components/browser-frame";
 import { PhoneShowcase } from "@/components/phone-frame";
 import { SubscribeForm } from "@/components/subscribe-form";
-import { ExecutionKitBuyLink } from "@/components/execution-kit-buy-link";
 import { cn } from "@/lib/cn";
-import { COURSES } from "@/content/courses";
-import { QUESTIONS } from "@/content/quiz";
 import { PROJECTS } from "@/content/projects";
 import { AGENTS_FEATURE } from "@/content/agents";
 
 export const metadata = pageMetadata("/", {
   title: { absolute: "Mubien · clarity for what comes next" },
-  description: "Independent research, interactive experiments and practical education on AI, risk and the future of work. Understand change, explore possibilities and prepare for what comes next.",
+  description: "Independent research, hands-on AI experiments and practical guides to help you make sense of AI and build useful things with confidence.",
 });
 
 const TONE_BAR: Record<Tone, string> = {
@@ -35,12 +32,6 @@ const TONE_TXT: Record<Tone, string> = {
 };
 
 export default function Home() {
-  // Only courses that are actually readable, so a ladder step never links to a
-  // page that does not exist yet. Capped at four so the row stays scannable;
-  // the band already tells people more are coming.
-  const ladder = COURSES.filter((c) => c.status === "Available").slice(0, 4);
-  const ladderCols =
-    ladder.length >= 4 ? "sm:grid-cols-2 lg:grid-cols-4" : "sm:grid-cols-3";
   const featuredProjects = [
     PROJECTS.find((project) => project.slug === "ai-launch-review"),
     PROJECTS.find((project) => project.slug === "ai-governance-agent"),
@@ -49,7 +40,7 @@ export default function Home() {
 
   return (
     <>
-      {/* Future Lab editorial hero */}
+      {/* Editorial hero */}
       <Container className="pt-8 sm:pt-12">
         <section className="relative isolate overflow-hidden rounded-[2rem] border border-blue-900 bg-[#081a35] px-6 py-12 text-white sm:px-12 sm:py-16 lg:px-16">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#24589c_0%,transparent_65%)]" />
@@ -58,14 +49,14 @@ export default function Home() {
             <div>
               <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-blue-200"><span className="h-2 w-2 rounded-full bg-orange" /> Clarity for what comes next</p>
               <h1 className="font-display mt-6 max-w-[16ch] text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
-                The world is changing. <span className="text-blue-300">Understand it. Explore it.</span>{" "}<span className="text-orange">Prepare for it.</span>
+                Make sense of AI. <span className="text-orange">Build with confidence.</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-blue-100/90">
-                Independent research, interactive experiments and practical education at the intersection of technology, risk and the future of work.
+                I share independent research, hands-on experiments and practical guides to help you understand AI, build useful things with it, and make better decisions about when to trust it.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link href="#frozen-truth-signup" className="rounded-full bg-orange px-6 py-3 font-semibold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Subscribe to Frozen Truth →</Link>
-                <Link href="/lab" className="rounded-full border border-blue-300/60 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10">Explore the Future Lab</Link>
+                <Link href="#start-here" className="rounded-full border border-blue-300/60 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10">Explore my work</Link>
               </div>
             </div>
             <div className="space-y-4">
@@ -82,32 +73,31 @@ export default function Home() {
               <div className="rounded-2xl border border-blue-300/25 bg-white/5 p-5 sm:p-6">
               <div className="flex items-center gap-4">
                 <div className="relative aspect-square w-16 shrink-0 overflow-hidden rounded-full border border-blue-300/40 sm:w-20"><Image src="/images/mubien-portrait.webp" alt="Mubien Ahsan" fill sizes="80px" className="object-cover" /></div>
-                <div><p className="font-display text-xl font-semibold">Mubien Ahsan</p><p className="mt-1 text-xs text-blue-200">Independent research &amp; experiments</p></div>
+                <div><p className="font-display text-xl font-semibold">Mubien Ahsan</p><p className="mt-1 text-xs text-blue-200">AI builder &amp; writer</p></div>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-blue-100/85">A risk professional and independent builder exploring what emerging technology means for people, organizations and society.</p>
-              <Link href="/about" className="mt-4 inline-block text-sm font-medium text-blue-200 underline underline-offset-4">About my work →</Link>
+              <p className="mt-4 text-sm leading-relaxed text-blue-100/85">I work in risk consulting and lead AI initiatives at KPMG. Here I share what I build, what I learn, and the questions I&apos;m still working through.</p>
+              <Link href="/about" className="mt-4 inline-block text-sm font-medium text-blue-200 underline underline-offset-4">More about me →</Link>
             </div>
             </div>
           </div>
-          <div className="mt-10 border-t border-blue-300/25 pt-5 text-xs font-medium uppercase tracking-[0.18em] text-blue-200">Understand · Experience · Adapt</div>
         </section>
       </Container>
 
       <Container className="pt-10 sm:pt-14">
-        <section id="start-here" className="grid scroll-mt-24 gap-5 lg:grid-cols-[1.2fr_0.8fr]">
-          <Link href="/lab#career-scenario" className="group rounded-3xl border border-blue-200 bg-surface p-7 transition-colors hover:border-accent sm:p-10">
-            <Eyebrow tone="accent">Future Lab / Experiment 001</Eyebrow>
-            <h2 className="font-display mt-4 text-3xl leading-tight text-ink sm:text-4xl">Your profession in 2030</h2>
-            <p className="mt-4 text-lg leading-relaxed text-muted">Explore 22 occupational groups, compare AI capability with observed exposure, and test your own 2030 adoption scenario.</p>
-            <div className="mt-6 grid grid-cols-2 gap-3 rounded-xl bg-paper p-4"><div><p className="font-display text-3xl font-semibold text-accent">22</p><p className="mt-1 text-xs text-muted">Occupational groups</p></div><div><p className="font-display text-3xl font-semibold text-accent">2030</p><p className="mt-1 text-xs text-muted">Interactive scenarios</p></div></div>
-            <span className="mt-5 inline-block text-sm font-semibold text-accent">Run the experiment →</span>
-          </Link>
-          <Link href="/frozentruth#issue-002" className="group flex flex-col justify-between rounded-3xl border border-line bg-surface p-7 transition-colors hover:border-orange sm:p-10">
-            <div><span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-ink"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-orange" />Frozen Truth / Issue 002</span>
-              <h2 className="font-display mt-4 text-3xl leading-tight text-ink">The Singularity Won’t Announce Itself</h2>
-              <p className="mt-4 leading-relaxed text-muted">What happens when technological progress moves faster than humanity’s ability to comprehend it? Full editions are exclusive to email subscribers.</p>
+        <h2 id="start-here" className="font-display mb-5 scroll-mt-24 text-3xl tracking-tight text-ink sm:text-4xl">Start here</h2>
+        <section aria-labelledby="start-here" className="grid gap-5 lg:grid-cols-2">
+          <Link href="/frozentruth#issue-003" className="group flex flex-col justify-between rounded-3xl border border-line bg-surface p-7 transition-colors hover:border-orange sm:p-10">
+            <div><span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-ink"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-orange" />Frozen Truth / Issue 003</span>
+              <h3 className="font-display mt-4 text-3xl leading-tight text-ink">2027: A world struggling to keep up</h3>
+              <p className="mt-4 leading-relaxed text-muted">How might accelerating AI, cyber risks and voice-first technology change the way we work and live in 2027?</p>
             </div>
             <span className="mt-8 text-sm font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Explore the preview →</span>
+          </Link>
+          <Link href="/lab#career-scenario" className="group rounded-3xl border border-blue-200 bg-surface p-7 transition-colors hover:border-accent sm:p-10">
+            <Eyebrow tone="accent">Interactive experiment</Eyebrow>
+            <h3 className="font-display mt-4 text-3xl leading-tight text-ink sm:text-4xl">Your profession in 2030</h3>
+            <p className="mt-4 text-lg leading-relaxed text-muted">Explore 22 occupational groups, compare AI capability with observed exposure, and test your own 2030 adoption scenario.</p>
+            <span className="mt-5 inline-block text-sm font-semibold text-accent">Run the experiment →</span>
           </Link>
         </section>
       </Container>
@@ -147,7 +137,7 @@ export default function Home() {
       </Container>
 
       {/* Flagship research */}
-      <Container className="pb-16 pt-10 sm:pb-20 sm:pt-12">
+      <Container className="pt-10 sm:pt-12">
         <Reveal>
           <div
             id="flagship-research"
@@ -162,11 +152,10 @@ export default function Home() {
               <div className="mt-3 flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <h2 className="font-display text-3xl tracking-tight text-ink sm:text-4xl">
-                    Useful AI becomes consequential AI
+                    When can we trust AI to act?
                   </h2>
                   <p className="mt-3 text-lg leading-relaxed text-ink/70">
-                    What should happen when an AI system stops drafting and
-                    begins acting, deciding, or spending on someone&apos;s behalf?
+                    Research into AI agents, autonomy and the evidence we need to trust their decisions.
                   </p>
                 </div>
                 <Link
@@ -180,14 +169,11 @@ export default function Home() {
               <div className="mt-8 grid gap-4 lg:grid-cols-[1.45fr_0.85fr]">
                 <Link
                   href="/agents#permission-test"
-                  className="group flex min-h-[24rem] flex-col justify-between rounded-3xl border border-grape/30 bg-surface p-6 transition-colors hover:border-grape/75 sm:p-8"
+                  className="group flex flex-col justify-between rounded-3xl border border-grape/30 bg-surface p-6 transition-colors hover:border-grape/75 sm:p-8"
                 >
                   <div>
                     <div className="flex flex-wrap items-center gap-3">
-                      <Pill tone="grape">6 published controls</Pill>
-                      <span className="text-xs font-medium uppercase tracking-[0.13em] text-muted">
-                        Interactive framework
-                      </span>
+                      <Pill tone="grape">Interactive framework</Pill>
                     </div>
                     <h3 className="font-display mt-5 text-3xl leading-tight text-ink group-hover:text-grape sm:text-4xl">
                       {AGENTS_FEATURE.title}
@@ -199,10 +185,7 @@ export default function Home() {
                       {AGENTS_FEATURE.summary}
                     </p>
                   </div>
-                  <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-5">
-                    <span className="text-sm text-muted">
-                      Permission test · architecture · evaluation pack
-                    </span>
+                  <div className="mt-8 border-t border-line pt-5">
                     <span className="text-sm font-medium text-grape transition-transform group-hover:translate-x-1">
                       {AGENTS_FEATURE.cta} →
                     </span>
@@ -240,84 +223,18 @@ export default function Home() {
         </Reveal>
       </Container>
 
-      {/* Paid execution kit */}
-      <Container className="pb-8 sm:pb-12">
-        <Reveal>
-          <section className="relative overflow-hidden rounded-3xl border border-accent/20 bg-surface p-7 sm:p-10 lg:p-12">
-            <div
-              aria-hidden
-              className="glow glow-gold absolute -bottom-48 -right-40 h-[30rem] w-[30rem] rounded-full opacity-55"
-            />
-            <div className="relative grid gap-9 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
-              <div>
-                <div className="flex flex-wrap items-center gap-3">
-                  <Eyebrow tone="accent">AI Product Launch Execution Kit</Eyebrow>
-                  <Pill tone="gold">CA$39 · one time</Pill>
-                </div>
-                <h2 className="font-display mt-4 text-3xl leading-tight text-ink sm:text-4xl">
-                  Move from a promising AI demo to an accountable launch decision.
-                </h2>
-                <p className="mt-4 max-w-[66ch] text-lg leading-8 text-muted">
-                  I turned the free launch review into a practical operating kit: an editable risk
-                  register, evaluation plan, launch gates, decision memo, and a professional
-                  applicability screen for major AI frameworks and regulations.
-                </p>
-                <div className="mt-7 flex flex-wrap gap-3">
-                  <ExecutionKitBuyLink />
-                  <CtaLink href="/launch-review/execution-kit" variant="secondary">
-                    See what is inside
-                  </CtaLink>
-                </div>
-              </div>
-
-              <div>
-                <Link
-                  href="/launch-review/execution-kit"
-                  className="group block overflow-hidden rounded-2xl border border-line bg-paper shadow-sm"
-                >
-                  <Image
-                    src="/images/execution-kit/workbook-overview.png"
-                    alt="The actual AI Product Launch Execution Workbook overview and status dashboard"
-                    width={1309}
-                    height={828}
-                    className="h-auto w-full transition-transform duration-500 group-hover:scale-[1.015]"
-                  />
-                  <span className="flex items-center justify-between gap-3 border-t border-line px-4 py-3 text-xs text-muted">
-                    <span>Actual workbook preview</span>
-                    <span className="font-medium text-accent">Look inside →</span>
-                  </span>
-                </Link>
-                <div className="mt-3 grid grid-cols-2 gap-3">
-                  {[
-                    ["12", "starter risk areas"],
-                    ["7", "editable workbook tabs"],
-                    ["13", "applicability prompts"],
-                    ["11", "guide pages"],
-                  ].map(([value, label]) => (
-                    <div key={label} className="rounded-xl border border-line bg-paper/70 px-4 py-3">
-                      <p className="font-display text-2xl text-accent">{value}</p>
-                      <p className="mt-0.5 text-xs leading-5 text-muted">{label}</p>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </section>
-        </Reveal>
-      </Container>
-
       {/* Selected builds */}
       <Container className="py-16">
-        <Reveal className="mb-8 flex items-end justify-between">
+        <Reveal className="mb-8 flex flex-wrap items-end justify-between gap-3">
           <div>
             <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-ink"><span aria-hidden className="h-1.5 w-1.5 rounded-full bg-orange" />Selected builds</span>
             <h2 className="font-display mt-3 text-3xl tracking-tight text-ink sm:text-4xl">
-              Ideas tested by making them real
+              What I’m building
             </h2>
           </div>
           <Link
             href="/projects"
-            className="hidden text-sm font-medium text-ink underline decoration-orange decoration-2 underline-offset-4 sm:block"
+            className="text-sm font-medium text-ink underline decoration-orange decoration-2 underline-offset-4"
           >
             All projects →
           </Link>
@@ -383,10 +300,14 @@ export default function Home() {
             </StaggerItem>
           ))}
         </Stagger>
+        <div className="mt-6 flex flex-wrap gap-5 text-sm font-medium">
+          <Link href="/lab" className="text-accent hover:underline">Explore interactive experiments →</Link>
+          <Link href="/launch-review/execution-kit" className="text-accent hover:underline">AI Product Launch Execution Kit →</Link>
+        </div>
       </Container>
 
-      {/* Featured course band */}
-      <Container className="py-4">
+      {/* Practical learning */}
+      <Container className="pb-8">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl border border-blue-200 bg-accent-soft p-8 sm:p-12">
             <div
@@ -398,123 +319,23 @@ export default function Home() {
                 <div>
                 <Eyebrow tone="accent">Practical learning</Eyebrow>
                 <h2 className="font-display mt-3 text-3xl tracking-tight text-ink sm:text-4xl">
-                    Use AI deliberately. Then build with it.
+                    Learn to use and build with AI
                 </h2>
                 <p className="mt-3 text-lg leading-relaxed text-ink/70">
-                    Free guides on prompting, judgment, responsible delegation,
-                    and turning an idea into a working product. Start where the
-                    gap in your own practice is.
+                    Free beginner-friendly courses on prompting, responsible delegation and building your first app. Learn at your own pace, or bring a real problem to an individual workshop.
                   </p>
                 </div>
                 <div className="flex flex-wrap gap-3">
-                  <CtaLink href="/courses" tone="accent">See all courses</CtaLink>
+                  <CtaLink href="/courses" tone="accent">Explore free courses</CtaLink>
                   <CtaLink href="/ai-workshop" variant="secondary">AI Workshop</CtaLink>
                 </div>
               </div>
 
-              <Link href="/ai-workshop" className="mt-6 block rounded-2xl border border-accent/25 bg-accent-soft/50 p-5 transition-colors hover:border-accent sm:p-6">
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-display text-2xl text-ink">Bring a real problem. Build with AI.</h3>
-                  <span className="font-medium text-accent-strong">90 minutes · CA$99 →</span>
-                </div>
-                <p className="mt-2 text-base leading-relaxed text-muted">A live, individual workshop to understand AI, choose the right tools, and work on your own idea or workflow.</p>
-              </Link>
-              <ol className={cn("mt-8 grid gap-3", ladderCols)}>
-                {ladder.map((course, i) => (
-                  <li key={course.slug}>
-                    <Link
-                      href={`/courses/${course.slug}`}
-                      className="group flex h-full flex-col rounded-2xl border border-blue-200 bg-surface p-5 transition-colors hover:border-accent"
-                    >
-                      <span className="font-display text-sm font-semibold text-accent">
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
-                      <span className="font-display mt-1 block text-lg leading-snug text-ink group-hover:text-accent">
-                        {course.title}
-                      </span>
-                      <span className="mt-3 flex flex-wrap gap-2">
-                        <Pill tone="accent">{course.level}</Pill>
-                        <Pill tone="accent">
-                          {course.lessons.length} lessons
-                        </Pill>
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ol>
-
-              {/* One question inline. Answering it opens the full finder on
-                  /courses already past question one. */}
-              <div className="mt-6 border-t border-blue-200 pt-5">
-                <p className="text-sm font-medium text-ink">
-                  {QUESTIONS[0].prompt}
-                </p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {QUESTIONS[0].options.map((option) => (
-                    <Link
-                      key={option.id}
-                      href={`/courses?start=${option.id}`}
-                      className="rounded-full border border-blue-200 bg-surface px-3.5 py-1.5 text-sm text-ink transition-colors hover:border-accent hover:bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-accent-soft"
-                    >
-                      {option.label}
-                    </Link>
-                  ))}
-                </div>
-                <p className="mt-3 text-sm text-ink/60">
-                  More courses on the way as I keep building.
-                </p>
-              </div>
             </div>
           </div>
         </Reveal>
       </Container>
 
-      {/* My story */}
-      <Container className="py-8">
-        <Reveal>
-          <div className="rounded-3xl border border-line bg-surface p-8 sm:p-12">
-            <div>
-                <h2 className="font-display text-3xl tracking-tight text-ink sm:text-4xl">
-                  Why I keep coming back to this
-                </h2>
-                <div className="mt-5 space-y-4 text-lg leading-relaxed text-muted">
-                  <p>
-                    Curiosity turned into a morning briefing I use every day,
-                    a communication coach, and experiments with AI governance.
-                    Each build gives me something concrete to question, improve,
-                    and explain.
-                  </p>
-                  <p>
-                    I want this to be a place where you can slow down and
-                    understand what you are using. I share the steps, the useful
-                    discoveries, and the limits I am still trying to understand.
-                    The courses and writing here are free.
-                  </p>
-                </div>
-                <div className="mt-8 flex flex-wrap gap-3">
-                  <CtaLink href="/about" tone="gold">
-                    Read my full story
-                  </CtaLink>
-                  <CtaLink href="/projects" variant="secondary">
-                    See my projects
-                  </CtaLink>
-                </div>
-            </div>
-          </div>
-        </Reveal>
-      </Container>
-
-      {/* Closing */}
-      <Container className="py-20">
-        <Reveal>
-          <figure className="mx-auto max-w-3xl text-center">
-            <blockquote className="font-display text-3xl leading-tight tracking-tight text-ink sm:text-4xl">
-              &ldquo;Understand deeply. Explain plainly. Make room for a
-              little calm along the way.&rdquo;
-            </blockquote>
-          </figure>
-        </Reveal>
-      </Container>
     </>
   );
 }

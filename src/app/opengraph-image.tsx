@@ -69,7 +69,7 @@ export default function Image() {
               display: "flex",
             }}
           >
-            Independent research. Interactive experiments. Practical education for a changing world.
+            Independent research, hands-on experiments and practical guides for building with AI.
           </div>
         </div>
 

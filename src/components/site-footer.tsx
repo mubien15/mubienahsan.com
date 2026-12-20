@@ -23,8 +23,7 @@ export function SiteFooter() {
             </div>
           </div>
           <p className="mt-2 text-sm leading-relaxed text-muted">
-            Independent research, interactive experiments and practical education on technology, risk and the future of work.
-            {" "}Helping people understand AI and build useful solutions with it.
+            Independent research, hands-on experiments and practical guides to help you make sense of AI and build with confidence.
           </p>
         </div>
 

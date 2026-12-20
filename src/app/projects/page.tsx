@@ -38,14 +38,19 @@ export default function ProjectsPage() {
 
   return (
     <Container className="py-16 sm:py-20">
-      <PageIntro eyebrow="Selected builds" title="Ideas tested by making them real." tone="flame">
+      <PageIntro eyebrow="Selected builds" title="What I’m building." tone="flame">
         I use small products to examine practical questions about AI: where it
         helps, where the surrounding experience matters, and what evidence is
         needed before trusting the result. The case studies show the decisions,
         limitations, and next tests behind the strongest work.
       </PageIntro>
 
-      <div className="mt-14 space-y-6">
+      <nav aria-label="Builds and experiments" className="mt-5 flex flex-wrap gap-3">
+        <Link href="#products" className="rounded-full bg-accent-soft px-4 py-2 text-sm font-semibold text-accent-strong">Products &amp; tools</Link>
+        <Link href="/lab" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Future Lab experiments →</Link>
+      </nav>
+
+      <div id="products" className="mt-14 scroll-mt-24 space-y-6">
         {orderedProjects.map((project, i) => (
           <Reveal key={project.slug} delay={i * 0.05}>
             <HoverLift>

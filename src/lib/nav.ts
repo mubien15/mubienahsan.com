@@ -7,16 +7,16 @@ export type NavLink = {
 };
 
 export const NAV_LINKS: NavLink[] = [
-  { href: "/lab", label: "Future Lab", summary: "Experiments, tools and projects", owns: ["/projects", "/launch-review"] },
-  { href: "/frozentruth", label: "Insights", summary: "Frozen Truth, research and reading", owns: ["/briefing", "/research", "/agents", "/library"] },
+  { href: "/frozentruth", label: "Frozen Truth", summary: "Independent newsletter", owns: ["/briefing"] },
+  { href: "/research", label: "Research", summary: "In-depth investigations and frameworks", owns: ["/agents", "/library"] },
+  { href: "/projects", label: "Builds", summary: "AI products, tools and experiments", owns: ["/lab", "/launch-review"] },
   { href: "/courses", label: "Learn", summary: "Free AI courses and individual workshops", owns: ["/ai-workshop", "/careers"] },
   { href: "/about", label: "About", summary: "My story and contact details" },
 ];
 
 export const SECONDARY_LINKS = [
-  { href: "/research", label: "Research" },
+  { href: "/lab", label: "Future Lab" },
   { href: "/library", label: "Library" },
-  { href: "/projects", label: "Projects" },
   { href: "/ai-workshop", label: "AI Workshop" },
 ];
 

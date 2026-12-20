@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     template: "%s · Mubien",
   },
   description:
-    "Independent research, interactive experiments and practical education on technology, risk and the future of work.",
+    "Independent research, hands-on experiments and practical guides to help you make sense of AI and build with confidence.",
   keywords: [
     "AI",
     "Claude Code",
@@ -58,14 +58,14 @@ export const metadata: Metadata = {
     locale: "en_US",
     title: "Mubien · clarity for what comes next",
     description:
-      "Independent research, interactive experiments and practical education on technology, risk and the future of work.",
+      "Independent research, hands-on experiments and practical guides to help you make sense of AI and build with confidence.",
     siteName: "Mubien",
   },
   twitter: {
     card: "summary_large_image",
     title: "Mubien · clarity for what comes next",
     description:
-      "Independent research, interactive experiments and practical education on technology, risk and the future of work.",
+      "Independent research, hands-on experiments and practical guides to help you make sense of AI and build with confidence.",
   },
 };
 

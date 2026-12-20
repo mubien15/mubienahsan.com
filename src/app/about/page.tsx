@@ -2,8 +2,8 @@ import { pageMetadata } from "@/lib/metadata";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Container } from "@/components/container";
-import { CtaLink, Eyebrow, Pill, type Tone } from "@/components/ui";
-import { Reveal, Stagger, StaggerItem, HoverLift } from "@/components/motion";
+import { CtaLink, Eyebrow } from "@/components/ui";
+import { Reveal } from "@/components/motion";
 import Image from "next/image";
 import { SOCIAL_LINKS } from "@/lib/nav";
 import { SubscribeForm } from "@/components/subscribe-form";
@@ -11,106 +11,8 @@ import { SubscribeForm } from "@/components/subscribe-form";
 export const metadata: Metadata = pageMetadata("/about", {
   title: "About Mubien",
   description:
-    "Mubien's background in business law, internal audit, and risk consulting in Germany and Canada, alongside independent AI projects, research, and practical AI workshops.",
+    "Meet Mubien Ahsan: a Toronto-based risk professional, AI builder and writer sharing independent research, practical experiments and lessons from building with AI.",
 });
-
-const STRENGTHS: {
-  number: string;
-  title: string;
-  body: string;
-  proof: string;
-  href: string;
-}[] = [
-  {
-    number: "01",
-    title: "Frame the real decision",
-    body: "Turn a broad AI question into a clear problem, a set of tradeoffs, and a decision someone can actually make.",
-    proof: "See the Oversight Threshold",
-    href: "/research/autonomy-governance",
-  },
-  {
-    number: "02",
-    title: "Build enough to learn",
-    body: "Move from an idea to a working prototype, then use the result to find the product questions that a concept alone cannot reveal.",
-    proof: "Review the case studies",
-    href: "/projects",
-  },
-  {
-    number: "03",
-    title: "Make controls inspectable",
-    body: "Name where a control sits, who owns it, what it should prevent, and which evidence would show that it worked.",
-    proof: "Open Agents that Spend",
-    href: "/agents#controls",
-  },
-  {
-    number: "04",
-    title: "Explain without flattening",
-    body: "Make a difficult idea understandable while preserving the uncertainty, limits, and source trail that give it meaning.",
-    proof: "Explore the research",
-    href: "/research",
-  },
-];
-
-const PROOF: {
-  title: string;
-  kind: string;
-  question: string;
-  demonstrates: string;
-  href: string;
-  tone: Tone;
-}[] = [
-  {
-    title: "Agents that spend",
-    kind: "Flagship research",
-    question:
-      "How should permission, evidence, and revocation work when an AI agent can buy something?",
-    demonstrates:
-      "AI strategy, control design, payment research, adversarial thinking, and executive communication.",
-    href: "/agents",
-    tone: "grape",
-  },
-  {
-    title: "AI Governance Assessment Agent",
-    kind: "Product case study",
-    question:
-      "Can AI make a document-heavy governance review easier to begin without presenting a draft as a determination?",
-    demonstrates:
-      "Product framing, governance workflows, evidence discipline, interface decisions, and honest limits.",
-    href: "/projects/ai-governance-agent",
-    tone: "mint",
-  },
-  {
-    title: "Fable",
-    kind: "Product case study",
-    question:
-      "Can a structured AI simulation help someone prepare for a difficult conversation?",
-    demonstrates:
-      "AI product design, prompt architecture, user experience, feedback design, and evaluation questions.",
-    href: "/projects/fable",
-    tone: "flame",
-  },
-];
-
-const CURRENT_QUESTIONS = [
-  {
-    label: "Agentic systems",
-    title: "What changes when AI can act and spend?",
-    body: "I am exploring how authority should be recorded, constrained, checked, and withdrawn across a task.",
-    href: "/agents",
-  },
-  {
-    label: "Learning and alignment",
-    title: "When does improvement become recursive?",
-    body: "I am working through the difference between context, memory, training, self-improvement, and the alignment problem around systems that can change themselves.",
-    href: "/research/learning-and-self-improvement",
-  },
-  {
-    label: "Meaningful oversight",
-    title: "When does human review stop being a real control?",
-    body: "I am interested in the point where speed, complexity, or autonomy makes approval possible while verification quietly becomes impossible.",
-    href: "/research/autonomy-governance",
-  },
-];
 
 export default function AboutPage() {
   return (
@@ -126,26 +28,17 @@ export default function AboutPage() {
             <div>
               <Eyebrow tone="gold">About · Mubien</Eyebrow>
               <h1 className="font-display mt-4 max-w-4xl text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
-                I build with AI, study how it behaves, and question what it
-                should be trusted to do.
+                Hi, I&apos;m Mubien.
               </h1>
               <p className="mt-6 max-w-[68ch] text-lg leading-relaxed text-muted">
-                I&apos;m based in Toronto. I use AI every day to turn ideas into
-                working tools, examine the decisions behind those tools, and
-                develop practical ways to think about governance, risk, and
-                human control. Everything here is personal and independent.
+                I grew up in Germany and now live in Toronto. I work in risk consulting and lead AI initiatives at KPMG. Outside of work, I build with AI, write about what I&apos;m learning, and explore how technology is changing the way we work.
               </p>
-              <div className="mt-7 flex flex-wrap gap-2">
-                <Pill tone="gold">Building useful tools</Pill>
-                <Pill tone="grape">AI governance and strategy</Pill>
-                <Pill tone="mint">Research and clear explanation</Pill>
-              </div>
               <div className="mt-8 flex flex-wrap gap-3">
-                <CtaLink href="/projects" tone="gold">
-                  Review the work
+                <CtaLink href="/frozentruth" tone="gold">
+                  Read Frozen Truth
                 </CtaLink>
-                <CtaLink href="/agents#permission-test" variant="secondary">
-                  Try the flagship framework
+                <CtaLink href="/projects" variant="secondary">
+                  See what I&apos;ve built
                 </CtaLink>
               </div>
             </div>
@@ -155,217 +48,66 @@ export default function AboutPage() {
 
       <section className="mt-16 grid gap-8 lg:grid-cols-[0.7fr_1.3fr] lg:gap-16">
         <Reveal>
-          <Eyebrow tone="gold">How I got here</Eyebrow>
+          <Eyebrow tone="gold">My story</Eyebrow>
           <h2 className="font-display mt-3 text-3xl leading-tight text-ink sm:text-4xl">
-            Curiosity first. Structure close behind.
+            I&apos;ve always been curious about how things work.
           </h2>
-          <div className="mt-6 rounded-2xl border border-blue-200 bg-accent-soft/60 p-5">
-            <p className="font-display text-xl leading-snug text-ink">
-              I like questions that are technical enough to require careful
-              investigation and practical enough to end in a decision.
-            </p>
-          </div>
         </Reveal>
-
         <div className="space-y-5 text-[1.05rem] leading-8 text-ink/85 lg:text-lg">
           <Reveal>
             <p>
-              I grew up in Germany and was the teenager who built his own
-              computer piece by piece. I wanted to know what sat underneath the
-              interface, how the parts fit together, and what changed when one
-              part was replaced. That instinct still shapes how I approach
-              technology.
+              Growing up in Germany, I was the teenager who built his own computer piece by piece.
+              I wanted to understand what was happening underneath the screen, not just what I could
+              do with it. That curiosity never really went away.
             </p>
           </Reveal>
           <Reveal>
             <p>
-              I later studied business law and spent seven years in Frankfurt
-              before moving to Toronto. Law trained me to ask a different set of
-              questions: who made the decision, what authority supported it,
-              what evidence remains, and who can challenge the result?
+              I ended up studying business law and building a career in financial services and risk
+              consulting in Frankfurt before moving to Canada in 2023. It taught me to look closely at
+              how decisions are made, what can go wrong, and what evidence we need to know something works.
             </p>
           </Reveal>
           <Reveal>
             <p>
-              My professional background is in internal audit and risk
-              consulting, with experience in Germany and Canada, including
-              financial services. My work involves understanding processes,
-              assessing risks, and testing whether controls are designed well
-              and work in practice.
+              AI brought those two worlds together for me. I can take an idea that would once have stayed
+              in my notebook and turn it into something real. That&apos;s how a daily morning briefing,
+              a communication coach called <Link href="/projects/fable" className="text-accent-strong underline underline-offset-4">Fable</Link>,
+              and an AI governance tool came to life. Building them has taught me just as much about
+              what AI struggles with as what it makes possible.
             </p>
           </Reveal>
           <Reveal>
             <p>
-              I also help people understand AI and apply it to real problems, regardless of their background. In an individual workshop, we choose a useful goal, learn the relevant concepts, and build something together. You can{" "}
-              <Link href="/ai-workshop" className="text-accent-strong underline underline-offset-4">
-                explore the AI workshop
-              </Link>.
-            </p>
-          </Reveal>
-          <Reveal>
-            <p>
-              Generative AI brought those interests together. It gave me a way
-              to turn more ideas into working products, while raising harder
-              questions about behaviour, reliability, responsibility, and
-              control. A morning briefing, a communication coach, and a
-              governance assessment tool all started as useful personal
-              problems. Building them became a way to investigate the systems
-              themselves.
+              What I enjoy most is learning something difficult, making sense of it, and sharing it in
+              a way that helps someone else. Moving between Germany and Canada has also reminded me
+              that there is rarely only one way to look at a problem.
             </p>
           </Reveal>
         </div>
       </section>
 
-      <section className="pt-20">
-        <Reveal>
-          <Eyebrow tone="grape">How I work</Eyebrow>
-          <h2 className="font-display mt-3 text-3xl tracking-tight text-ink sm:text-4xl">
-            The contribution I try to make
-          </h2>
-          <p className="mt-3 text-lg leading-relaxed text-muted">
-            I am most useful when a question sits between product ambition,
-            technical possibility, and responsible execution.
-          </p>
-        </Reveal>
-
-        <Stagger className="mt-8 grid gap-4 lg:grid-cols-2" inView>
-          {STRENGTHS.map((item) => (
-            <StaggerItem key={item.number}>
-              <HoverLift className="h-full">
-                <div className="flex h-full flex-col rounded-2xl border border-line bg-surface p-6 sm:p-7">
-                  <span className="font-mono text-xs text-grape">
-                    {item.number}
-                  </span>
-                  <h3 className="font-display mt-3 text-2xl text-ink">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 flex-1 leading-relaxed text-ink/75">
-                    {item.body}
-                  </p>
-                  <Link
-                    href={item.href}
-                    className="mt-5 text-sm font-medium text-grape hover:underline"
-                  >
-                    {item.proof} →
-                  </Link>
-                </div>
-              </HoverLift>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </section>
-
-      <section className="pt-20">
-        <Reveal>
-          <Eyebrow tone="flame">Work that shows it</Eyebrow>
-          <h2 className="font-display mt-3 text-3xl tracking-tight text-ink sm:text-4xl">
-            Three ways into my thinking
-          </h2>
-          <p className="mt-3 text-lg leading-relaxed text-muted">
-            These pieces show how I move between research, product decisions,
-            control design, and working software.
-          </p>
-        </Reveal>
-
-        <Stagger className="mt-8 grid gap-4 lg:grid-cols-3" inView>
-          {PROOF.map((item) => (
-            <StaggerItem key={item.title}>
-              <HoverLift className="h-full">
-                <Link
-                  href={item.href}
-                  className="group flex h-full flex-col rounded-2xl border border-line bg-surface p-6 transition-colors hover:border-grape/55"
-                >
-                  <div className="self-start">
-                    <Pill tone={item.tone}>{item.kind}</Pill>
-                  </div>
-                  <h3 className="font-display mt-4 text-2xl leading-snug text-ink group-hover:text-grape">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 font-medium leading-relaxed text-grape">
-                    {item.question}
-                  </p>
-                  <div className="mt-5 border-t border-line pt-4">
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                      What it demonstrates
-                    </p>
-                    <p className="mt-2 text-sm leading-relaxed text-ink/75">
-                      {item.demonstrates}
-                    </p>
-                  </div>
-                  <span className="mt-5 text-sm font-medium text-grape transition-transform group-hover:translate-x-1">
-                    Open the work →
-                  </span>
-                </Link>
-              </HoverLift>
-            </StaggerItem>
-          ))}
-        </Stagger>
-      </section>
-
-      <section className="pt-20">
-        <Reveal>
-          <Eyebrow tone="mint">Current questions</Eyebrow>
-          <h2 className="font-display mt-3 text-3xl tracking-tight text-ink sm:text-4xl">
-            The rabbit holes I am in now
-          </h2>
-        </Reveal>
-
-        <div className="mt-8 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-surface">
-          {CURRENT_QUESTIONS.map((item, index) => (
-            <Reveal key={item.title}>
-              <Link
-                href={item.href}
-                className="group grid gap-3 p-6 transition-colors hover:bg-accent-soft/50 sm:p-8 lg:grid-cols-[3rem_0.75fr_1.25fr_auto] lg:items-start lg:gap-6"
-              >
-                <span className="font-mono text-xs text-mint">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">
-                    {item.label}
-                  </p>
-                  <h3 className="font-display mt-2 text-xl leading-snug text-ink group-hover:text-mint">
-                    {item.title}
-                  </h3>
-                </div>
-                <p className="text-sm leading-relaxed text-ink/75">
-                  {item.body}
-                </p>
-                <span className="text-sm font-medium text-mint">Explore →</span>
-              </Link>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="pt-20">
+      <section className="pt-14 sm:pt-20">
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl bg-grape-soft p-7 sm:p-10 lg:p-12">
-            <div
-              aria-hidden
-              className="glow glow-mint absolute -bottom-52 -right-40 h-[30rem] w-[30rem] rounded-full opacity-45"
-            />
+            <div aria-hidden className="glow glow-mint absolute -bottom-52 -right-40 h-[30rem] w-[30rem] rounded-full opacity-45" />
             <div className="relative grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:gap-16">
               <div>
-                <Eyebrow tone="grape">Why this site exists</Eyebrow>
+                <Eyebrow tone="grape">Why I started this website</Eyebrow>
                 <h2 className="font-display mt-3 text-3xl leading-tight text-ink sm:text-4xl">
-                  Calm, clarity, and depth in a noisy field
+                  A little clarity in a noisy field.
                 </h2>
               </div>
               <div className="space-y-5 text-lg leading-relaxed text-ink/75">
                 <p>
-                  AI can make everything feel urgent: another model, another
-                  breakthrough, another claim that changes everything. I made
-                  this space to slow the conversation down enough to understand
-                  an idea properly and leave with a useful next step.
+                  There is no shortage of news about AI. What I find more useful is taking the time
+                  to understand an idea, trying it out, and explaining what it actually means for us.
+                  I started this website to do exactly that.
                 </p>
                 <p>
-                  Publishing is part of how I learn. A build is stronger when I
-                  have to explain the product decisions behind it. A framework
-                  is stronger when the sources, assumptions, limits, and open
-                  questions remain visible. The goal is not to sound certain. It
-                  is to make the reasoning clear enough that someone else can
-                  inspect it, challenge it, and improve it.
+                  You&apos;ll find research, working experiments, and practical guides here. I try to
+                  share the evidence behind my conclusions, the mistakes I make along the way, and the
+                  questions I don&apos;t have answers to yet. Everything published here is personal and independent.
                 </p>
               </div>
             </div>
@@ -376,27 +118,23 @@ export default function AboutPage() {
       <section className="grid gap-5 pt-20 lg:grid-cols-[0.9fr_1.1fr]">
         <Reveal>
           <div className="h-full rounded-3xl border border-blue-200 bg-surface p-7 sm:p-9">
-            <Eyebrow tone="accent">Beyond technology</Eyebrow>
+            <Eyebrow tone="accent">Explore my work</Eyebrow>
             <h2 className="font-display mt-4 text-3xl leading-tight tracking-tight text-ink">
-              The world is bigger than our own perspective.
+              Find something useful.
             </h2>
-            <div className="mt-5 space-y-4 leading-relaxed text-ink/75">
-              <p>
-                Growing up in Germany, building a career in Frankfurt and
-                starting a new chapter in Canada have shaped how I think about
-                change.
-              </p>
-              <p>
-                Different societies approach technology, progress,
-                responsibility and uncertainty in different ways. What seems
-                inevitable in one environment may be questioned in another.
-              </p>
-              <p>
-                That perspective informs my research and writing. Understanding
-                the future requires more than understanding technology. It
-                requires understanding people, institutions, history and the
-                assumptions that shape our decisions.
-              </p>
+            <div className="mt-5 divide-y divide-line">
+              <Link href="/research" className="block py-4 first:pt-0 hover:text-accent">
+                <h3 className="font-display text-xl font-semibold text-ink">Research</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted">Go deeper into AI, risk, autonomy and trust.</p>
+              </Link>
+              <Link href="/projects" className="block py-4 hover:text-accent">
+                <h3 className="font-display text-xl font-semibold text-ink">Builds &amp; experiments</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted">See what I&apos;ve built and what I learned along the way.</p>
+              </Link>
+              <Link href="/courses" className="block py-4 last:pb-0 hover:text-accent">
+                <h3 className="font-display text-xl font-semibold text-ink">Learn</h3>
+                <p className="mt-1 text-sm leading-relaxed text-muted">Free AI guides and practical workshops.</p>
+              </Link>
             </div>
           </div>
         </Reveal>
