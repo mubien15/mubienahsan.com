@@ -31,7 +31,7 @@ export default function AboutPage() {
                 Hi, I&apos;m Mubien.
               </h1>
               <p className="mt-6 max-w-[68ch] text-lg leading-relaxed text-muted">
-                I grew up in Germany and now live in Toronto. I work in risk consulting and lead AI initiatives at KPMG. Outside of work, I build with AI, write about what I&apos;m learning, and explore how technology is changing the way we work.
+                I grew up in Germany and now live in Toronto. I work in risk consulting and lead AI initiatives at a Big Four firm. Outside of work, I build with AI, write about what I&apos;m learning, and explore how technology is changing the way we work.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <CtaLink href="/frozentruth" tone="gold">

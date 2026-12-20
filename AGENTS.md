@@ -3,3 +3,7 @@
 
 This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
+
+# Personal website editorial policy
+
+Keep Mubien's employer anonymous in all public-facing bios and website copy. Refer to the role at “a Big Four firm” or in “Big Four consulting” when relevant. All site content and projects are personal and independent; do not imply employer endorsement.
