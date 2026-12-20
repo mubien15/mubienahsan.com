@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata("/legal", {
     "How this site handles newsletter and purchase information, the terms for digital products, which privacy laws may apply, and the limits of the material published here.",
 });
 
-const UPDATED = "9 December 2026";
+const UPDATED = "20 December 2026";
 const EMAIL = "hello@mubienahsan.com";
 
 /** Small helper so every section on this page looks the same. */
@@ -47,7 +47,7 @@ export default function LegalPage() {
       >
         Written in plain language, because a policy nobody can read is not
         transparency. Ordinary visits are measured using aggregate, cookie-free analytics. If you request the newsletter or
-        send an AI workshop enquiry, or buy a digital product, the information needed to deliver that service is
+        send a reader question or AI workshop enquiry, or buy a digital product, the information needed to deliver that service is
         handled as described below.
       </PageIntro>
 
@@ -118,7 +118,7 @@ export default function LegalPage() {
             <li>Aggregate website traffic, including page views, estimated unique visitors, referrers, approximate location, device and browser information</li>
             <li>Vercel Web Analytics does not use tracking cookies; its visitor session identifier is discarded after 24 hours. The analytics integration excludes private and transaction routes and strips query strings and fragments from tracked page URLs.</li>
             <li>Local browser storage may remember signup-related preferences and whether this browser has confirmed a newsletter subscription. It is not used to identify readers in analytics.</li>
-            <li>Newsletter signup, AI workshop enquiries and purchases are handled separately as described below. I do not send form email addresses or purchase details as analytics events.</li>
+            <li>Newsletter signup, reader questions, AI workshop enquiries and purchases are handled separately as described below. I do not send form email addresses or purchase details as analytics events.</li>
             <li>No advertising and no sale of personal information.</li>
           </ul>
           <p>
@@ -171,6 +171,16 @@ export default function LegalPage() {
             Email is not a secure channel. Please do not send me anything
             confidential, and particularly not anything belonging to your
             organisation or anyone whose information you are responsible for.
+          </p>
+        </Section>
+
+        <Section id="reader-questions" title="Reader questions and challenges">
+          <p>
+            When you use the reader-question form, I receive your question or challenge and any optional profession or reply email you provide.
+            Vercel runs the form and Brevo delivers your message to my email inbox. I use these submissions to understand what readers need, plan future content and respond if you provide a reply address. This form does not subscribe you to any mailing list.
+          </p>
+          <p>
+            Please leave out confidential or sensitive information, including information about other people. Email and hosting providers may process messages outside Canada. If I write about a question, I will not publish identifying details or quote your private message without your permission. You can email me to ask me to delete your submission.
           </p>
         </Section>
 

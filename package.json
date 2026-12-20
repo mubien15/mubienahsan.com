@@ -10,7 +10,8 @@
     "test:launch-review": "node --experimental-strip-types --test src/lib/launch-review.test.ts",
     "test:execution-kit": "node --experimental-strip-types --test src/lib/execution-kit-access.test.ts",
     "test:career-enquiry": "node --experimental-strip-types --test src/lib/career-enquiry.test.ts",
-    "pdfs": "node scripts/build-pdfs.mjs"
+    "pdfs": "node scripts/build-pdfs.mjs",
+    "test:reader-question": "node --experimental-strip-types --test src/lib/reader-question.test.ts"
   },
   "dependencies": {
     "@mdx-js/loader": "^3.1.1",

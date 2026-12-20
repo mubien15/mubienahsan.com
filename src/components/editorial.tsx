@@ -3,6 +3,7 @@ import Image from "next/image";
 import { Eyebrow, Pill } from "@/components/ui";
 import { TOPICS, topicHref, type Edition, type TopicSlug, type Resource } from "@/content/editorial";
 import { Reveal } from "@/components/motion";
+import { ReaderQuestionForm } from "@/components/reader-question-form";
 
 export function TopicGrid() {
   return <div className="grid gap-4 sm:grid-cols-2">
@@ -40,10 +41,10 @@ export function ResourceList({ resources }: { resources: Resource[] }) {
 
 export function ReaderQuestion() {
   return <Reveal><section id="reader-questions" className="scroll-mt-24 rounded-3xl border border-line bg-surface p-7 sm:p-10">
-    <Eyebrow tone="accent">Reader questions</Eyebrow>
-    <h2 className="font-display mt-3 text-3xl text-ink">What are you trying to figure out?</h2>
-    <p className="mt-3 max-w-2xl leading-relaxed text-muted">A tricky AI workflow, a question about trust, or a change at work you are trying to make sense of? Send me a question. I use real questions to shape what I explore next.</p>
-    <a href="mailto:hello@mubienahsan.com?subject=Frozen%20Truth%20reader%20question" className="mt-5 inline-flex rounded-full bg-orange px-5 py-3 text-sm font-semibold text-white">Ask a question →</a>
-    <div className="mt-6 border-t border-line pt-5"><h3 className="font-display text-xl text-ink">Conversations with builders</h3><p className="mt-2 text-sm leading-relaxed text-muted">If you are building or introducing AI in your organization, I would love to hear what actually works, what went wrong, and what you learned. No confidential information, just lessons worth sharing.</p><a href="mailto:hello@mubienahsan.com?subject=Frozen%20Truth%20builder%20conversation" className="mt-3 inline-block text-sm font-semibold text-accent">Share your experience →</a></div>
+    <Eyebrow tone="accent">From you to me</Eyebrow>
+    <h2 className="font-display mt-3 text-3xl text-ink">I&apos;d love to hear from you.</h2>
+    <p className="mt-3 max-w-2xl leading-relaxed text-muted">What are you curious about? What are you struggling with at work, building with AI, or trying to understand about the future? I want Frozen Truth to explore questions that actually matter to you. Your note comes directly to me.</p>
+    <ReaderQuestionForm />
+    <div className="mt-6 border-t border-line pt-5"><h3 className="font-display text-xl text-ink">Building something interesting?</h3><p className="mt-2 text-sm leading-relaxed text-muted">I&apos;d also love to hear about your own AI experiments and the lessons you&apos;ve learned. Share your experience using the same form above.</p></div>
   </section></Reveal>;
 }
