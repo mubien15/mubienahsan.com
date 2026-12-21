@@ -41,8 +41,8 @@ export default function Home() {
                 <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.16em] text-accent-strong"><span aria-hidden className="h-2 w-2 rounded-full bg-orange" /> Free newsletter</p>
                 <h2 id="home-newsletter-title" className="font-display mt-3 text-3xl font-semibold tracking-tight text-[#081a35] sm:text-4xl">Frozen Truth<span className="text-orange">.</span></h2>
                 <p className="mt-1 text-xs font-medium text-muted">by Mubien Ahsan</p>
-                <p className="font-display mt-4 text-lg font-semibold leading-snug text-[#081a35]">Clarity for what comes next.</p>
-                <p className="mt-2 text-sm leading-relaxed text-muted">Independent, research-backed perspectives on technology, economics, risk and society. Full editions are exclusively for email subscribers.</p>
+                <p className="font-display mt-4 text-lg font-semibold leading-snug text-[#081a35]">Get better at working with AI.</p>
+                <p className="mt-2 text-sm leading-relaxed text-muted">I share what I learn from building with AI, practical frameworks you can use and research-backed perspectives on work and society. Full editions are free, exclusively by email.</p>
                 <SubscribeForm source="frozen-truth" submitLabel="Subscribe free" className="mt-5" />
                 <p className="mt-3 text-xs leading-relaxed text-muted">Free to read. Confirm by email. Unsubscribe anytime. <Link href="/legal#mail" className="underline underline-offset-2">Privacy</Link></p>
                 <Link href="/frozentruth#archive" className="mt-4 inline-block text-sm font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Explore edition previews →</Link>

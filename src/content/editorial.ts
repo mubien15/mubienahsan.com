@@ -10,28 +10,28 @@ export const TOPICS: Topic[] = [
     "slug": "understanding-ai",
     "title": "Understanding AI",
     "question": "I want to understand what is changing",
-    "description": "Make sense of AI breakthroughs, the economics of intelligence and the future we are moving toward.",
+    "description": "Research-backed perspectives on AI capabilities, economics and the implications for our work and society.",
     "tone": "accent"
   },
   {
     "slug": "building-with-ai",
     "title": "Building with AI",
     "question": "I want to build something useful",
-    "description": "Start with a real problem, learn the tools and turn an idea into something you can use.",
+    "description": "Lessons from real AI builds, including design decisions, mistakes and practical frameworks you can apply.",
     "tone": "mint"
   },
   {
     "slug": "trusting-ai",
     "title": "Trusting AI",
     "question": "I want to know when to trust AI",
-    "description": "Think through evaluations, governance, verification, permissions and the risks of automation.",
+    "description": "Practical approaches to evaluation, verification, governance and responsible AI decisions.",
     "tone": "grape"
   },
   {
     "slug": "working-with-ai",
     "title": "Working with AI",
     "question": "I want to stay relevant at work",
-    "description": "Explore how AI changes professional work and learn to use it with intention.",
+    "description": "Adapt your skills, career and way of working as AI changes what is possible.",
     "tone": "gold"
   }
 ];

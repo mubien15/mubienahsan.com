@@ -30,7 +30,7 @@ export default function FirstEdition() {
         <section id="subscribe" className="mt-10 scroll-mt-24 rounded-3xl border border-blue-200 bg-accent-soft p-6 sm:p-9">
           <p className="text-xs font-semibold uppercase tracking-widest text-accent">Subscriber exclusive</p>
           <h2 className="font-display mt-3 text-3xl font-semibold text-ink">The full story belongs in your inbox.</h2>
-          <p className="mt-3 leading-relaxed text-muted">Subscribe to Frozen Truth for complete research-backed editions, delivered exclusively by email. Free to subscribe. Unsubscribe anytime.</p>
+          <p className="mt-3 leading-relaxed text-muted">Get better at working with AI through research-backed insights, real build lessons and practical frameworks. Subscribe for complete editions, free and exclusively by email. Unsubscribe anytime.</p>
           <SubscribeForm source="frozen-truth" submitLabel="Subscribe free" className="mt-5" />
           <p className="mt-3 text-xs text-muted">Published by Mubien Ahsan · <Link href="/legal#mail" className="underline">Privacy and email preferences</Link></p>
         </section>

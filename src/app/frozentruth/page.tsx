@@ -8,7 +8,7 @@ import { SubscribeForm } from "@/components/subscribe-form";
 
 export const metadata = pageMetadata("/frozentruth", {
   title: "Frozen Truth by Mubien Ahsan",
-  description: "Independent perspectives on technology, economics, risk and a rapidly changing world. Explore editorial previews and subscribe free for full editions, exclusively by email.",
+  description: "Get better at working with AI. Research-backed insights, lessons from real AI builds and practical frameworks. Subscribe free for complete editions, exclusively by email.",
 });
 
 export default async function FrozenTruth({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
@@ -18,27 +18,27 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
       <section className="relative overflow-hidden rounded-3xl bg-[#081a35] px-6 py-10 text-white sm:p-12 lg:p-16">
         <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,#2563c455,transparent_65%)]" />
         <div className="relative max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.19em] text-orange">An independent publication</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.19em] text-orange">Independent AI newsletter</p>
           <h1 className="font-display mt-5 text-5xl font-semibold leading-none tracking-tight sm:text-7xl lg:text-8xl">Frozen Truth<span className="text-orange">.</span></h1>
           <p className="mt-3 text-sm font-medium text-blue-200">by Mubien Ahsan</p>
           <p className="font-display mt-7 text-2xl font-semibold sm:text-3xl">Clarity for what comes next.</p>
-          <p className="mt-4 max-w-xl leading-relaxed text-blue-100">I write about what is changing in AI, what it means for our work and society, and how we can respond with better judgment. Full editions are delivered exclusively to subscribers by email.</p>
-          <p className="mt-5 text-xs font-medium uppercase tracking-wider text-blue-200">AI · Economics · Risk · Future of work</p>
+          <p className="mt-4 max-w-xl leading-relaxed text-blue-100">I share research-backed insights, lessons from building with AI and practical frameworks to help you solve problems, make better decisions and navigate what’s changing in work and society.</p>
+          <p className="mt-5 text-xs font-medium uppercase tracking-wider text-blue-200">AI insights · Practical builds · Trust &amp; governance · Future of work</p>
         </div>
       </section>
       <nav aria-label="Publication navigation" className="mt-5 flex flex-wrap gap-3">
         <Link href="#archive" className="rounded-full bg-orange px-4 py-2 text-sm font-semibold text-white">Edition previews</Link>
-        <Link href="#topics" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Browse topics</Link>
+        <Link href="#topics" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">What you’ll get</Link>
         <Link href="/playbooks" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">AI playbooks</Link>
         <Link href="#reader-questions" className="rounded-full border border-line bg-surface px-4 py-2 text-sm font-medium text-ink hover:border-accent">Ask a question</Link>
       </nav>
       <section id="subscribe" className="mt-8 scroll-mt-24 rounded-3xl border border-orange bg-surface p-6 sm:p-9">
         <div className="max-w-2xl">
-          <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">Independent thinking. Delivered to your inbox.</h2>
-          <p className="mt-3 leading-relaxed text-muted">Get the complete research-backed articles, original perspectives and references exclusively by email. The website publishes only previews. Free to subscribe. Unsubscribe anytime.</p>
+          <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">Get better at working with AI.</h2>
+          <p className="mt-3 leading-relaxed text-muted">Join me for in-depth articles, real build lessons and practical approaches you can apply in your own work. Get the complete editions free, exclusively in your inbox.</p>
           {status === "confirmed" ? <p role="status" className="mt-4 rounded-xl border border-line bg-surface p-4 text-ink">You’re subscribed. Thank you for reading Frozen Truth.</p> : status && ["expired","invalid","failed"].includes(status) ? <p role="alert" className="mt-4 text-sm text-ink">Your subscription could not be confirmed. Please request a fresh confirmation below.</p> : null}
           <SubscribeForm source="frozen-truth" submitLabel="Subscribe free" className="mt-5" />
-          <p className="mt-3 text-xs text-muted">Published by Mubien Ahsan · <Link href="/legal#mail" className="underline">Privacy and email preferences</Link></p>
+          <p className="mt-3 text-xs text-muted">Free to read. Confirm by email. Unsubscribe anytime. <Link href="/legal#mail" className="underline">Privacy and email preferences</Link></p>
         </div>
       </section>
       <section id="archive" className="mt-12 scroll-mt-24">
@@ -63,9 +63,9 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
           </article>)}
         </div>
       </section>
-      <section id="topics" className="mt-12 scroll-mt-24"><h2 className="font-display text-3xl font-semibold text-ink">Browse by topic</h2><p className="mb-5 mt-3 text-muted">Find the ideas, public resources and guides that answer your questions.</p><TopicGrid /></section>
+      <section id="topics" className="mt-12 scroll-mt-24"><h2 className="font-display text-3xl font-semibold text-ink">What you’ll get from Frozen Truth</h2><p className="mb-5 mt-3 text-muted">Four ways to get better at working with AI. Explore public guides, case studies and edition previews by topic.</p><TopicGrid /></section>
       <section className="mt-12 grid gap-4 sm:grid-cols-2">
-        <Link href="/playbooks" className="rounded-2xl border border-line bg-surface p-6 hover:border-accent"><h2 className="font-display text-xl font-semibold text-ink">Put ideas into practice</h2><p className="mt-2 text-sm leading-relaxed text-muted">Three open playbooks on building useful workflows, evaluating AI and redesigning work.</p><span className="mt-4 inline-block text-sm font-semibold text-accent">Read the playbooks →</span></Link>
+        <Link href="/playbooks" className="rounded-2xl border border-line bg-surface p-6 hover:border-accent"><h2 className="font-display text-xl font-semibold text-ink">Put ideas into practice</h2><p className="mt-2 text-sm leading-relaxed text-muted">Open playbooks and templates for building useful workflows, evaluating AI and redesigning work.</p><span className="mt-4 inline-block text-sm font-semibold text-accent">Read the playbooks →</span></Link>
         <Link href="/research" className="rounded-2xl border border-line bg-surface p-6 hover:border-accent"><h2 className="font-display text-xl font-semibold text-ink">Go deeper</h2><p className="mt-2 text-sm leading-relaxed text-muted">Independent research, frameworks and sources.</p><span className="mt-4 inline-block text-sm font-semibold text-accent">Explore research →</span></Link>
       </section>
       <div className="mt-12"><ReaderQuestion /></div>

@@ -36,7 +36,7 @@ export default async function TopicPage({ params }: Props) {
         <EditionArtwork edition={edition} /><div className="mt-4"><Pill>Editorial preview</Pill></div><h3 className="font-display mt-3 text-2xl text-ink">{edition.title}</h3><p className="mt-3 text-sm font-semibold text-accent">Read the preview →</p>
       </Link>)}</div>
     </section>}
-    <section className="mt-10 rounded-3xl bg-accent-soft p-7 sm:p-9"><h2 className="font-display text-2xl text-ink">Keep exploring with Frozen Truth.</h2><p className="mt-2 text-muted">Get the complete research-backed editions, free and exclusively by email.</p><CtaLink href="/frozentruth#subscribe" className="mt-5">Subscribe free →</CtaLink></section>
+    <section className="mt-10 rounded-3xl bg-accent-soft p-7 sm:p-9"><h2 className="font-display text-2xl text-ink">Keep exploring with Frozen Truth.</h2><p className="mt-2 text-muted">Get better at working with AI through original insights, real build lessons and practical frameworks. Complete editions are free, exclusively by email.</p><CtaLink href="/frozentruth#subscribe" className="mt-5">Subscribe free →</CtaLink></section>
     <div className="mt-12"><ReaderQuestion /></div>
   </Container>;
 }

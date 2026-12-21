@@ -149,10 +149,10 @@ export default function AboutPage() {
             <p className="mt-2 text-xs font-medium text-blue-200">by Mubien Ahsan</p>
             <p className="font-display mt-5 text-xl font-semibold text-white sm:text-2xl">Clarity for what comes next.</p>
             <p className="mt-3 max-w-xl leading-relaxed text-blue-100">
-              I started Frozen Truth to explore the bigger questions behind
-              technological change: what is changing, why it matters and what
-              it means for the way we work, live and make decisions.
-              Get complete, research-backed editions exclusively by email.
+              I started Frozen Truth to help people get better at working with AI.
+              I share what I learn from building, practical frameworks you can
+              apply, and research-backed perspectives on the future of work and society.
+              Complete editions are free, exclusively by email.
             </p>
             <div className="mt-6 rounded-2xl border border-blue-200/60 bg-[#edf4fc] p-4 text-ink sm:p-5">
               <SubscribeForm source="frozen-truth" submitLabel="Subscribe free" />

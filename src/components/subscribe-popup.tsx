@@ -108,14 +108,14 @@ export function SubscribePopup() {
         {mode === "newsletter" ? <>
           <div className="relative isolate overflow-hidden bg-[#081a35] px-6 pb-7 pt-8 text-white sm:px-8 sm:pt-9">
             <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#24589c_0%,transparent_70%)]" />
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">An independent publication</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">Independent AI newsletter</p>
             <h2 id="subscribe-popup-title" className="font-display mt-3 pr-5 text-4xl font-semibold tracking-tight sm:text-5xl">Frozen Truth<span className="text-orange">.</span></h2>
             <p className="mt-2 text-xs font-medium text-blue-200">by Mubien Ahsan</p>
             <p className="font-display mt-5 text-xl font-semibold text-blue-100">Clarity for what comes next.</p>
           </div>
           <div className="px-6 pb-6 pt-6 sm:p-8">
-            <p className="font-display text-xl font-semibold leading-snug text-[#081a35] sm:text-2xl">Understand what is changing — and why it matters.</p>
-            <p className="mt-3 text-sm leading-relaxed text-muted">Research-backed perspectives on technology, economics, risk and society. Get complete editions exclusively in your inbox.</p>
+            <p className="font-display text-xl font-semibold leading-snug text-[#081a35] sm:text-2xl">Get better at working with AI.</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">Research-backed insights, lessons from real AI builds and practical frameworks you can use. Full editions are free, exclusively by email.</p>
             <SubscribeForm source="frozen-truth" submitLabel="Subscribe free" className="mt-5" />
             <p className="mt-3 text-xs leading-relaxed text-muted">Free to subscribe. Confirm by email. Unsubscribe anytime. <Link href="/legal#mail" onClick={dismiss} className="underline">Privacy</Link></p>
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
