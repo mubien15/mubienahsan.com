@@ -370,34 +370,6 @@
     linear-gradient(#e3f0ff, #f8fbff) center bottom / 100% 3px no-repeat;
 }
 
-/* Frosted orange lettering, with a pale ice-blue upper edge and tiny
-   crystalline highlights. Clone the texture onto every wrapped line. */
-@supports ((background-clip: text) or (-webkit-background-clip: text)) {
-  @media screen {
-    .winter-hero .winter-frost-text {
-      background-color: var(--orange);
-      background-image:
-        radial-gradient(circle, rgb(242 249 255 / 0.46) 0.5px, transparent 1px),
-        radial-gradient(circle, rgb(199 232 255 / 0.35) 0.6px, transparent 1.1px),
-        linear-gradient(to bottom, #f2faff 0%, #e3f2ff 18%, #c7e1f6 23%, #f6c5a5 30%, var(--orange) 43%, var(--orange) 100%);
-      background-size: 9px 11px, 13px 9px, 100% 100%;
-      background-position: 0 0, 3px 5px, 0 0;
-      -webkit-box-decoration-break: clone;
-      box-decoration-break: clone;
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-      -webkit-text-fill-color: transparent;
-    }
-  }
-}
-@media (forced-colors: active) {
-  .winter-hero .winter-frost-text {
-    background: none;
-    color: CanvasText;
-    -webkit-text-fill-color: CanvasText;
-  }
-}
 .winter-hero:focus-within .hero-snowflake { animation-play-state: paused; }
 @media (max-width: 639px) {
   .winter-hero .hero-snowflake:nth-child(n+29) { display: none; }

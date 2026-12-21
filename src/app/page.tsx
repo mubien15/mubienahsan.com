@@ -43,7 +43,7 @@ export default function Home() {
             <div>
               <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-blue-200"><span className="h-2 w-2 rounded-full bg-orange" /> Clarity for what comes next</p>
               <h1 className="font-display mt-6 max-w-[16ch] text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
-                Make sense of AI. <span className="text-orange winter-frost-text">Build with confidence.</span>
+                Make sense of AI. <span className="text-orange">Build with confidence.</span>
               </h1>
               <p className="mt-6 max-w-xl text-lg leading-relaxed text-blue-100/90">
                 I share independent research, hands-on experiments and practical guides to help you understand AI, build useful things with it, and make better decisions about when to trust it.
