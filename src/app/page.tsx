@@ -49,10 +49,11 @@ export default function Home() {
               </section>
               <div className="rounded-2xl border border-blue-300/25 bg-white/5 p-5 sm:p-6">
               <div className="flex items-center gap-4">
-                <div className="relative aspect-square w-16 shrink-0 overflow-hidden rounded-full border border-blue-300/40 sm:w-20"><Image src="/images/mubien-portrait.webp" alt="Mubien Ahsan" fill sizes="80px" className="object-cover" /></div>
+                <div className="relative aspect-square w-24 shrink-0 overflow-hidden rounded-full border border-blue-300/40 sm:w-28"><Image src="/images/mubien-portrait-2026.jpg" alt="Mubien Ahsan" fill sizes="(min-width: 640px) 112px, 96px" className="object-cover object-top" /></div>
                 <div><p className="font-display text-xl font-semibold">Mubien Ahsan</p><p className="mt-1 text-xs text-blue-200">AI builder &amp; writer</p></div>
               </div>
-              <p className="mt-4 text-sm leading-relaxed text-blue-100/85">I work in risk consulting and lead AI initiatives at a Big Four firm. Here I share what I build, what I learn, and the questions I&apos;m still working through.</p>
+              <p className="mt-4 text-sm leading-relaxed text-blue-100/85">I work in risk consulting and lead AI initiatives at a Big Four firm.</p>
+              <p className="mt-3 text-sm leading-relaxed text-blue-100/85">Outside of work, I build my own AI projects and pursue independent research. This is where I share those projects, what I learn, and the questions I&apos;m still working through.</p>
               <Link href="/about" className="mt-4 inline-block text-sm font-medium text-blue-200 underline underline-offset-4">More about me →</Link>
             </div>
             </div>

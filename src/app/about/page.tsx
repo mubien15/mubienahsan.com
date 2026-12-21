@@ -24,14 +24,17 @@ export default function AboutPage() {
             className="glow glow-gold absolute -right-56 -top-64 h-[34rem] w-[34rem] rounded-full opacity-60"
           />
           <div className="relative grid items-center gap-10 md:grid-cols-[auto_1fr] lg:grid-cols-[minmax(15rem,0.7fr)_minmax(0,1.5fr)] lg:gap-16">
-            <div className="relative mx-auto aspect-square w-44 overflow-hidden rounded-3xl border border-line shadow-sm sm:w-52 lg:w-60"><Image src="/images/mubien-portrait.webp" alt="Mubien Ahsan" fill sizes="(min-width: 1024px) 240px, (min-width: 640px) 208px, 176px" className="object-cover" /></div>
+            <div className="relative mx-auto aspect-square w-44 overflow-hidden rounded-3xl border border-line shadow-sm sm:w-52 lg:w-60"><Image src="/images/mubien-portrait-2026.jpg" alt="Mubien Ahsan" fill sizes="(min-width: 1024px) 240px, (min-width: 640px) 208px, 176px" className="object-cover object-top" /></div>
             <div>
               <Eyebrow tone="gold">About · Mubien</Eyebrow>
               <h1 className="font-display mt-4 max-w-4xl text-4xl leading-[1.05] tracking-tight text-ink sm:text-5xl lg:text-6xl">
                 Hi, I&apos;m Mubien.
               </h1>
               <p className="mt-6 max-w-[68ch] text-lg leading-relaxed text-muted">
-                I grew up in Germany and now live in Toronto. I work in risk consulting and lead AI initiatives at a Big Four firm. Outside of work, I build with AI, write about what I&apos;m learning, and explore how technology is changing the way we work.
+                I grew up in Germany and now live in Toronto. I work in risk consulting and lead AI initiatives at a Big Four firm.
+              </p>
+              <p className="mt-4 max-w-[68ch] text-lg leading-relaxed text-muted">
+                Outside of work, I build my own AI projects, write about what I&apos;m learning, and explore how technology is changing the way we work. This website and the projects I share here are entirely independent of my employer.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
                 <CtaLink href="/frozentruth" tone="gold">
