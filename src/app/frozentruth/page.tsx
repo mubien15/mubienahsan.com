@@ -58,7 +58,7 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
                 <Link href="#subscribe" className="text-sm font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Subscribe free →</Link>
                 <span className="text-xs text-muted">Full edition reserved for subscribers</span>
               </div>
-              <div className="mt-5 rounded-xl border border-line bg-accent-soft p-4"><p className="text-xs font-semibold uppercase tracking-widest text-accent">Go deeper · Public resource</p><Link href={edition.companion.href} className="mt-2 inline-block font-semibold text-ink hover:text-accent">{edition.companion.title} →</Link><p className="mt-1 text-sm leading-relaxed text-muted">{edition.companion.description}</p></div>
+              <div className="mt-5 rounded-xl border border-line bg-accent-soft p-4"><p className="text-xs font-semibold uppercase tracking-widest text-accent">Go deeper · Public resource</p><Link href={edition.companion.href} className="mt-2 inline-block font-semibold text-ink hover:text-accent">{edition.companion.title} →</Link><p className="mt-1 text-sm leading-relaxed text-muted">{edition.companion.description}</p>{edition.id === "issue-004" && <Link href="/projects/ai-governance-agent#demonstration" className="mt-4 block text-sm font-semibold text-accent hover:underline">See the assessment walkthrough →</Link>}</div>
             </div>
           </article>)}
         </div>

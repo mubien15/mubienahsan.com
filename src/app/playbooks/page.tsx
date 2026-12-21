@@ -64,6 +64,12 @@ export default function Playbooks() {
   return <Container className="py-10 sm:py-16">
     <Link href="/frozentruth#topics" className="text-sm font-semibold text-accent">← Frozen Truth</Link>
     <div className="mt-6"><PageIntro eyebrow="Practical AI" title="AI playbooks.">Small, repeatable approaches to using AI at work. These are independent public guides with examples you can adapt, not claims of measured results or employer procedures.</PageIntro></div>
+    <section className="mt-8 rounded-3xl border border-orange bg-surface p-6 sm:p-9">
+      <Pill tone="accent">Free template</Pill>
+      <h2 className="font-display mt-4 text-3xl text-ink">AI Skill Canvas</h2>
+      <p className="mt-3 max-w-2xl leading-relaxed text-muted">Define the purpose, inputs, instructions, decision logic, boundaries and output of one reusable skill before connecting it to a larger workflow. Includes a worked example.</p>
+      <CtaLink href="/playbooks/ai-skill-canvas" className="mt-5">Open the canvas and downloads →</CtaLink>
+    </section>
     <nav aria-label="Playbook contents" className="mt-6 grid gap-3 sm:grid-cols-3">{playbooks.map(book => <Link key={book.id} href={"#" + book.id} className="rounded-2xl border border-line bg-surface p-5 font-medium text-ink hover:border-orange">{book.title} →</Link>)}</nav>
     <div className="mt-10 space-y-8">{playbooks.map(book => <article key={book.id} id={book.id} className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10">
       <div className="max-w-3xl"><Pill tone="accent">Practical playbook</Pill><h2 className="font-display mt-4 text-3xl leading-tight text-ink sm:text-4xl">{book.title}</h2><p className="mt-4 leading-relaxed text-muted">{book.intro}</p><p className="mt-5 rounded-xl bg-accent-soft p-4 leading-relaxed text-ink">{book.example}</p>

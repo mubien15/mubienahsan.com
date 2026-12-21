@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BrowserFrame } from "@/components/browser-frame";
+import { GovernanceDemo } from "@/components/governance-demo";
 import { Container } from "@/components/container";
 import { PhoneShowcase } from "@/components/phone-frame";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion";
@@ -66,7 +67,12 @@ export default async function ProjectCaseStudy({ params }: Props) {
                   <Pill key={item}>{item}</Pill>
                 ))}
               </div>
-              {project.liveUrl ? (
+              {project.slug === "ai-governance-agent" ? (
+                <div className="mt-8">
+                  <CtaLink href="#demonstration" tone={project.tone}>See the recorded walkthrough →</CtaLink>
+                  <p className="mt-3 text-sm text-muted">Live access is password-protected to manage API costs. The public walkthrough requires no account or model calls.</p>
+                </div>
+              ) : project.liveUrl ? (
                 <div className="mt-8">
                   <CtaLink href={project.liveUrl} external tone={project.tone}>
                     Open the live project ↗
@@ -127,6 +133,8 @@ export default async function ProjectCaseStudy({ params }: Props) {
             </div>
           </Reveal>
         ) : null}
+
+        {project.slug === "ai-governance-agent" && <GovernanceDemo />}
 
         <div className="mt-16 grid gap-12 lg:grid-cols-[minmax(0,1fr)_minmax(16rem,0.45fr)] lg:gap-20">
           <div className="space-y-14">

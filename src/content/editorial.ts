@@ -39,6 +39,28 @@ export const TOPICS: Topic[] = [
 // Newest first. These are public previews only; complete issues are delivered by email.
 export const EDITIONS: Edition[] = [
   {
+    "id": "issue-004",
+    "title": "Building an AI agent is the easy part.",
+    "subtitle": "Five lessons from turning messy problems into useful, verifiable AI workflows.",
+    "summary": "When I built Fable, I learned that shipping a product is easier than finding a problem worth solving. Building an AI governance agent taught me a different lesson: a technically impressive workflow is not necessarily reliable. In this edition, I share the process I use to decide what is worth building, break a complex workflow into reusable skills, separate fixed rules from AI reasoning, and make the results something a human can actually verify. Includes a six-part Skill Canvas and a walkthrough of a real assessment run.",
+    "meta": "Issue 004 · December 2026 · AI / Building / Work",
+    "image": "/images/frozen-truth/issue-004.webp",
+    "alt": "A warm amber network of structured paths beneath layers of blue ice, with a lone observer.",
+    "width": 1672,
+    "height": 941,
+    "href": "/frozentruth#issue-004",
+    "topics": [
+      "building-with-ai",
+      "trusting-ai",
+      "working-with-ai"
+    ],
+    "companion": {
+      "title": "AI Skill Canvas",
+      "href": "/playbooks/ai-skill-canvas",
+      "description": "A six-part specification to turn a repeatable task into a reusable AI skill."
+    }
+  },
+  {
     "id": "issue-003",
     "title": "2027: A world struggling to keep up",
     "summary": "The final months of 2026 offered a glimpse of a more connected, more vulnerable world. In this edition, I explore why businesses may deliberately disconnect to protect critical operations, why AI infrastructure could become a major target, how voice-first technology could change our relationship with screens, and how accelerating AI development may shift us from convenience to dependence. These are personal views grounded in developments already underway, not certainties about the future.",
@@ -105,6 +127,27 @@ export const EDITIONS: Edition[] = [
 ];
 
 export const RESOURCES: Resource[] = [
+  {
+    "title": "AI Skill Canvas",
+    "href": "/playbooks/ai-skill-canvas",
+    "kind": "Template",
+    "description": "A downloadable six-part specification and worked example for building reusable AI skills.",
+    "topics": [
+      "building-with-ai",
+      "working-with-ai",
+      "trusting-ai"
+    ]
+  },
+  {
+    "title": "Inside an AI governance assessment",
+    "href": "/projects/ai-governance-agent#demonstration",
+    "kind": "Build case study",
+    "description": "A recorded 53-control assessment: the inputs, progress, reported results and questions the agent asked.",
+    "topics": [
+      "building-with-ai",
+      "trusting-ai"
+    ]
+  },
   {
     "title": "Start with one workflow, not an AI strategy",
     "href": "/playbooks#one-workflow",

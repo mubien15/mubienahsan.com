@@ -212,7 +212,7 @@ export const PROJECTS: Project[] = [
     why: "I wanted to test whether AI could make a document-heavy governance review easier to begin. The challenge is making its reasoning, sources, and gaps visible enough for a person to check.",
     stack: ["Next.js", "Anthropic API", "Vercel"],
     liveUrl: "https://ai-governance-agent-xi.vercel.app",
-    liveLabel: "ai-governance-agent-xi.vercel.app",
+    liveLabel: "Protected live prototype",
     image: "/projects/ai-governance-agent.png",
     status: "Live",
     lessons:
@@ -221,11 +221,15 @@ export const PROJECTS: Project[] = [
       context:
         "AI governance reviews often begin with a vague request to assess a system and a large set of uneven documentation. That invites generic conclusions before the evidence has been organized. I built this prototype to test whether a framework-led first pass could make the material easier to review without disguising the result as a final assessment.",
       approach:
-        "The tool takes supplied system documentation, applies the governance framework chosen by the user, and drafts a control-by-control assessment. The useful output is not a risk label on its own. It is a clearer record of what the documentation supports, what is missing, and what a reviewer should examine next.",
+        "The tool takes supplied system documentation, applies the governance framework chosen by the user, and drafts a control-by-control assessment. My first implementation attempted the entire framework in one pass and timed out. I split the work into sections so the assessment could make incremental progress. The useful output is not a risk label on its own. It is a clearer record of what the documentation supports, what is missing, and what a reviewer should examine next.",
       decisions: [
         {
           title: "Choose the framework first",
           body: "The assessment should follow a named set of requirements or controls. Selecting the framework before analysis gives the output a structure that a reviewer can inspect.",
+        },
+        {
+          title: "Break up lengthy assessments",
+          body: "The first version tried to assess the entire framework in one request. Processing sections separately made the workflow more manageable and let the user see progress. The recorded example completes all 53 controls.",
         },
         {
           title: "Make missing information visible",

@@ -85,9 +85,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const editorialUpdated = new Date("2026-12-20");
   const editorialPages: MetadataRoute.Sitemap = [
     { url: SITE_URL + "/playbooks", lastModified: editorialUpdated, changeFrequency: "monthly", priority: 0.8 },
+    { url: SITE_URL + "/playbooks/ai-skill-canvas", lastModified: editorialUpdated, changeFrequency: "monthly", priority: 0.8 },
     ...TOPICS.map(topic => ({ url: SITE_URL + topicHref(topic.slug), lastModified: editorialUpdated, changeFrequency: "monthly" as const, priority: 0.8 })),
   ];
-  const editorialPaths = new Set(["", "/frozentruth", "/research", "/library"]);
+  const editorialPaths = new Set(["", "/frozentruth", "/research", "/library", "/projects", "/projects/ai-governance-agent"]);
   return [...staticPages, ...editorialPages, ...projectPages, ...coursePages, ...controlPages].map((page) => ({
     ...page,
     lastModified: editorialPaths.has(page.url.slice(SITE_URL.length)) ? editorialUpdated : workshopPaths.has(page.url.slice(SITE_URL.length)) ? workshopUpdated : refreshedPaths.has(page.url.slice(SITE_URL.length)) || page.url.startsWith(`${SITE_URL}/agents/`)
