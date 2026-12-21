@@ -346,29 +346,57 @@
   100% { transform: translate3d(var(--snow-drift), 102%, 0); opacity: 0; }
 }
 
-/* A light settled dusting along the lower edges of the two orange CTAs.
-   Decorative only: no text, hit area, layout, focus, or form logic changes. */
+/* Snow hugs the curved lower edge: the button itself clips the bank so
+   there is no orange strip below it and no change to the hit target. */
 .winter-hero .winter-cta,
 .winter-hero #frozen-truth-signup button[type="submit"] {
   position: relative;
+  overflow: hidden;
 }
 .winter-hero .winter-cta::after,
 .winter-hero #frozen-truth-signup button[type="submit"]::after {
   content: "";
   position: absolute;
-  inset-inline: 10%;
-  bottom: 1px;
-  height: 7px;
+  inset-inline: 0;
+  bottom: 0;
+  height: 9px;
   pointer-events: none;
-  border-radius: 0 0 999px 999px;
   background:
-    radial-gradient(ellipse at 50% 100%, #f8fbff 62%, #e1effe 69%, transparent 75%) 3% 100% / 25% 4px no-repeat,
-    radial-gradient(ellipse at 50% 100%, #fff 62%, #e6f1ff 69%, transparent 75%) 23% 100% / 28% 6px no-repeat,
-    radial-gradient(ellipse at 50% 100%, #f8fbff 62%, #e1effe 69%, transparent 75%) 48% 100% / 24% 4px no-repeat,
-    radial-gradient(ellipse at 50% 100%, #fff 62%, #e6f1ff 69%, transparent 75%) 70% 100% / 26% 7px no-repeat,
-    radial-gradient(ellipse at 50% 100%, #f8fbff 62%, #e1effe 69%, transparent 75%) 95% 100% / 23% 4px no-repeat,
-    linear-gradient(to right, transparent, #eff7ff 12%, #f8fbff 50%, #eff7ff 86%, transparent) center bottom / 96% 1.5px no-repeat;
-  opacity: 0.94;
+    radial-gradient(ellipse at 50% 100%, #f8fbff 62%, #dfeeff 68%, transparent 75%) 0% 100% / 28% 7px no-repeat,
+    radial-gradient(ellipse at 50% 100%, #fff 62%, #e6f1ff 68%, transparent 75%) 23% 100% / 30% 9px no-repeat,
+    radial-gradient(ellipse at 50% 100%, #f8fbff 62%, #e1effe 68%, transparent 75%) 47% 100% / 28% 6px no-repeat,
+    radial-gradient(ellipse at 50% 100%, #fff 62%, #e6f1ff 68%, transparent 75%) 71% 100% / 29% 8px no-repeat,
+    radial-gradient(ellipse at 50% 100%, #f8fbff 62%, #dfeeff 68%, transparent 75%) 100% 100% / 28% 7px no-repeat,
+    linear-gradient(#e3f0ff, #f8fbff) center bottom / 100% 3px no-repeat;
+}
+
+/* Frosted orange lettering, with a pale ice-blue upper edge and tiny
+   crystalline highlights. Clone the texture onto every wrapped line. */
+@supports ((background-clip: text) or (-webkit-background-clip: text)) {
+  @media screen {
+    .winter-hero .winter-frost-text {
+      background-color: var(--orange);
+      background-image:
+        radial-gradient(circle, rgb(242 249 255 / 0.46) 0.5px, transparent 1px),
+        radial-gradient(circle, rgb(199 232 255 / 0.35) 0.6px, transparent 1.1px),
+        linear-gradient(to bottom, #f2faff 0%, #e3f2ff 18%, #c7e1f6 23%, #f6c5a5 30%, var(--orange) 43%, var(--orange) 100%);
+      background-size: 9px 11px, 13px 9px, 100% 100%;
+      background-position: 0 0, 3px 5px, 0 0;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-fill-color: transparent;
+    }
+  }
+}
+@media (forced-colors: active) {
+  .winter-hero .winter-frost-text {
+    background: none;
+    color: CanvasText;
+    -webkit-text-fill-color: CanvasText;
+  }
 }
 .winter-hero:focus-within .hero-snowflake { animation-play-state: paused; }
 @media (max-width: 639px) {
