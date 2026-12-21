@@ -23,9 +23,9 @@ export function TopicNav({ current }: { current?: TopicSlug }) {
 }
 
 export function EditionArtwork({ edition }: { edition: Edition }) {
-  return <div className="relative aspect-video overflow-hidden rounded-2xl">
+  return <div className="relative aspect-video overflow-hidden rounded-2xl" style={edition.id === "issue-003" ? { containerType: "inline-size" } : undefined}>
     <Image src={edition.image} alt={edition.alt} width={edition.width} height={edition.height} unoptimized className="h-full w-full object-cover" />
-    {edition.id === "issue-003" ? <><div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#081a35]/65 via-[#081a35]/15 to-transparent" /><span aria-hidden="true" className="absolute bottom-4 left-5 font-display text-5xl font-semibold tracking-tight text-white drop-shadow-lg sm:text-6xl">2027<span className="text-orange">.</span></span></> : null}
+    {edition.id === "issue-003" ? <><div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-[#081a35]/65 via-[#081a35]/15 to-transparent" /><span aria-hidden="true" className="absolute bottom-[8%] left-[7%] whitespace-nowrap font-display text-xl font-semibold leading-none tracking-tight text-white drop-shadow-lg" style={{ fontSize: "clamp(1rem, 24cqw, 3.75rem)" }}>2027<span className="text-orange">.</span></span></> : null}
   </div>;
 }
 
