@@ -1,5 +1,6 @@
 import { pageMetadata } from "@/lib/metadata";
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import Link from "next/link";
 import { Container } from "@/components/container";
 import { Eyebrow, CtaLink } from "@/components/ui";
@@ -13,15 +14,31 @@ export const metadata = pageMetadata("/", {
   description: "Independent research, hands-on AI experiments and practical guides to help you make sense of AI and build useful things with confidence.",
 });
 
+// Deterministic flakes keep the first render stable, with no client-side
+// random numbers, timers or animation library.
+const heroSnowflakes = Array.from({ length: 36 }, (_, i) => ({
+  left: `${(i * 37 + 7) % 97 + 1}%`,
+  "--snow-size": `${1.6 + ((i * 11) % 10) / 4}px`,
+  "--snow-opacity": 0.28 + ((i * 7) % 10) / 20,
+  "--snow-duration": `${18 + (i * 11) % 17}s`,
+  "--snow-delay": `-${3 + (i * 13) % 37}s`,
+  "--snow-drift": `${((i * 19) % 61) - 30}px`,
+}));
+
 export default function Home() {
   const [latest, ...earlier] = EDITIONS;
   return (
     <>
       {/* Editorial hero */}
       <Container className="pt-8 sm:pt-12">
-        <section className="relative isolate overflow-hidden rounded-[2rem] border border-blue-900 bg-[#081a35] px-6 py-12 text-white sm:px-12 sm:py-16 lg:px-16">
+        <section className="winter-hero relative isolate overflow-hidden rounded-[2rem] border border-blue-900 bg-[#081a35] px-6 py-12 text-white sm:px-12 sm:py-16 lg:px-16">
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#24589c_0%,transparent_65%)]" />
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-[0.09] [background-image:linear-gradient(#93c5fd_1px,transparent_1px),linear-gradient(90deg,#93c5fd_1px,transparent_1px)] [background-size:44px_44px]" />
+          <div aria-hidden="true" className="hero-snowfall">
+            {heroSnowflakes.map((style, i) => (
+              <span className="hero-snowflake" key={i} style={style as CSSProperties} />
+            ))}
+          </div>
           <div className="grid items-center gap-10 lg:grid-cols-[1.2fr_0.8fr]">
             <div>
               <p className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-blue-200"><span className="h-2 w-2 rounded-full bg-orange" /> Clarity for what comes next</p>
@@ -32,7 +49,7 @@ export default function Home() {
                 I share independent research, hands-on experiments and practical guides to help you understand AI, build useful things with it, and make better decisions about when to trust it.
               </p>
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link href="#frozen-truth-signup" className="rounded-full bg-orange px-6 py-3 font-semibold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Subscribe to Frozen Truth →</Link>
+                <Link href="#frozen-truth-signup" className="winter-cta rounded-full bg-orange px-6 py-3 font-semibold text-white transition-all hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white">Subscribe to Frozen Truth →</Link>
                 <Link href="#start-here" className="rounded-full border border-blue-300/60 px-6 py-3 font-medium text-white transition-colors hover:bg-white/10">Start here</Link>
               </div>
             </div>

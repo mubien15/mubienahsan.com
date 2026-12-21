@@ -309,3 +309,78 @@
     line-height: 1.7;
   }
 }
+
+
+/* Winter atmosphere: the homepage hero only. The original grid and gradient
+   remain underneath; the flakes never sit over form controls or content. */
+.winter-hero .hero-snowfall {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.winter-hero .hero-snowflake {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: var(--snow-size);
+  animation: hero-snow-drift var(--snow-duration) linear var(--snow-delay) infinite;
+}
+.winter-hero .hero-snowflake::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto 0;
+  width: var(--snow-size);
+  height: var(--snow-size);
+  border-radius: 50%;
+  background: #f5faff;
+  box-shadow: 0 0 3px rgb(213 235 255 / 0.4);
+}
+@keyframes hero-snow-drift {
+  0% { transform: translate3d(0, -2%, 0); opacity: 0; }
+  8% { opacity: var(--snow-opacity); }
+  40% { transform: translate3d(calc(var(--snow-drift) * -0.3), 40%, 0); }
+  74% { transform: translate3d(calc(var(--snow-drift) * 0.65), 74%, 0); }
+  90% { opacity: var(--snow-opacity); }
+  100% { transform: translate3d(var(--snow-drift), 102%, 0); opacity: 0; }
+}
+
+/* A light settled dusting along the lower edges of the two orange CTAs.
+   Decorative only: no text, hit area, layout, focus, or form logic changes. */
+.winter-hero .winter-cta,
+.winter-hero #frozen-truth-signup button[type="submit"] {
+  position: relative;
+}
+.winter-hero .winter-cta::after,
+.winter-hero #frozen-truth-signup button[type="submit"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 10%;
+  bottom: 1px;
+  height: 7px;
+  pointer-events: none;
+  border-radius: 0 0 999px 999px;
+  background:
+    radial-gradient(ellipse at 50% 100%, #f8fbff 62%, #e1effe 69%, transparent 75%) 3% 100% / 25% 4px no-repeat,
+    radial-gradient(ellipse at 50% 100%, #fff 62%, #e6f1ff 69%, transparent 75%) 23% 100% / 28% 6px no-repeat,
+    radial-gradient(ellipse at 50% 100%, #f8fbff 62%, #e1effe 69%, transparent 75%) 48% 100% / 24% 4px no-repeat,
+    radial-gradient(ellipse at 50% 100%, #fff 62%, #e6f1ff 69%, transparent 75%) 70% 100% / 26% 7px no-repeat,
+    radial-gradient(ellipse at 50% 100%, #f8fbff 62%, #e1effe 69%, transparent 75%) 95% 100% / 23% 4px no-repeat,
+    linear-gradient(to right, transparent, #eff7ff 12%, #f8fbff 50%, #eff7ff 86%, transparent) center bottom / 96% 1.5px no-repeat;
+  opacity: 0.94;
+}
+.winter-hero:focus-within .hero-snowflake { animation-play-state: paused; }
+@media (max-width: 639px) {
+  .winter-hero .hero-snowflake:nth-child(n+29) { display: none; }
+  .winter-hero .hero-snowflake {
+    animation-duration: calc(var(--snow-duration) * 1.35);
+  }
+}
+@media (prefers-reduced-motion: reduce), print {
+  .winter-hero .hero-snowfall { display: none; }
+}
+@media print {
+  .winter-hero .winter-cta::after,
+  .winter-hero #frozen-truth-signup button[type="submit"]::after { display: none; }
+}
