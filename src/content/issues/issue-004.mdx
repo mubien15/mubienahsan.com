@@ -113,15 +113,13 @@ Here is what it reported:
 | Insufficient evidence | 7 |
 | **Total** | **53** |
 
-The interface also reported a readiness score of 58/100 and average confidence of 62%. These are indicators produced by the prototype. They are not an independently validated measure of compliance or the probability that its conclusions are correct.
+The interface also reported a readiness score of 58/100 and average confidence of 62%. Those are the prototype's own indicators from one recorded run. They don't show that its conclusions were correct, or that it saves time.
 
 What I find more interesting than the score is what the system did when it didn't have enough information.
 
 For GOVERN-1.7, it asked whether the example organization had documented procedures to decommission the AI system safely, including data handling and continuity. It also asked about the composition of the AI risk management team and the approach to incorporating external feedback.
 
 Those were questions rather than manufactured answers. The reviewer has an opportunity to supply the missing context and challenge the proposed conclusion. The application also suggested remediation areas, such as security and resilience assessments and contingency planning for third-party AI system failures.
-
-This is a single recorded demonstration, not a benchmark. It establishes that this workflow completed its configured assessment and produced these artifacts. It does not establish that the prototype's interpretation of every control was correct, that the recommendations are sufficient, or that it saves a particular amount of time.
 
 See the [complete public case study](/projects/ai-governance-agent#demonstration) with screenshots of the input, processing, results and clarifying questions.
 
@@ -138,15 +136,11 @@ For an assessment workflow, I would test several things separately:
 - **Evidence grounding:** Can I trace each material conclusion to the right source?
 - **Decision accuracy:** Does the agent apply the defined criteria correctly?
 - **Missing evidence:** Does it recognize that a conclusion cannot be supported?
-- **Consistency:** Does it arrive at defensible conclusions across repeated runs?
 - **Review effort:** Is verifying the output genuinely easier than performing the original task?
-- **Impact:** What happens if the system is wrong about an important matter?
 
 I would hold back cases the skill hasn't seen during development, compare the output to human-reviewed reference judgments, and repeat runs where nondeterminism could matter. Then the review effort, errors and their impact can inform whether the intended improvement is actually being achieved.
 
 This is a design principle as much as an evaluation principle. If the output doesn't identify its source, explain its decision and acknowledge where information is missing, how will anyone know whether it worked?
-
-I've used different tools to build these workflows. Claude Code, ChatGPT and Codex each have their place, depending on the environment, the tools available and the problem. I don't see choosing a single model or platform as the starting point. The problem and the process should determine the implementation, not the other way around.
 
 ## Before you build your next agent
 
@@ -164,19 +158,18 @@ Fable taught me that the ability to ship doesn't tell me whether I've found some
 
 I don't think building useful AI is primarily about having the best prompt or the latest model. I think it is about understanding the problem deeply enough to know what needs to be built, and understanding the result deeply enough to know when it is good.
 
-If you're working on an AI workflow and are stuck on a particular problem — whether it's selecting a use case, designing a skill or deciding how to evaluate it — I'd genuinely like to hear about it. [Send me your question or challenge](/frozentruth#reader-questions).
+If you're working on an AI workflow and are stuck on a particular problem, whether it's selecting a use case, designing a skill or deciding how to evaluate it, I'd genuinely like to hear about it. [Send me your question or challenge](/frozentruth#reader-questions).
 
 Mubien
 
 ### Further reading
 
-- [NIST AI Risk Management Framework 1.0](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf) — source framework for the demonstration.
-- [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents) — patterns for simpler workflows, task decomposition and deciding when to use agents.
-- [Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) — evaluating agent behavior and outcomes.
-- [OpenAI: Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) — practical approaches to evaluating model-based systems.
+- [NIST AI Risk Management Framework 1.0](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf): source framework for the demonstration.
+- [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents): patterns for simpler workflows, task decomposition and deciding when to use agents.
+- [Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents): evaluating agent behavior and outcomes.
+- [OpenAI: Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices): practical approaches to evaluating model-based systems.
 
 ### Public resources
 
-- [AI Skill Canvas](/playbooks/ai-skill-canvas) — download PDF and Markdown
-- [AI Governance Assessment Agent](/projects/ai-governance-agent#demonstration) — recorded walkthrough
-- [Frozen Truth](/frozentruth) — public preview
+- [AI Skill Canvas](/playbooks/ai-skill-canvas): download PDF and Markdown
+- [AI Governance Assessment Agent](/projects/ai-governance-agent#demonstration): recorded walkthrough
