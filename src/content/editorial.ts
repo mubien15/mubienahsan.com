@@ -40,6 +40,28 @@ export const TOPICS: Topic[] = [
 // Letter 004 is the one open letter, so readers can try a full letter before subscribing.
 export const EDITIONS: Edition[] = [
   {
+    "id": "issue-005",
+    "title": "The best AI skill might tell you not to build",
+    "subtitle": "Four free skills for deciding what to build, designing it, and finding out whether it works.",
+    "summary": "Letter 004 ended with five questions to ask before you build an AI agent. They are easy to agree with, and just as easy to skip once you have an idea you like. So I published four free AI skills that ask them for you. In this letter, I follow one fictional idea that seems to save 16 hours a month until you look at where the numbers come from. I also explain why a simple script can be a better answer than five agents, and share a habit for judging AI answers that you can use without any skill.",
+    "meta": "Letter 005 · January 2027 · AI / Building / Work",
+    "image": "/images/frozen-truth/issue-005.svg",
+    "alt": "A lone figure at the end of a path of four amber stones, facing a building that exists only as a dashed outline.",
+    "width": 1200,
+    "height": 675,
+    "href": "/frozentruth#issue-005",
+    "topics": [
+      "building-with-ai",
+      "trusting-ai",
+      "working-with-ai"
+    ],
+    "companion": {
+      "title": "Four AI skills on GitHub",
+      "href": "https://github.com/mubien15/ai-skills",
+      "description": "Free to use and adapt, with written guidance, templates and worked examples."
+    }
+  },
+  {
     "id": "issue-004",
     "title": "Building an AI agent is the easy part.",
     "subtitle": "Five lessons from turning messy problems into useful, verifiable AI workflows.",
