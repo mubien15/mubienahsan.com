@@ -1,3 +1,182 @@
-{/* TODO before merge: replace this line with the final text of Letter 004, exactly as sent. */}
+A while ago, I built [Fable](/projects/fable), a platform to help people practise difficult conversations with AI. I was excited about the idea. I could make the product work, and I could see how it might help someone. But when I put it in front of an early waitlist, the response was almost nonexistent.
 
-The full text of this letter goes here.
+It was a familiar lesson from starting any business, made more obvious by AI: I had spent time building a solution without enough evidence that people wanted it.
+
+What makes this particularly interesting today is that the cost of building has fallen. With tools like Claude Code, ChatGPT and Codex, I can turn an idea into a working prototype much faster than I could before. But that doesn't tell me whether I should build it in the first place.
+
+I've spent a lot of time thinking about how to make that distinction, particularly when building workflows that need to produce dependable results. Here are five things I now think about before and during a build.
+
+## 1. Start with the size of the problem
+
+The first question I ask is not which model to use or whether I need an agent. It's who is experiencing the problem, and how often.
+
+Say a team spends a significant part of its day transferring information from documents into structured records. Is that happening once a month for one person, or several times a week for dozens of people? Are they doing it because the existing system is difficult to use, because the information is scattered, or because the process requires careful interpretation?
+
+Those are very different problems. They might require very different solutions.
+
+I try to understand the problem from both directions. From the top down: what are the organization's priorities, and what would make a meaningful difference? From the bottom up: where do the people who actually do the work lose time, make avoidable mistakes, or struggle to find information? AI is useful for helping me pressure-test both perspectives. It can challenge assumptions, organize a messy description of the current process and ask questions I haven't considered. It cannot tell me that customers actually want the solution. For that, I still need evidence from people.
+
+I think of this as the radius of the problem.
+
+| Question | What I want to establish |
+| --- | --- |
+| Who experiences it? | Number of affected people and frequency of the task |
+| What is the current cost? | Time, rework, lost capacity, revenue opportunities or quality issues |
+| What could AI actually improve? | A specific outcome, not just a more impressive workflow |
+| What would good look like? | A baseline and a target that we can check after building |
+
+For example, if a hypothetical workflow takes 30 minutes and runs 100 times per month, its current effort is 50 hours per month. A 10-minute reduction per completed, reviewed case would save roughly 17 hours per month before accounting for setup, ongoing maintenance and model costs. That's an illustrative calculation, not a claim about any of my projects.
+
+And not everything needs to save time. Sometimes quality is the value. An AI workflow that takes the same amount of time but helps identify issues that would otherwise be missed could be a worthwhile investment. In that case, I need a way to measure the quality difference.
+
+Define the intended improvement before building. Otherwise, it's remarkably easy to confuse a working demo with a successful product.
+
+## 2. Break the workflow into capabilities, not prompts
+
+One of the harder parts of building with AI is understanding the process itself. When a workflow has multiple inputs, handoffs and dependencies, it is tempting to give the model everything and ask it to handle the entire task.
+
+I've learned that this is rarely where I want to start.
+
+I draw out the process first:
+
+- What initiates the work?
+- Where does the information come from?
+- What changes at each step?
+- Which output becomes the input for the next step?
+- What is fixed, and where is interpretation needed?
+- Where does someone need to stop and review the result?
+
+Only then do I start defining the individual skills. I use “skill” here to mean a reusable capability with a defined task, instructions, input and output. An agent or workflow can coordinate several of those capabilities. The implementation can differ depending on the platform, but the design principle is the same.
+
+For example, a documentation assessment might have separate capabilities for retrieving the right evidence, assessing one set of criteria, identifying gaps, and assembling a reviewable report. The report-writing capability shouldn't be asked to redo all of the analysis.
+
+The balance is important. Make a skill too narrow, and it will only work for one peculiar scenario. Make it too broad, and the quality of the output can suffer because the instruction is no longer precise enough.
+
+I ask whether I could take that skill out of its original workflow and use it elsewhere with similar inputs and the same output contract.
+
+### The six-part AI Skill Canvas
+
+This is the simplest specification I would want before building one of those capabilities:
+
+1. **Purpose.** What task should this skill accomplish, for whom, and what is outside its scope?
+2. **Inputs.** What documents, context, rules and parameters does it need? What must be present before it runs?
+3. **Instructions.** What actions should it take, in what order, with what checks?
+4. **Decision logic.** Which decisions follow explicit rules? Which need AI interpretation? How does it handle missing or conflicting information?
+5. **Tools and boundaries.** What sources and actions are authorized? What should it never do, and what should it escalate?
+6. **Output.** What exact format, evidence, limitations and completion criteria should it produce?
+
+I deliberately keep evaluation, integration and ongoing management outside this initial specification. All three matter. But when I'm designing the skill itself, I don't want the documentation to become more complicated than the capability I'm trying to build. Once the specification is clear, I can connect it to the workflow and test it separately.
+
+I've made the [AI Skill Canvas](/playbooks/ai-skill-canvas) available as a free PDF and editable Markdown template, including a worked example.
+
+## 3. Put intelligence where it creates value
+
+There is a distinction I find useful when designing AI workflows: which parts of the process are deterministic, and which genuinely benefit from interpretation?
+
+If a policy states that invoices exceeding a defined amount need a second approval, the threshold is a rule. There is no particular advantage in asking an AI model to invent its own interpretation of that threshold.
+
+But the documents may not be organized in a convenient way. An invoice, payment record, approval email and supporting evidence could be saved in different places and described differently. Understanding which evidence belongs together, locating the relevant information and explaining an apparent mismatch are tasks where AI reasoning may add value.
+
+Consider an illustrative control-testing workflow. A person first works through one fictional invoice example manually, showing the evidence, the policy criteria, the checks and the expected documentation. That completed example gives the model context for how to perform the task on further cases. It is not model training, and one example is not enough to establish accuracy.
+
+The subsequent workflow might ask the AI to:
+
+- Identify the records associated with each invoice from the authorized evidence set.
+- Extract payment and approval information, preserving the source of each fact.
+- Apply the fixed policy criteria, including any timing and segregation-of-duties checks.
+- Draft an observation when the evidence suggests an exception.
+- Say what it could not establish rather than invent evidence.
+
+A human can then review the proposed results against the original records, with the review intensity adjusted to the impact of an incorrect conclusion.
+
+The distinction isn't that AI can only do routine things and people must do all the thinking. A well-instructed model can interpret context, apply a methodology and make useful judgments. The issue is accountability. If I use that output, I need to understand the reasoning well enough to validate it and defend it under scrutiny.
+
+For consequential decisions, a responsible person must retain the authority to challenge or override the recommendation. For lower-impact workflows, a risk-based sample review may be a reasonable approach after appropriate validation. Sampling itself has limits: a good result on a handful of examples doesn't demonstrate that all future outputs will be correct.
+
+## 4. A real example: when my governance agent ran out of time
+
+I built an AI governance assessment agent to explore whether an initial, document-heavy assessment could become easier to perform and review. It supports NIST AI RMF, the EU AI Act, ISO 42001 and OSFI E-23 as selectable assessment structures.
+
+My first approach was to provide the system documentation and ask the model to review it against the entire selected framework. It seemed straightforward. In practice, the frameworks were extensive, the run took too long, and the assessment timed out.
+
+I changed the design to process sections incrementally. A complex assessment became a sequence of more manageable tasks. This brings us back to the process itself: understand what the work consists of, what each step depends on, and where a task can be assessed without doing everything in one model request.
+
+For a demonstration, I supplied example documentation for an HR recruitment AI system. The input contained 4,875 characters; I selected NIST AI RMF 1.0. The agent displayed incremental progress and went through all 53 controls configured for that assessment.
+
+Here is what it reported:
+
+| Agent classification | Number |
+| --- | --- |
+| Met | 14 |
+| Partially met | 32 |
+| Not met | 0 |
+| Insufficient evidence | 7 |
+| **Total** | **53** |
+
+The interface also reported a readiness score of 58/100 and average confidence of 62%. These are indicators produced by the prototype. They are not an independently validated measure of compliance or the probability that its conclusions are correct.
+
+What I find more interesting than the score is what the system did when it didn't have enough information.
+
+For GOVERN-1.7, it asked whether the example organization had documented procedures to decommission the AI system safely, including data handling and continuity. It also asked about the composition of the AI risk management team and the approach to incorporating external feedback.
+
+Those were questions rather than manufactured answers. The reviewer has an opportunity to supply the missing context and challenge the proposed conclusion. The application also suggested remediation areas, such as security and resilience assessments and contingency planning for third-party AI system failures.
+
+This is a single recorded demonstration, not a benchmark. It establishes that this workflow completed its configured assessment and produced these artifacts. It does not establish that the prototype's interpretation of every control was correct, that the recommendations are sufficient, or that it saves a particular amount of time.
+
+See the [complete public case study](/projects/ai-governance-agent#demonstration) with screenshots of the input, processing, results and clarifying questions.
+
+The live agent is password-protected to manage inference costs; the walkthrough is open to everyone and does not make any additional model calls.
+
+## 5. Build something you can verify
+
+In risk-related work, a confident but wrong answer is worse than no answer. A polished report doesn't necessarily make it more reliable.
+
+My starting point for evaluation is a case where I already know what the correct result should be. I then test cases where the input is different, ambiguous or incomplete. I want to understand not just whether the workflow arrives at an acceptable overall output, but where it went wrong and how serious that error would be.
+
+For an assessment workflow, I would test several things separately:
+
+- **Evidence grounding:** Can I trace each material conclusion to the right source?
+- **Decision accuracy:** Does the agent apply the defined criteria correctly?
+- **Missing evidence:** Does it recognize that a conclusion cannot be supported?
+- **Consistency:** Does it arrive at defensible conclusions across repeated runs?
+- **Review effort:** Is verifying the output genuinely easier than performing the original task?
+- **Impact:** What happens if the system is wrong about an important matter?
+
+I would hold back cases the skill hasn't seen during development, compare the output to human-reviewed reference judgments, and repeat runs where nondeterminism could matter. Then the review effort, errors and their impact can inform whether the intended improvement is actually being achieved.
+
+This is a design principle as much as an evaluation principle. If the output doesn't identify its source, explain its decision and acknowledge where information is missing, how will anyone know whether it worked?
+
+I've used different tools to build these workflows. Claude Code, ChatGPT and Codex each have their place, depending on the environment, the tools available and the problem. I don't see choosing a single model or platform as the starting point. The problem and the process should determine the implementation, not the other way around.
+
+## Before you build your next agent
+
+I would ask five questions:
+
+- Is the problem real, and how many people experience it?
+- Can I describe what better looks like and how I would measure it?
+- Can I break the process into capabilities that are reusable without being vague?
+- Which decisions belong in fixed rules, and which benefit from AI reasoning?
+- How will a person verify the result and be accountable for using it?
+
+The faster we get at building, the more important these questions become.
+
+Fable taught me that the ability to ship doesn't tell me whether I've found something worth shipping. The governance agent taught me that the ability to generate an answer doesn't tell me whether the answer can be trusted.
+
+I don't think building useful AI is primarily about having the best prompt or the latest model. I think it is about understanding the problem deeply enough to know what needs to be built, and understanding the result deeply enough to know when it is good.
+
+If you're working on an AI workflow and are stuck on a particular problem — whether it's selecting a use case, designing a skill or deciding how to evaluate it — I'd genuinely like to hear about it. [Send me your question or challenge](/frozentruth#reader-questions).
+
+Mubien
+
+### Further reading
+
+- [NIST AI Risk Management Framework 1.0](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.100-1.pdf) — source framework for the demonstration.
+- [Anthropic: Building effective agents](https://www.anthropic.com/research/building-effective-agents) — patterns for simpler workflows, task decomposition and deciding when to use agents.
+- [Anthropic: Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents) — evaluating agent behavior and outcomes.
+- [OpenAI: Evaluation best practices](https://developers.openai.com/api/docs/guides/evaluation-best-practices) — practical approaches to evaluating model-based systems.
+
+### Public resources
+
+- [AI Skill Canvas](/playbooks/ai-skill-canvas) — download PDF and Markdown
+- [AI Governance Assessment Agent](/projects/ai-governance-agent#demonstration) — recorded walkthrough
+- [Frozen Truth](/frozentruth) — public preview
