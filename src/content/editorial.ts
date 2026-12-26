@@ -40,6 +40,28 @@ export const TOPICS: Topic[] = [
 // Letter 004 is the one open letter, so readers can try a full letter before subscribing.
 export const EDITIONS: Edition[] = [
   {
+    "id": "issue-006",
+    "title": "If this were a bank, I’d call it a red report",
+    "subtitle": "What I see when I read a report about AI agents the way I would read an audit.",
+    "summary": "In my professional life, I’ve written plenty of audit reports for large banks, so when an outside research group published its findings on how Anthropic monitors its own AI agents, I read them from an audit perspective. My personal judgment is that this one would be a red report, which in a bank would mean immediate attention from management and a follow-up to make sure the root cause has been fixed. In this letter, I explain how I came to that rating and what I would add to be fair to the company, and I ask who keeps track when there are roughly eight AI agents running for every employee. I also turn the question around to the AI systems the rest of us rely on, which are often considered safe because a person looks at the result.",
+    "meta": "Letter 006 · January 2027 · AI / Governance / Work",
+    "image": "/images/frozen-truth/issue-006.svg",
+    "alt": "A lone figure with a lantern stands at a low wall of ice while countless small blue lights stream past it, a few of them glowing red.",
+    "width": 1200,
+    "height": 675,
+    "href": "/frozentruth#issue-006",
+    "topics": [
+      "trusting-ai",
+      "understanding-ai",
+      "working-with-ai"
+    ],
+    "companion": {
+      "title": "The Oversight Threshold",
+      "href": "/research/autonomy-governance",
+      "description": "My framework for testing whether human review of AI works."
+    }
+  },
+  {
     "id": "issue-005",
     "title": "The best AI skill might tell you not to build",
     "subtitle": "Four free skills for deciding what to build, designing it, and finding out whether it works.",
