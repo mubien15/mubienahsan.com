@@ -79,7 +79,7 @@ export default function Playbooks() {
       <p className="mt-5 font-medium leading-relaxed text-ink">{book.takeaway}</p>
       <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 border-t border-line pt-5">{book.links.map(link => <Link key={link.href} href={link.href} className="text-sm font-semibold text-accent hover:underline">{link.title} →</Link>)}</div></div>
     </article>)}</div>
-    <div className="mt-10 rounded-3xl bg-accent-soft p-7 sm:p-9"><h2 className="font-display text-2xl text-ink">Go deeper with Frozen Truth.</h2><p className="mt-2 text-muted">Go behind the builds, explore research-backed insights and discover practical ways to work better with AI. Complete editions are free, exclusively by email.</p><CtaLink href="/frozentruth#subscribe" className="mt-5">Subscribe free →</CtaLink></div>
+    <div className="mt-10 rounded-3xl bg-accent-soft p-7 sm:p-9"><h2 className="font-display text-2xl text-ink">Go deeper with Frozen Truth.</h2><p className="mt-2 text-muted">Go behind the builds, explore research-backed insights and discover practical ways to work better with AI. Complete editions are free, by email.</p><CtaLink href="/frozentruth#subscribe" className="mt-5">Subscribe free →</CtaLink></div>
     <div className="mt-12"><ReaderQuestion /></div>
   </Container>;
 }

@@ -8,7 +8,7 @@ import { SubscribeForm } from "@/components/subscribe-form";
 
 export const metadata = pageMetadata("/frozentruth", {
   title: "Frozen Truth by Mubien Ahsan",
-  description: "Get better at working with AI. Research-backed insights, lessons from real AI builds and practical frameworks. Subscribe free for complete editions, exclusively by email.",
+  description: "Get better at working with AI. Research-backed insights, lessons from real AI builds and practical frameworks. Subscribe free for complete editions by email.",
 });
 
 export default async function FrozenTruth({ searchParams }: { searchParams: Promise<{ status?: string }> }) {
@@ -35,7 +35,7 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
       <section id="subscribe" className="mt-8 scroll-mt-24 rounded-3xl border border-orange bg-surface p-6 sm:p-9">
         <div className="max-w-2xl">
           <h2 className="font-display text-2xl font-semibold text-ink sm:text-3xl">Get better at working with AI.</h2>
-          <p className="mt-3 leading-relaxed text-muted">Join me for in-depth articles, real build lessons and practical approaches you can apply in your own work. Get the complete editions free, exclusively in your inbox.</p>
+          <p className="mt-3 leading-relaxed text-muted">Join me for in-depth articles, real build lessons and practical approaches you can apply in your own work. Get the complete editions free, in your inbox.</p>
           {status === "confirmed" ? <p role="status" className="mt-4 rounded-xl border border-line bg-surface p-4 text-ink">You’re subscribed. Thank you for reading Frozen Truth.</p> : status && ["expired","invalid","failed"].includes(status) ? <p role="alert" className="mt-4 text-sm text-ink">Your subscription could not be confirmed. Please request a fresh confirmation below.</p> : null}
           <SubscribeForm source="frozen-truth" submitLabel="Subscribe free" className="mt-5" />
           <p className="mt-3 text-xs text-muted">Free to read. Confirm by email. Unsubscribe anytime. <Link href="/legal#mail" className="underline">Privacy and email preferences</Link></p>
@@ -43,7 +43,7 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
       </section>
       <section id="archive" className="mt-12 scroll-mt-24">
         <h2 className="font-display text-3xl font-semibold text-ink">Latest editions</h2>
-        <p className="mt-3 max-w-2xl leading-relaxed text-muted">Explore the editorial archive, newest first. Every complete article is reserved for email subscribers.</p>
+        <p className="mt-3 max-w-2xl leading-relaxed text-muted">Explore the editorial archive, newest first. Issue 004 is open to everyone. The other complete editions are for email subscribers.</p>
         <div className="mt-6 grid gap-5">
           {EDITIONS.map(edition => <article key={edition.id} id={edition.id} className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
             <EditionArtwork edition={edition} />
@@ -54,9 +54,9 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
               <p className="mt-4 max-w-2xl leading-relaxed text-muted">{edition.summary}</p>
               <div className="mt-5 flex flex-wrap gap-2">{TOPICS.filter(topic => edition.topics.includes(topic.slug)).map(topic => <Link key={topic.slug} href={topicHref(topic.slug)}><Pill tone={topic.tone}>{topic.title}</Pill></Link>)}</div>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
-                {edition.id === "issue-001" && <Link href={edition.href} className="text-sm font-semibold text-accent hover:underline">Read the preview →</Link>}
+                {(edition.open || edition.id === "issue-001") && <Link href={edition.href} className="text-sm font-semibold text-accent hover:underline">{edition.open ? "Read the full issue →" : "Read the preview →"}</Link>}
                 <Link href="#subscribe" className="text-sm font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Subscribe free →</Link>
-                <span className="text-xs text-muted">Full edition reserved for subscribers</span>
+                <span className="text-xs text-muted">{edition.open ? "Open to everyone" : "Full edition reserved for subscribers"}</span>
               </div>
               <div className="mt-5 rounded-xl border border-line bg-accent-soft p-4"><p className="text-xs font-semibold uppercase tracking-widest text-accent">Go deeper · Public resource</p><Link href={edition.companion.href} className="mt-2 inline-block font-semibold text-ink hover:text-accent">{edition.companion.title} →</Link><p className="mt-1 text-sm leading-relaxed text-muted">{edition.companion.description}</p>{edition.id === "issue-004" && <Link href="/projects/ai-governance-agent#demonstration" className="mt-4 block text-sm font-semibold text-accent hover:underline">See the assessment walkthrough →</Link>}</div>
             </div>

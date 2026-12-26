@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { verifyToken } from "@/lib/confirm-token";
 import { LIST_UNSUBSCRIBE_HEADERS, button, emailShell, sendEmail } from "@/lib/brevo";
+import { FROZEN_TRUTH_WELCOME_SUBJECT, frozenTruthWelcomeHtml } from "@/lib/frozen-truth-welcome";
 
 /*
   Newsletter signup, step two: the link in the confirmation email lands here.
@@ -52,6 +53,17 @@ async function alreadyOnList(email: string, listId: number, apiKey: string): Pro
     console.warn("frozen truth: membership lookup failed");
     return null;
   }
+}
+
+// Best-effort, like the owner alert: the reader is already subscribed.
+async function welcomeSubscriber(email: string, origin: string, apiKey: string) {
+  const sent = await sendEmail({
+    to: email,
+    subject: FROZEN_TRUTH_WELCOME_SUBJECT,
+    html: emailShell(frozenTruthWelcomeHtml(origin, button), { publication: "frozen-truth" }),
+    headers: LIST_UNSUBSCRIBE_HEADERS,
+  }, apiKey);
+  if (!sent.ok) console.error("frozen truth: welcome email failed", sent.status, sent.detail);
 }
 
 async function notifyOwner(apiKey: string) {
@@ -147,7 +159,12 @@ export async function GET(request: Request) {
     if (response.status === 201 || response.status === 204) {
       if (frozenTruth) {
         console.info("frozen truth: subscription confirmed", { listId: Number(newsletterList), previouslySubscribed: previousMembership });
-        if (previousMembership === false || (previousMembership === null && response.status === 201)) await notifyOwner(apiKey);
+        if (previousMembership === false || (previousMembership === null && response.status === 201)) {
+          await Promise.all([
+            welcomeSubscriber(result.email, new URL(redirectBase).origin, apiKey),
+            notifyOwner(apiKey),
+          ]);
+        }
         return landing(newsletterLanding, "confirmed");
       }
       // Deliver the guide. The thank-you page promises this email, so a failure

@@ -31,12 +31,12 @@ export default async function TopicPage({ params }: Props) {
     </section>
     {editions.length > 0 && <section className="mt-12">
       <h2 className="font-display text-3xl text-ink">From Frozen Truth</h2>
-      <p className="mt-2 text-muted">Read the previews. Complete editions are sent exclusively by email.</p>
+      <p className="mt-2 text-muted">Read an open edition or a preview. New editions are sent by email.</p>
       <div className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{editions.map(edition => <Link key={edition.id} href={edition.href} className="group rounded-2xl border border-line bg-surface p-4 hover:border-orange">
-        <EditionArtwork edition={edition} /><div className="mt-4"><Pill>Editorial preview</Pill></div><h3 className="font-display mt-3 text-2xl text-ink">{edition.title}</h3><p className="mt-3 text-sm font-semibold text-accent">Read the preview →</p>
+        <EditionArtwork edition={edition} /><div className="mt-4"><Pill>{edition.open ? "Full issue" : "Editorial preview"}</Pill></div><h3 className="font-display mt-3 text-2xl text-ink">{edition.title}</h3><p className="mt-3 text-sm font-semibold text-accent">{edition.open ? "Read the full issue →" : "Read the preview →"}</p>
       </Link>)}</div>
     </section>}
-    <section className="mt-10 rounded-3xl bg-accent-soft p-7 sm:p-9"><h2 className="font-display text-2xl text-ink">Keep exploring with Frozen Truth.</h2><p className="mt-2 text-muted">Get better at working with AI through original insights, real build lessons and practical frameworks. Complete editions are free, exclusively by email.</p><CtaLink href="/frozentruth#subscribe" className="mt-5">Subscribe free →</CtaLink></section>
+    <section className="mt-10 rounded-3xl bg-accent-soft p-7 sm:p-9"><h2 className="font-display text-2xl text-ink">Keep exploring with Frozen Truth.</h2><p className="mt-2 text-muted">Get better at working with AI through original insights, real build lessons and practical frameworks. Complete editions are free, by email.</p><CtaLink href="/frozentruth#subscribe" className="mt-5">Subscribe free →</CtaLink></section>
     <div className="mt-12"><ReaderQuestion /></div>
   </Container>;
 }

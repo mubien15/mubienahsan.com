@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { COURSES } from "@/content/courses";
 import { PUBLISHED_CONTROLS } from "@/content/agents";
-import { TOPICS, topicHref } from "@/content/editorial";
+import { EDITIONS, TOPICS, topicHref } from "@/content/editorial";
 import { PROJECTS } from "@/content/projects";
 
 const SITE_URL = "https://mubienahsan.com";
@@ -86,6 +86,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const editorialPages: MetadataRoute.Sitemap = [
     { url: SITE_URL + "/playbooks", lastModified: editorialUpdated, changeFrequency: "monthly", priority: 0.8 },
     { url: SITE_URL + "/playbooks/ai-skill-canvas", lastModified: editorialUpdated, changeFrequency: "monthly", priority: 0.8 },
+    ...EDITIONS.filter(edition => edition.open).map(edition => ({ url: SITE_URL + edition.href, lastModified: new Date("2026-12-26"), changeFrequency: "yearly" as const, priority: 0.8 })),
     ...TOPICS.map(topic => ({ url: SITE_URL + topicHref(topic.slug), lastModified: editorialUpdated, changeFrequency: "monthly" as const, priority: 0.8 })),
   ];
   const editorialPaths = new Set(["", "/frozentruth", "/research", "/library", "/projects", "/projects/ai-governance-agent"]);

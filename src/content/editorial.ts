@@ -3,7 +3,7 @@ import type { Tone } from "@/components/ui";
 export type TopicSlug = "understanding-ai" | "building-with-ai" | "trusting-ai" | "working-with-ai";
 export type Topic = { slug: TopicSlug; title: string; question: string; description: string; tone: Tone };
 export type Resource = { title: string; href: string; kind: string; description: string; topics: TopicSlug[] };
-export type Edition = { id: string; title: string; summary: string; subtitle?: string; meta: string; image: string; alt: string; width: number; height: number; href: string; topics: TopicSlug[]; companion: { title: string; href: string; description: string } };
+export type Edition = { id: string; title: string; summary: string; subtitle?: string; meta: string; image: string; alt: string; width: number; height: number; href: string; topics: TopicSlug[]; companion: { title: string; href: string; description: string }; /** The complete text is public at `href`. Every other edition stays email only. */ open?: boolean };
 
 export const TOPICS: Topic[] = [
   {
@@ -36,7 +36,8 @@ export const TOPICS: Topic[] = [
   }
 ];
 
-// Newest first. These are public previews only; complete issues are delivered by email.
+// Newest first. These are public previews; complete issues are delivered by email.
+// Issue 004 is the one open edition, so readers can try a full issue before subscribing.
 export const EDITIONS: Edition[] = [
   {
     "id": "issue-004",
@@ -48,7 +49,8 @@ export const EDITIONS: Edition[] = [
     "alt": "A warm amber network of structured paths beneath layers of blue ice, with a lone observer.",
     "width": 1672,
     "height": 941,
-    "href": "/frozentruth#issue-004",
+    "href": "/frozentruth/building-an-ai-agent-is-the-easy-part",
+    "open": true,
     "topics": [
       "building-with-ai",
       "trusting-ai",

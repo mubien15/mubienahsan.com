@@ -11,6 +11,7 @@
     "test:execution-kit": "node --experimental-strip-types --test src/lib/execution-kit-access.test.ts",
     "test:career-enquiry": "node --experimental-strip-types --test src/lib/career-enquiry.test.ts",
     "pdfs": "node scripts/build-pdfs.mjs",
+    "test:frozen-truth-welcome": "node --experimental-strip-types --test src/lib/frozen-truth-welcome.test.ts",
     "test:reader-question": "node --experimental-strip-types --test src/lib/reader-question.test.ts"
   },
   "dependencies": {
