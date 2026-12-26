@@ -39,7 +39,7 @@ export default function SkillCanvas() {
     <section className="mt-10 rounded-3xl border border-line bg-accent-soft p-6 sm:p-9">
       <h2 className="font-display text-2xl text-ink">After the skill is specified</h2>
       <p className="mt-3 leading-relaxed text-muted">Integration, evaluation and lifecycle management matter, but they are separate from the initial skill design. Connect skills in the right order; validate against known and unseen cases, including missing documents; and define human review based on the impact of an incorrect output.</p>
-      <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3"><Link href="/playbooks#evaluate-first" className="font-semibold text-accent hover:underline">A small evaluation before a big rollout →</Link><Link href="/frozentruth#issue-004" className="font-semibold text-accent hover:underline">The Frozen Truth Issue 004 preview →</Link></div>
+      <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3"><Link href="/playbooks#evaluate-first" className="font-semibold text-accent hover:underline">A small evaluation before a big rollout →</Link><Link href="/frozentruth#issue-004" className="font-semibold text-accent hover:underline">Frozen Truth, Letter 004 →</Link></div>
     </section>
   </Container>;
 }

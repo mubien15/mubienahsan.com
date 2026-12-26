@@ -43,7 +43,7 @@ export function ReaderQuestion() {
   return <Reveal><section id="reader-questions" className="scroll-mt-24 rounded-3xl border border-line bg-surface p-7 sm:p-10">
     <Eyebrow tone="accent">From you to me</Eyebrow>
     <h2 className="font-display mt-3 text-3xl text-ink">What are you trying to solve with AI?</h2>
-    <p className="mt-3 max-w-2xl leading-relaxed text-muted">Tell me about a problem you&apos;re facing, a workflow you&apos;re trying to improve, or something about AI you&apos;d like to understand. Your question could inspire a future edition of Frozen Truth. Your note comes directly to me.</p>
+    <p className="mt-3 max-w-2xl leading-relaxed text-muted">Tell me about a problem you&apos;re facing, a workflow you&apos;re trying to improve, or something about AI you&apos;d like to understand. Your question could inspire a future Frozen Truth letter. Your note comes directly to me.</p>
     <ReaderQuestionForm />
     <div className="mt-6 border-t border-line pt-5"><h3 className="font-display text-xl text-ink">Building something interesting?</h3><p className="mt-2 text-sm leading-relaxed text-muted">I&apos;d also love to hear about your own AI experiments and the lessons you&apos;ve learned. Share your experience using the same form above.</p></div>
   </section></Reveal>;

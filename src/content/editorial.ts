@@ -3,7 +3,7 @@ import type { Tone } from "@/components/ui";
 export type TopicSlug = "understanding-ai" | "building-with-ai" | "trusting-ai" | "working-with-ai";
 export type Topic = { slug: TopicSlug; title: string; question: string; description: string; tone: Tone };
 export type Resource = { title: string; href: string; kind: string; description: string; topics: TopicSlug[] };
-export type Edition = { id: string; title: string; summary: string; subtitle?: string; meta: string; image: string; alt: string; width: number; height: number; href: string; topics: TopicSlug[]; companion: { title: string; href: string; description: string }; /** The complete text is public at `href`. Every other edition stays email only. */ open?: boolean };
+export type Edition = { id: string; title: string; summary: string; subtitle?: string; meta: string; image: string; alt: string; width: number; height: number; href: string; topics: TopicSlug[]; companion: { title: string; href: string; description: string }; /** The complete text is public at `href`. Every other letter stays email only. */ open?: boolean };
 
 export const TOPICS: Topic[] = [
   {
@@ -36,15 +36,15 @@ export const TOPICS: Topic[] = [
   }
 ];
 
-// Newest first. These are public previews; complete issues are delivered by email.
-// Issue 004 is the one open edition, so readers can try a full issue before subscribing.
+// Newest first. These are public previews; complete letters are delivered by email.
+// Letter 004 is the one open letter, so readers can try a full letter before subscribing.
 export const EDITIONS: Edition[] = [
   {
     "id": "issue-004",
     "title": "Building an AI agent is the easy part.",
     "subtitle": "Five lessons from turning messy problems into useful, verifiable AI workflows.",
-    "summary": "When I built Fable, I learned that shipping a product is easier than finding a problem worth solving. Building an AI governance agent taught me a different lesson: a technically impressive workflow is not necessarily reliable. In this edition, I share the process I use to decide what is worth building, break a complex workflow into reusable skills, separate fixed rules from AI reasoning, and make the results something a human can actually verify. Includes a six-part Skill Canvas and a walkthrough of a real assessment run.",
-    "meta": "Issue 004 · December 2026 · AI / Building / Work",
+    "summary": "When I built Fable, I learned that shipping a product is easier than finding a problem worth solving. Building an AI governance agent taught me a different lesson: a technically impressive workflow is not necessarily reliable. In this letter, I share the process I use to decide what is worth building, break a complex workflow into reusable skills, separate fixed rules from AI reasoning, and make the results something a human can actually verify. Includes a six-part Skill Canvas and a walkthrough of a real assessment run.",
+    "meta": "Letter 004 · December 2026 · AI / Building / Work",
     "image": "/images/frozen-truth/issue-004.webp",
     "alt": "A warm amber network of structured paths beneath layers of blue ice, with a lone observer.",
     "width": 1672,
@@ -65,9 +65,9 @@ export const EDITIONS: Edition[] = [
   {
     "id": "issue-003",
     "title": "2027: A world struggling to keep up",
-    "summary": "The final months of 2026 offered a glimpse of a more connected, more vulnerable world. In this edition, I explore why businesses may deliberately disconnect to protect critical operations, why AI infrastructure could become a major target, how voice-first technology could change our relationship with screens, and how accelerating AI development may shift us from convenience to dependence. These are personal views grounded in developments already underway, not certainties about the future.",
+    "summary": "The final months of 2026 offered a glimpse of a more connected, more vulnerable world. In this letter, I explore why businesses may deliberately disconnect to protect critical operations, why AI infrastructure could become a major target, how voice-first technology could change our relationship with screens, and how accelerating AI development may shift us from convenience to dependence. These are personal views grounded in developments already underway, not certainties about the future.",
     "subtitle": "My view on the year ahead: what happens when technology accelerates faster than our ability to adapt?",
-    "meta": "Issue 003 · December 2026 · AI / Cybersecurity / Society",
+    "meta": "Letter 003 · December 2026 · AI / Cybersecurity / Society",
     "image": "/images/frozen-truth/issue-003.png",
     "alt": "A towering wave of ice rises above distant data-center lights on a frozen horizon.",
     "width": 1672,
@@ -87,9 +87,9 @@ export const EDITIONS: Edition[] = [
   {
     "id": "issue-002",
     "title": "The Singularity Won’t Announce Itself",
-    "summary": "The technological singularity is often imagined as a dramatic turning point. But what if it arrives gradually, through breakthroughs that become ordinary before we understand their consequences? Taking Sam Altman’s remarks about living through the singularity as a starting point, this edition explores how AI-assisted research could accelerate the development of AI itself, why human institutions operate on a different clock, and how the gap between technological capability and meaningful oversight could become a systemic risk. It distinguishes what is already happening from what remains hypothetical.",
+    "summary": "The technological singularity is often imagined as a dramatic turning point. But what if it arrives gradually, through breakthroughs that become ordinary before we understand their consequences? Taking Sam Altman’s remarks about living through the singularity as a starting point, this letter explores how AI-assisted research could accelerate the development of AI itself, why human institutions operate on a different clock, and how the gap between technological capability and meaningful oversight could become a systemic risk. It distinguishes what is already happening from what remains hypothetical.",
     "subtitle": "What happens when technological progress moves faster than humanity’s ability to comprehend it?",
-    "meta": "Issue 002 · December 2026 · AI / Society / Governance",
+    "meta": "Letter 002 · December 2026 · AI / Society / Governance",
     "image": "/images/frozen-truth/issue-002.svg",
     "alt": "A lone figure approaches a dark monolith with a narrow glowing edge in a vast frozen landscape.",
     "width": 1200,
@@ -108,8 +108,8 @@ export const EDITIONS: Edition[] = [
   {
     "id": "issue-001",
     "title": "When intelligence becomes cheaper, what becomes valuable?",
-    "summary": "As AI lowers the cost of producing answers, the economics of knowledge work could change fundamentally. This edition examines where economic value may move, why cheaper output is not necessarily more productive work, and what the growing importance of judgment, verification and trust could mean for careers and organizations.",
-    "meta": "Issue 001 · December 2026 · AI / Economics / Work",
+    "summary": "As AI lowers the cost of producing answers, the economics of knowledge work could change fundamentally. This letter examines where economic value may move, why cheaper output is not necessarily more productive work, and what the growing importance of judgment, verification and trust could mean for careers and organizations.",
+    "meta": "Letter 001 · December 2026 · AI / Economics / Work",
     "image": "/images/frozen-truth/issue-001.svg",
     "alt": "A single amber crystal stands out among countless blue crystalline shapes on a frozen landscape.",
     "width": 1200,

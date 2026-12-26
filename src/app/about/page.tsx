@@ -155,13 +155,13 @@ export default function AboutPage() {
               I started Frozen Truth to help people get better at working with AI.
               I share what I learn from building, practical frameworks you can
               apply, and research-backed perspectives on the future of work and society.
-              Complete editions are free, by email.
+              Complete letters are free, by email.
             </p>
             <div className="mt-6 rounded-2xl border border-blue-200/60 bg-[#edf4fc] p-4 text-ink sm:p-5">
               <SubscribeForm source="frozen-truth" submitLabel="Subscribe free" />
               <p className="mt-3 text-xs leading-relaxed text-muted">Free to read. Confirm by email. Unsubscribe anytime. <Link href="/legal#mail" className="underline underline-offset-2">Privacy</Link></p>
             </div>
-            <Link href="/frozentruth#archive" className="mt-4 text-sm font-semibold text-blue-200 hover:underline">Explore edition previews →</Link>
+            <Link href="/frozentruth#archive" className="mt-4 text-sm font-semibold text-blue-200 hover:underline">Explore letter previews →</Link>
             <div className="mt-auto pt-7">
               <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-t border-blue-300/25 pt-5 text-sm text-blue-100">
                 <span>Prefer a direct conversation?</span>

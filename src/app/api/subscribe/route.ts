@@ -33,7 +33,7 @@ function confirmationEmail(confirmUrl: string, frozenTruth: boolean) {
   if (frozenTruth) return emailShell(
     `<p style="margin:0 0 12px;color:#2563c4;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;">One last step</p>
      <h1 style="margin:0 0 16px;font-size:25px;line-height:1.3;color:#10233f;">Confirm your subscription</h1>
-     <p style="margin:0 0 24px;font-size:16px;line-height:1.65;color:#475d78;">Thank you for your interest in Frozen Truth. Confirm your email to receive new editions of this independent publication on technology, economics, risk and society.</p>
+     <p style="margin:0 0 24px;font-size:16px;line-height:1.65;color:#475d78;">Thank you for your interest in Frozen Truth. Confirm your email to receive new letters from this independent publication on technology, economics, risk and society.</p>
      ${button(confirmUrl, "Confirm subscription")}
      <p style="margin:0 0 20px;font-size:13px;line-height:1.6;color:#475d78;">Free to read. Unsubscribe anytime. If you did not request this email, simply ignore it. This link expires in 48 hours.</p>
      <p style="margin:0;font-size:14px;line-height:1.6;color:#10233f;">— Mubien Ahsan</p>`,

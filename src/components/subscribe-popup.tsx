@@ -115,12 +115,12 @@ export function SubscribePopup() {
           </div>
           <div className="px-6 pb-6 pt-6 sm:p-8">
             <p className="font-display text-xl font-semibold leading-snug text-[#081a35] sm:text-2xl">Get better at working with AI.</p>
-            <p className="mt-3 text-sm leading-relaxed text-muted">Research-backed insights, lessons from real AI builds and practical frameworks you can use. Full editions are free, exclusively by email.</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">Research-backed insights, lessons from real AI builds and practical frameworks you can use. Full letters are free, by email.</p>
             <SubscribeForm source="frozen-truth" submitLabel="Subscribe free" className="mt-5" />
             <p className="mt-3 text-xs leading-relaxed text-muted">Free to subscribe. Confirm by email. Unsubscribe anytime. <Link href="/legal#mail" onClick={dismiss} className="underline">Privacy</Link></p>
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
               <button type="button" onClick={dismiss} className="text-sm font-medium text-muted underline underline-offset-4 hover:text-ink">Not now</button>
-              <Link href="/frozentruth#archive" onClick={dismiss} className="text-sm font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">See edition previews →</Link>
+              <Link href="/frozentruth#archive" onClick={dismiss} className="text-sm font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">See letter previews →</Link>
             </div>
           </div>
         </> : <>

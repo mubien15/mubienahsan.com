@@ -6,11 +6,11 @@ import { EDITIONS } from "../content/editorial.ts";
 
 const html = frozenTruthWelcomeHtml("https://mubienahsan.com", (href, label) => `<a href="${href}">${label}</a>`);
 
-test("welcome email links to the open issue", () => {
+test("welcome email links to the open letter", () => {
   assert.ok(html.includes(`href="https://mubienahsan.com${OPEN_ISSUE_PATH}"`));
 });
 
-test("the linked page exists and is the only open edition", () => {
+test("the linked page exists and is the only open letter", () => {
   assert.ok(existsSync(`src/app${OPEN_ISSUE_PATH}/page.tsx`));
   assert.deepEqual(EDITIONS.filter((e) => e.open).map((e) => [e.id, e.href]), [["issue-004", OPEN_ISSUE_PATH]]);
 });
