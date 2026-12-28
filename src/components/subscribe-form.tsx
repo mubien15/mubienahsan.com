@@ -33,6 +33,9 @@ export function writeFlag(key: string, value = "1") {
   }
 }
 
+/** The free guide, offered for download as soon as the form is sent. */
+const GUIDE_PATH = "/essays/the-first-build.pdf";
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 export function SubscribeForm({
@@ -53,6 +56,9 @@ export function SubscribeForm({
   const [email, setEmail] = useState("");
   const [state, setState] = useState<"idle" | "sending" | "done">("idle");
   const [error, setError] = useState("");
+  // Guide requests also join Frozen Truth unless the reader unticks this.
+  const isGuide = source !== "frozen-truth";
+  const [newsletter, setNewsletter] = useState(true);
 
   async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -76,14 +82,14 @@ export function SubscribeForm({
       const response = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: value, source, website: honeypot }),
+        body: JSON.stringify({ email: value, source, website: honeypot, ...(isGuide ? { newsletter } : {}) }),
       });
       const data = await response.json().catch(() => ({}));
       if (!response.ok || !data.success) {
         throw new Error(typeof data.error === "string" ? data.error : "");
       }
-      if (source !== "frozen-truth") writeFlag(SUBSCRIBED_KEY, value);
-      else window.dispatchEvent(new Event(FROZEN_TRUTH_REQUESTED_EVENT));
+      if (isGuide) writeFlag(SUBSCRIBED_KEY, value);
+      if (!isGuide || newsletter) window.dispatchEvent(new Event(FROZEN_TRUTH_REQUESTED_EVENT));
       setState("done");
       onSuccess?.();
     } catch (err) {
@@ -96,7 +102,7 @@ export function SubscribeForm({
 
   if (state === "done") {
     return (
-      <p
+      <div
         role="status"
         className={cn(
           "rounded-2xl border border-mint/30 bg-mint-soft/60 px-5 py-4 leading-relaxed text-ink",
@@ -106,9 +112,13 @@ export function SubscribeForm({
         {source === "frozen-truth" ? (
           <><span className="font-medium">Check your inbox.</span> Click the confirmation link to subscribe to Frozen Truth. If the email does not arrive, check your spam folder.</>
         ) : (
-          <><span className="font-medium">Check your inbox.</span> Click the confirmation link and The First Build is yours. It should land within a minute — <span className="font-medium">if it isn&apos;t there, check your spam folder</span>.</>
+          <>
+            <p><span className="font-medium">The First Build is yours.</span> I&apos;m emailing you a copy too. If it doesn&apos;t arrive, check your spam folder.</p>
+            <a href={GUIDE_PATH} target="_blank" rel="noopener noreferrer" className="mt-3 inline-flex rounded-full bg-orange px-5 py-2.5 text-sm font-semibold text-white">Download the guide</a>
+            {newsletter ? <p className="mt-3 text-sm">You&apos;re also on the list for Frozen Truth. Every letter has an unsubscribe link.</p> : null}
+          </>
         )}
-      </p>
+      </div>
     );
   }
 
@@ -151,6 +161,19 @@ export function SubscribeForm({
           {state === "sending" ? "Sending…" : submitLabel}
         </button>
       </div>
+
+      {isGuide ? (
+        <label className="mt-3 flex cursor-pointer items-start gap-2.5 text-sm leading-relaxed text-ink/80">
+          <input
+            type="checkbox"
+            name="newsletter"
+            checked={newsletter}
+            onChange={(e) => setNewsletter(e.target.checked)}
+            className="mt-1 h-4 w-4 shrink-0 accent-orange"
+          />
+          <span>Also send me Frozen Truth, Mubien&apos;s free newsletter. Untick this if you only want the guide.</span>
+        </label>
+      ) : null}
 
       {error ? (
         <p id={`error-${id}`} role="alert" className="mt-2.5 text-sm text-accent-strong">

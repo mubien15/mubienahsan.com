@@ -1,18 +1,20 @@
 import { NextResponse } from "next/server";
 import { createToken } from "@/lib/confirm-token";
 import { button, emailShell, sendEmail } from "@/lib/brevo";
+import { alreadyOnList, notifyOwner, saveContact, sendGuide } from "@/lib/signup";
 
 /*
-  Newsletter signup, step one of two.
+  Two kinds of signup arrive here.
 
+  Frozen Truth forms, step one of two:
     visitor submits  ->  here: send a confirmation email carrying a signed link
                      ->  /api/confirm: verify it, add to the list, redirect
 
-  Nothing is stored until they click. That click is the express consent CASL
-  expects, and it keeps the guide away from typo'd and hostile addresses.
+  Guide forms, one step: the visitor gets The First Build at once, on the page
+  and by email. They also join Frozen Truth unless they untick the box.
 
-  This deliberately does NOT use Brevo's double opt-in endpoint, which requires
-  a template registered as a DOI template. We send the confirmation ourselves
+  The confirmation deliberately does NOT use Brevo's double opt-in endpoint,
+  which requires a template registered as a DOI template. We send it ourselves
   through the plain transactional endpoint and own the whole flow.
 
   Environment (Vercel -> Settings -> Environment Variables):
@@ -29,8 +31,8 @@ const ok = () => NextResponse.json({ success: true });
 const fail = (error: string, status: number) =>
   NextResponse.json({ success: false, error }, { status });
 
-function confirmationEmail(confirmUrl: string, frozenTruth: boolean) {
-  if (frozenTruth) return emailShell(
+function confirmationEmail(confirmUrl: string) {
+  return emailShell(
     `<p style="margin:0 0 12px;color:#2563c4;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;">One last step</p>
      <h1 style="margin:0 0 16px;font-size:25px;line-height:1.3;color:#10233f;">Confirm your subscription</h1>
      <p style="margin:0 0 24px;font-size:16px;line-height:1.65;color:#475d78;">Thank you for your interest in Frozen Truth. Confirm your email to receive new letters from this independent publication on technology, economics, risk and society.</p>
@@ -38,20 +40,6 @@ function confirmationEmail(confirmUrl: string, frozenTruth: boolean) {
      <p style="margin:0 0 20px;font-size:13px;line-height:1.6;color:#475d78;">Free to read. Unsubscribe anytime. If you did not request this email, simply ignore it. This link expires in 48 hours.</p>
      <p style="margin:0;font-size:14px;line-height:1.6;color:#10233f;">— Mubien Ahsan</p>`,
     { unsubscribe: false, publication: "frozen-truth" }
-  );
-  // No unsubscribe footer: nobody is subscribed yet, and this is the message
-  // asking whether they want to be.
-  return emailShell(
-    `<h1 style="margin:0 0 16px;font-size:24px;line-height:1.3;color:#10233f;">One click and it&rsquo;s yours</h1>
-     <p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#475d78;">
-       Thanks for asking for <strong style="color:#10233f;">The First Build</strong>. Confirm your email and I&rsquo;ll send it straight over.
-     </p>
-     ${button(confirmUrl, "Confirm my email")}
-     <p style="margin:0 0 8px;font-size:14px;line-height:1.6;color:#475d78;">
-       If you didn&rsquo;t request this, just ignore it — nothing happens without that click, and this link expires in 48 hours.
-     </p>
-     <p style="margin:20px 0 0;font-size:14px;color:#475d78;">— Mubien</p>`,
-    { unsubscribe: false }
   );
 }
 
@@ -79,16 +67,32 @@ export async function POST(request: Request) {
     return fail("Signup is temporarily unavailable.", 500);
   }
 
-  const newsletterList = process.env.BREVO_FROZEN_TRUTH_LIST_ID;
-  if (frozenTruth && (!newsletterList || !Number.isInteger(Number(newsletterList)) || Number(newsletterList) <= 0 || Number(newsletterList) === Number(process.env.BREVO_LIST_ID))) return fail("Frozen Truth email signup is not available yet. Please check back soon.", 503);
+  const listId = Number(process.env.BREVO_LIST_ID);
+  const newsletterList = Number(process.env.BREVO_FROZEN_TRUTH_LIST_ID);
+  const newsletterReady = Number.isInteger(newsletterList) && newsletterList > 0 && newsletterList !== listId;
+
+  if (!frozenTruth) {
+    // Only an explicit tick counts, so an old cached form never adds anyone.
+    const newsletter = payload.newsletter === true && newsletterReady;
+    const onList = newsletter ? await alreadyOnList(email, newsletterList, apiKey) : null;
+    const saved = await saveContact(email, newsletter ? [listId, newsletterList] : [listId], source, apiKey);
+    if (!saved) return fail("We could not sign you up. Please try again.", 502);
+    if (newsletter && onList === false) await notifyOwner(apiKey);
+    // The page offers the download too, so a failed email never fails the request.
+    const guide = await sendGuide(email, redirectBase, apiKey, newsletter);
+    if (!guide.ok) console.error("subscribe: guide email failed", guide.status, guide.detail);
+    return ok();
+  }
+
+  if (!newsletterReady) return fail("Frozen Truth email signup is not available yet. Please check back soon.", 503);
   const token = createToken(email, source, apiKey);
   const confirmUrl = `${new URL(redirectBase).origin}/api/confirm?token=${encodeURIComponent(token)}`;
 
   const sent = await sendEmail(
     {
       to: email,
-      subject: frozenTruth ? "Confirm your subscription — Frozen Truth" : "Confirm your email — The First Build",
-      html: confirmationEmail(confirmUrl, frozenTruth),
+      subject: "Confirm your subscription — Frozen Truth",
+      html: confirmationEmail(confirmUrl),
     },
     apiKey
   );

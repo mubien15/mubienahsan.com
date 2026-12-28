@@ -120,8 +120,9 @@ export default function Home() {
               <div>
                 <SubscribeForm source="home-band" />
                 <p className="mt-3 text-sm leading-relaxed text-ink/60">
-                  I&apos;ll send it straight to your inbox, plus new builds as I
-                  publish them. Free, always — unsubscribe anytime.
+                  You can download it right away, and I&apos;ll email you a copy.
+                  Unsubscribe from the newsletter anytime.{" "}
+                  <Link href="/legal#mail" className="underline underline-offset-2">Privacy</Link>
                 </p>
               </div>
             </div>

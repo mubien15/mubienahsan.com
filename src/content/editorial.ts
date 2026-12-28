@@ -37,7 +37,7 @@ export const TOPICS: Topic[] = [
 ];
 
 // Newest first. These are public previews; complete letters are delivered by email.
-// Letter 004 is the one open letter, so readers can try a full letter before subscribing.
+// No letter is open at the moment. Set `open` only when Mubien approves it.
 export const EDITIONS: Edition[] = [
   {
     "id": "issue-004",
@@ -50,7 +50,6 @@ export const EDITIONS: Edition[] = [
     "width": 1672,
     "height": 941,
     "href": "/frozentruth/building-an-ai-agent-is-the-easy-part",
-    "open": true,
     "topics": [
       "building-with-ai",
       "trusting-ai",

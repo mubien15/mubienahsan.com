@@ -129,9 +129,9 @@ export function SubscribePopup() {
             <h2 id="subscribe-popup-title" className="font-display mt-3 pr-6 text-3xl font-semibold">Take The First Build with you</h2>
           </div>
           <div className="p-6 sm:p-8">
-            <p className="text-sm leading-relaxed text-muted">A step-by-step guide to the AI morning brief I actually use — no code, buildable in an evening. Tell me where to send it and it&apos;s yours.</p>
+            <p className="text-sm leading-relaxed text-muted">A step-by-step guide to the AI morning brief I actually use — no code, buildable in an evening. Enter your email and it&apos;s yours right away.</p>
             <SubscribeForm source="popup" className="mt-5" onSuccess={() => writeFlag(DISMISSED_KEY)} />
-            <p className="mt-3 text-sm leading-relaxed text-muted">You&apos;ll also get new builds as I publish them. Free, always — unsubscribe anytime.</p>
+            <p className="mt-3 text-sm leading-relaxed text-muted">I&apos;ll email you a copy too. Unsubscribe from the newsletter anytime. <Link href="/legal#mail" onClick={dismiss} className="underline">Privacy</Link></p>
           </div>
         </>}
       </div>}
