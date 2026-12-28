@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Video check</title>
+<style>
+body{font:15px/1.4 -apple-system,system-ui,sans-serif;margin:16px;color:#14233b;background:#edf4fc}
+h1{font-size:22px;margin:0 0 8px}
+button{font:600 17px system-ui;background:#d4682f;color:#fff;border:0;border-radius:999px;padding:12px 24px;margin:8px 0}
+ol{list-style:none;padding:0;margin:8px 0}
+li{background:#fff;border-radius:10px;padding:7px 10px;margin:5px 0;overflow-wrap:anywhere}
+.ok{border-left:6px solid #1c8a4c}.bad{border-left:6px solid #c0322b}
+small{display:block;color:#4b5a70;font-size:12px}
+video{width:120px;height:56px;background:#000;display:block}
+</style>
+</head>
+<body>
+<h1>Video check</h1>
+<p id="status">Tap the button, wait until it says Done, then take a screenshot.</p>
+<button id="go">Start the check</button>
+<div id="stage"></div>
+<ol id="out"></ol>
+<script>
+const film = "/film/beneath-the-surface-480.mp4";
+const out = document.getElementById("out"), stage = document.getElementById("stage"), status = document.getElementById("status");
+function row(name, ok, detail) {
+  const li = document.createElement("li"), small = document.createElement("small");
+  li.className = ok ? "ok" : "bad";
+  li.textContent = (ok ? "OK: " : "FAILED: ") + name;
+  small.textContent = detail;
+  li.append(small);
+  out.append(li);
+}
+async function request() {
+  try {
+    const r = await fetch(film, { headers: { Range: "bytes=0-1" }, cache: "no-store" });
+    const body = await r.arrayBuffer();
+    row("1 file request", r.status === 206 && body.byteLength === 2,
+      [r.status, r.headers.get("content-type"), r.headers.get("content-range"), body.byteLength + " bytes"].join(" | "));
+  } catch (e) { row("1 file request", false, String(e)); }
+}
+// Resolves once the video has really moved, failed, or 9 seconds have passed.
+function play(name, src) {
+  return new Promise((resolve) => {
+    const v = document.createElement("video"), events = [], began = performance.now();
+    let rejected = "";
+    v.muted = true; v.playsInline = true; v.preload = "auto";
+    stage.replaceChildren(v);
+    for (const e of ["loadstart", "loadedmetadata", "canplay", "playing", "stalled", "error"])
+      v.addEventListener(e, () => events.push(e));
+    const timer = setInterval(() => {
+      const late = performance.now() - began > 9000, moved = v.currentTime > 0.5;
+      if (!moved && !v.error && !late) return;
+      clearInterval(timer);
+      row(name, moved, [moved ? "played" : v.error ? "error " + v.error.code + " " + v.error.message : "timed out",
+        "ready " + v.readyState, "net " + v.networkState, v.videoWidth + "x" + v.videoHeight, events.join(","), rejected].filter(Boolean).join(" | "));
+      v.pause(); v.removeAttribute("src"); v.load();
+      resolve();
+    }, 150);
+    v.src = src;
+    v.play().catch((e) => { rejected = e.name + ": " + e.message; });
+  });
+}
+async function whole() {
+  let url;
+  try {
+    const r = await fetch(film);
+    url = URL.createObjectURL(new Blob([await r.arrayBuffer()], { type: "video/mp4" }));
+  } catch (e) { row("8 film downloaded first", false, String(e)); return; }
+  await play("8 film downloaded first", url);
+  URL.revokeObjectURL(url);
+}
+document.getElementById("go").addEventListener("click", async (e) => {
+  e.target.remove();
+  status.textContent = "Checking, this takes up to a minute...";
+  await request();
+  await play("2 homepage film", film);
+  await play("3 older site video", "/projects/northbound-notes.mp4");
+  await play("4 short copy", "/film-check/a-same.mp4");
+  await play("5 short copy, no sound", "/film-check/b-silent.mp4");
+  await play("6 simpler encoding", "/film-check/c-simple.mp4");
+  await play("7 Apple streaming format", "/film-check/hls/index.m3u8");
+  await whole();
+  stage.replaceChildren();
+  status.textContent = "Done. Please take a screenshot of this page.";
+  const info = document.createElement("small");
+  info.textContent = navigator.userAgent;
+  out.after(info);
+});
+</script>
+</body>
+</html>
