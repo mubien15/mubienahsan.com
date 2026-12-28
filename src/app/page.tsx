@@ -6,6 +6,7 @@ import { Container } from "@/components/container";
 import { Eyebrow, CtaLink } from "@/components/ui";
 import { Reveal } from "@/components/motion";
 import { SubscribeForm } from "@/components/subscribe-form";
+import { BrandFilm } from "@/components/brand-film";
 import { TopicGrid, EditionArtwork, ResourceList, ReaderQuestion } from "@/components/editorial";
 import { EDITIONS, RESOURCES } from "@/content/editorial";
 
@@ -78,6 +79,9 @@ export default function Home() {
         </section>
       </Container>
 
+      <Container className="pt-5 sm:pt-8">
+        <section aria-label="Short film"><BrandFilm /></section>
+      </Container>
 
       <Container className="pt-10 sm:pt-14">
         <section aria-labelledby="latest-title">
