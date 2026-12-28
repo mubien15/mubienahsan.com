@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { verifyToken } from "@/lib/confirm-token";
-import { LIST_UNSUBSCRIBE_HEADERS, button, emailShell, sendEmail } from "@/lib/brevo";
+import { BREVO_CONTACTS_ENDPOINT, alreadyOnList, notifyOwner, sendGuide } from "@/lib/signup";
 
 /*
   Newsletter signup, step two: the link in the confirmation email lands here.
@@ -10,71 +10,7 @@ import { LIST_UNSUBSCRIBE_HEADERS, button, emailShell, sendEmail } from "@/lib/b
   created. Everything before this stored nothing.
 */
 
-const BREVO_CONTACTS_ENDPOINT = "https://api.brevo.com/v3/contacts";
-
 export const runtime = "nodejs";
-
-function welcomeEmail(guideUrl: string) {
-  return emailShell(
-    `<h1 style="margin:0 0 16px;font-size:24px;line-height:1.3;color:#10233f;">Here&rsquo;s The First Build</h1>
-     <p style="margin:0 0 20px;font-size:16px;line-height:1.6;color:#475d78;">
-       Thanks for confirming. Here is the guide — keep this email and you will always have it.
-     </p>
-     ${button(guideUrl, "Download the guide")}
-     <p style="margin:0 0 8px;font-size:15px;line-height:1.6;color:#475d78;">
-       It is the whole build: the actual instructions I use, every decision behind them, and the parts I got wrong. No code, and you can have it running by the end of an evening.
-     </p>
-     <p style="margin:16px 0 0;font-size:15px;line-height:1.6;color:#475d78;">
-       If you get stuck, reply to this email — it comes straight to me.
-     </p>
-     <p style="margin:20px 0 0;font-size:14px;color:#475d78;">— Mubien</p>`
-  );
-}
-
-// A membership check prevents ordinary repeated confirmation clicks from
-// generating another owner alert. If Brevo cannot answer the lookup, allow
-// the subscription to proceed and only notify for a newly created contact.
-async function alreadyOnList(email: string, listId: number, apiKey: string): Promise<boolean | null> {
-  try {
-    const response = await fetch(`${BREVO_CONTACTS_ENDPOINT}/${encodeURIComponent(email)}?identifierType=email_id`, {
-      headers: { accept: "application/json", "api-key": apiKey },
-      cache: "no-store",
-      signal: AbortSignal.timeout(5000),
-    });
-    if (response.status === 404) return false;
-    if (!response.ok) {
-      console.warn("frozen truth: membership lookup unavailable", response.status);
-      return null;
-    }
-    const contact = await response.json();
-    return Array.isArray(contact.listIds) ? contact.listIds.includes(listId) : null;
-  } catch {
-    console.warn("frozen truth: membership lookup failed");
-    return null;
-  }
-}
-
-async function notifyOwner(apiKey: string) {
-  const recipient = process.env.FROZEN_TRUTH_NOTIFICATION_EMAIL?.trim();
-  if (!recipient) {
-    console.warn("frozen truth: owner notification recipient not configured");
-    return;
-  }
-  const sent = await sendEmail({
-    to: recipient,
-    subject: "New Frozen Truth subscriber!",
-    html: emailShell(
-      `<p style="margin:0 0 12px;color:#2563c4;font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;">Subscriber alert</p>
-       <h1 style="margin:0 0 16px;font-size:25px;line-height:1.3;color:#10233f;">Your readership is growing.</h1>
-       <p style="margin:0 0 24px;font-size:16px;line-height:1.65;color:#475d78;">A reader has confirmed their subscription to Frozen Truth and has been added to your subscriber list.</p>
-       ${button("https://app.brevo.com/contact/list", "View subscribers in Brevo")}`,
-      { unsubscribe: false, publication: "frozen-truth" }
-    ),
-  }, apiKey);
-  // Notifications are best-effort; their failure must never fail a signup.
-  if (!sent.ok) console.error("frozen truth: owner notification failed", sent.status);
-  else console.info("frozen truth: owner notification sent");
-}
 
 function landing(base: string, status: string) {
   const url = new URL(base);
@@ -153,16 +89,7 @@ export async function GET(request: Request) {
       // Deliver the guide. The thank-you page promises this email, so a failure
       // here is worth logging loudly — but never worth failing the confirmation
       // over, since they are subscribed and the page offers the download too.
-      const guideUrl = new URL("/essays/the-first-build.pdf", redirectBase).toString();
-      const sent = await sendEmail(
-        {
-          to: result.email,
-          subject: "Here's The First Build",
-          html: welcomeEmail(guideUrl),
-          headers: LIST_UNSUBSCRIBE_HEADERS,
-        },
-        apiKey
-      );
+      const sent = await sendGuide(result.email, redirectBase, apiKey);
       if (!sent.ok) {
         console.error("confirm: welcome email failed", sent.status, sent.detail);
       }

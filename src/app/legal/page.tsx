@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata("/legal", {
     "How this site handles newsletter and purchase information, the terms for digital products, which privacy laws may apply, and the limits of the material published here.",
 });
 
-const UPDATED = "26 December 2026";
+const UPDATED = "28 December 2026";
 const EMAIL = "hello@mubienahsan.com";
 
 /** Small helper so every section on this page looks the same. */
@@ -164,8 +164,8 @@ export default function LegalPage() {
             . If you write to me, I will have whatever you send: your address,
             your name if you give it, and the content of your message. I use it
             to reply to you and for nothing else. Writing to me will never put
-            you on the newsletter — that only happens if you sign up and
-            confirm it yourself — and I will not pass your message on.
+            you on the newsletter — that only happens if you sign up on this
+            site yourself — and I will not pass your message on.
           </p>
           <p>
             Email is not a secure channel. Please do not send me anything
@@ -208,10 +208,17 @@ export default function LegalPage() {
 
         <Section id="mail" title="The newsletter">
           <p>
-            Frozen Truth by Mubien Ahsan is my newsletter. You join by entering
-            your address and clicking the confirmation link I email you. Until
-            you click that link nothing is stored, which is what Canada&apos;s
-            anti spam legislation means by express consent.
+            Frozen Truth by Mubien Ahsan is my newsletter. There are two ways to
+            join. On a newsletter form, you enter your address and click the
+            confirmation link I email you, and until you click it your address
+            is not added to any list.
+          </p>
+          <p>
+            When you ask for The First Build, my free guide, you can download it
+            right away and I email you a copy. The form also adds you to Frozen
+            Truth, unless you untick the box that says so. There is no
+            confirmation link in that case. Either way, I keep your address on
+            the list of people who asked for the guide.
           </p>
           <p>
             In December 2026 I also added people who had signed up for the
@@ -221,7 +228,7 @@ export default function LegalPage() {
           </p>
           <p>
             All I hold is your email address, which signup placement you used,
-            and the date you confirmed. No name, and nothing I have inferred
+            and the date you signed up. No name, and nothing I have inferred
             about you.
           </p>
           <p>
@@ -238,7 +245,7 @@ export default function LegalPage() {
             GDPR and they process it only on my instructions.
           </p>
           <p>
-            Every newsletter email after confirmation carries a working
+            Every newsletter email carries a working
             unsubscribe link, and unsubscribing is immediate. If you would
             rather be deleted outright than merely unsubscribed, email me and I
             will remove you. I will not import addresses from people who emailed

@@ -241,20 +241,20 @@ export default function LaunchReviewPage() {
             />
             <div className="relative grid gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
               <div>
-                <Eyebrow tone="accent">Newsletter</Eyebrow>
+                <Eyebrow tone="accent">Free guide</Eyebrow>
                 <h2 className="font-display mt-3 text-3xl text-ink">
-                  Follow the product and get The First Build.
+                  Get The First Build.
                 </h2>
                 <p className="mt-3 text-base leading-relaxed text-muted">
-                  I share occasional notes on AI Product Launch Review and the other things I am
-                  building. The download you receive is The First Build, my step-by-step guide to
-                  creating an AI morning brief.
+                  The First Build is my step-by-step guide to creating an AI morning brief. I share
+                  what I learn from this and my other builds in Frozen Truth, my free newsletter.
                 </p>
               </div>
               <div>
                 <SubscribeForm source="launch-review" submitLabel="Get The First Build" />
                 <p className="mt-3 text-xs leading-relaxed text-muted">
-                  Free, occasional, and written by me. Unsubscribe whenever you want.
+                  You can download the guide right away, and I&apos;ll email you a copy. Unsubscribe
+                  from the newsletter whenever you want.
                 </p>
               </div>
             </div>

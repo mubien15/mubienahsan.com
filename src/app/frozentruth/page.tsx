@@ -43,7 +43,7 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
       </section>
       <section id="archive" className="mt-12 scroll-mt-24">
         <h2 className="font-display text-3xl font-semibold text-ink">Latest letters</h2>
-        <p className="mt-3 max-w-2xl leading-relaxed text-muted">Explore the editorial archive, newest first. Letter 004 is open to everyone. The other complete letters are for email subscribers.</p>
+        <p className="mt-3 max-w-2xl leading-relaxed text-muted">Explore the editorial archive, newest first. Complete letters are for email subscribers.</p>
         <div className="mt-6 grid gap-5">
           {EDITIONS.map(edition => <article key={edition.id} id={edition.id} className="scroll-mt-24 rounded-3xl border border-line bg-surface p-6 sm:p-10 grid gap-6 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:items-start">
             <EditionArtwork edition={edition} />
@@ -54,7 +54,7 @@ export default async function FrozenTruth({ searchParams }: { searchParams: Prom
               <p className="mt-4 max-w-2xl leading-relaxed text-muted">{edition.summary}</p>
               <div className="mt-5 flex flex-wrap gap-2">{TOPICS.filter(topic => edition.topics.includes(topic.slug)).map(topic => <Link key={topic.slug} href={topicHref(topic.slug)}><Pill tone={topic.tone}>{topic.title}</Pill></Link>)}</div>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 border-t border-line pt-5">
-                {(edition.open || edition.id === "issue-001") && <Link href={edition.href} className="text-sm font-semibold text-accent hover:underline">{edition.open ? "Read the full letter →" : "Read the preview →"}</Link>}
+                {(edition.open || edition.id === "issue-001" || edition.id === "issue-004") && <Link href={edition.href} className="text-sm font-semibold text-accent hover:underline">{edition.open ? "Read the full letter →" : "Read the preview →"}</Link>}
                 <Link href="#subscribe" className="text-sm font-semibold text-ink underline decoration-orange decoration-2 underline-offset-4">Subscribe free →</Link>
                 <span className="text-xs text-muted">{edition.open ? "Open to everyone" : "Full letter reserved for subscribers"}</span>
               </div>
