@@ -69,7 +69,7 @@ export function SubscribePopup() {
       if (document.activeElement?.matches("input,textarea,select,[contenteditable=true]")) return;
       returnFocus.current = document.activeElement as HTMLElement | null;
       setMode("newsletter");
-    }, 5000);
+    }, 10000);
     return () => window.clearTimeout(timer);
   }, [pathname]);
 
