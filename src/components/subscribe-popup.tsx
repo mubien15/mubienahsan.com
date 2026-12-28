@@ -15,6 +15,8 @@ import {
 /** Existing footer invitation still opens the separate free-guide form. */
 export const OPEN_SUBSCRIBE_EVENT = "mah:open-subscribe";
 type Mode = "newsletter" | "guide";
+/** Time on the site, across pages, before the newsletter invitation opens. */
+const INVITATION_DELAY_MS = 10_000;
 
 function skipAutomatic(pathname: string) {
   return /^\/(?:api|admin|thank-you|checkout|legal)(?:\/|$)/.test(pathname) ||
@@ -28,6 +30,7 @@ export function SubscribePopup() {
   const returnFocus = useRef<HTMLElement | null>(null);
   const offered = useRef(false);
   const requested = useRef(false);
+  const visitStart = useRef<number | null>(null);
   const pathname = usePathname();
 
   const dismiss = useCallback(() => {
@@ -54,6 +57,8 @@ export function SubscribePopup() {
   }, []);
 
   useEffect(() => {
+    // The layout keeps this mounted, so navigating doesn't restart the wait.
+    visitStart.current ??= performance.now();
     const url = new URL(window.location.href);
     if (pathname === "/frozentruth" && url.searchParams.get("status") === "confirmed") {
       writeFlag(FROZEN_TRUTH_CONFIRMED_KEY);
@@ -69,7 +74,7 @@ export function SubscribePopup() {
       if (document.activeElement?.matches("input,textarea,select,[contenteditable=true]")) return;
       returnFocus.current = document.activeElement as HTMLElement | null;
       setMode("newsletter");
-    }, 10000);
+    }, Math.max(0, visitStart.current + INVITATION_DELAY_MS - performance.now()));
     return () => window.clearTimeout(timer);
   }, [pathname]);
 
