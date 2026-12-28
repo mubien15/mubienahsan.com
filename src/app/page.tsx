@@ -79,8 +79,11 @@ export default function Home() {
         </section>
       </Container>
 
-      <Container className="pt-5 sm:pt-8">
-        <section aria-label="Short film"><BrandFilm /></section>
+      <Container className="pt-10 sm:pt-14">
+        <section aria-labelledby="mission-title">
+          <div className="mb-5"><Eyebrow tone="accent">My mission</Eyebrow><h2 id="mission-title" className="font-display mt-2 text-balance text-3xl tracking-tight text-ink sm:text-4xl">Bringing calm to the noisiest topic of our time</h2><p className="mt-2 text-balance text-muted">The story behind why I build, research and write about AI.</p></div>
+          <BrandFilm />
+        </section>
       </Container>
 
       <Container className="pt-10 sm:pt-14">
