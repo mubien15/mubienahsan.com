@@ -80,7 +80,7 @@ export function SiteFooter() {
       <Container className="border-t border-line/60 py-6">
         <div className="flex flex-col gap-2 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
-            {`© ${year} Mubien. Built in public with Next.js & Claude Code.`}
+            {`© ${year} Mubien.`}
           </p>
           <Link href="/legal" className="hover:text-accent">
             Privacy Policy &amp; Disclaimer
