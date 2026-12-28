@@ -3,13 +3,29 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 
+const seconds = (time: string) =>
+  time.split(":").reduce((total, part) => total * 60 + Number(part), 0);
+
+/** Adds our own simple caption file (time line, then text) as a text track. */
+async function addCaptions(el: HTMLVideoElement) {
+  const response = await fetch("/film/beneath-the-surface.en.vtt");
+  if (!response.ok) return;
+  const file = await response.text();
+  const track = el.addTextTrack("captions", "English", "en");
+  track.mode = "disabled"; // Off until the viewer turns captions on.
+  for (const block of file.split(/\r?\n\r?\n/)) {
+    const cue = block.trim().match(/^([\d:.]+) --> ([\d:.]+)\r?\n([\s\S]+)$/);
+    if (cue) track.addCue(new VTTCue(seconds(cue[1]), seconds(cue[2]), cue[3]));
+  }
+}
+
 /**
  * The brand film on the homepage. Only the poster loads with the page: the
  * video itself is fetched when someone presses play, so it never slows the
  * first visit. Phones get the smaller file.
  *
- * The file is attached on the press rather than deferred with preload="none":
- * with that, Safari on iPhone can drop the play request and sit at 00:00.
+ * Do not add a <track> element: on iOS 27 it stops Safari from loading the
+ * video at all. The captions are added by script once the film is playing.
  */
 export function BrandFilm() {
   const video = useRef<HTMLVideoElement>(null);
@@ -21,6 +37,9 @@ export function BrandFilm() {
     const phone = window.matchMedia("(max-width: 640px)").matches;
     el.poster = "/film/beneath-the-surface-poster.jpg";
     el.src = `/film/beneath-the-surface-${phone ? "480" : "720"}.mp4`;
+    el.addEventListener("playing", () => {
+      addCaptions(el).catch(() => { /* The film plays on without captions. */ });
+    }, { once: true });
     // Must stay inside the press itself, or browsers block playback with sound.
     el.play().catch(() => {
       // The native controls are showing by now, so they can press play there.
@@ -40,9 +59,7 @@ export function BrandFilm() {
         preload="auto"
         aria-label="Beneath the Surface, a short film by Mubien Ahsan"
         className="absolute inset-0 h-full w-full"
-      >
-        <track kind="captions" src="/film/beneath-the-surface.en.vtt" srcLang="en" label="English" />
-      </video>
+      />
       {!started && (
         <button
           type="button"
