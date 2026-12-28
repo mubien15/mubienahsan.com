@@ -167,6 +167,7 @@ export default function AboutPage() {
                 <span>Prefer a direct conversation?</span>
                 <a href="mailto:hello@mubienahsan.com" className="font-semibold text-blue-200 underline underline-offset-4">Email me</a>
                 <a href={SOCIAL_LINKS.linkedin} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-200 underline underline-offset-4">Connect on LinkedIn</a>
+                <a href={SOCIAL_LINKS.github} target="_blank" rel="noopener noreferrer" className="font-semibold text-blue-200 underline underline-offset-4">See my work on GitHub</a>
               </div>
             </div>
           </div>

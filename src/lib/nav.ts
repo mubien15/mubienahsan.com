@@ -22,6 +22,7 @@ export const SECONDARY_LINKS = [
 
 export const SOCIAL_LINKS = {
   linkedin: "https://www.linkedin.com/in/mubienahsan",
+  github: "https://github.com/mubien15",
   instagram: "https://www.instagram.com/_mubien_",
   fable: "https://scenariolab.quest",
 };
