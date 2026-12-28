@@ -7,6 +7,9 @@ import { useRef, useState } from "react";
  * The brand film on the homepage. Only the poster loads with the page: the
  * video itself is fetched when someone presses play, so it never slows the
  * first visit. Phones get the smaller file.
+ *
+ * The file is attached on the press rather than deferred with preload="none":
+ * with that, Safari on iPhone can drop the play request and sit at 00:00.
  */
 export function BrandFilm() {
   const video = useRef<HTMLVideoElement>(null);
@@ -15,12 +18,16 @@ export function BrandFilm() {
   function play() {
     const el = video.current;
     if (!el) return;
-    setStarted(true);
-    // Move focus with the reader: the button they pressed is about to go.
-    el.focus();
+    const phone = window.matchMedia("(max-width: 640px)").matches;
+    el.poster = "/film/beneath-the-surface-poster.jpg";
+    el.src = `/film/beneath-the-surface-${phone ? "480" : "720"}.mp4`;
+    // Must stay inside the press itself, or browsers block playback with sound.
     el.play().catch(() => {
       // The native controls are showing by now, so they can press play there.
     });
+    setStarted(true);
+    // Move focus with the reader: the button they pressed is about to go.
+    el.focus();
   }
 
   return (
@@ -30,12 +37,10 @@ export function BrandFilm() {
         controls={started}
         tabIndex={started ? 0 : -1}
         playsInline
-        preload="none"
+        preload="auto"
         aria-label="Beneath the Surface, a short film by Mubien Ahsan"
         className="absolute inset-0 h-full w-full"
       >
-        <source src="/film/beneath-the-surface-480.mp4" type="video/mp4" media="(max-width: 640px)" />
-        <source src="/film/beneath-the-surface-720.mp4" type="video/mp4" />
         <track kind="captions" src="/film/beneath-the-surface.en.vtt" srcLang="en" label="English" />
       </video>
       {!started && (
