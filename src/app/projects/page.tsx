@@ -7,6 +7,7 @@ import { Reveal, HoverLift } from "@/components/motion";
 import { BrowserFrame } from "@/components/browser-frame";
 import { PhoneShowcase } from "@/components/phone-frame";
 import { cn } from "@/lib/cn";
+import { SOCIAL_LINKS } from "@/lib/nav";
 import { PROJECTS } from "@/content/projects";
 import type { Tone } from "@/components/ui";
 
@@ -44,6 +45,18 @@ export default function ProjectsPage() {
         needed before trusting the result. The case studies show the decisions,
         limitations, and next tests behind the strongest work.
       </PageIntro>
+
+      <p className="mt-5 leading-relaxed text-ink">
+        Want to go deeper?{" "}
+        <a
+          href={SOCIAL_LINKS.github}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="font-semibold text-accent underline decoration-accent/30 underline-offset-4 hover:decoration-accent"
+        >
+          See my AI skills and code on GitHub ↗
+        </a>
+      </p>
 
       <nav aria-label="Builds and experiments" className="mt-5 flex flex-wrap gap-3">
         <Link href="#products" className="rounded-full bg-accent-soft px-4 py-2 text-sm font-semibold text-accent-strong">Products &amp; tools</Link>

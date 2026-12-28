@@ -58,6 +58,14 @@ export function SiteFooter() {
               LinkedIn
             </a>
             <a
+              href={SOCIAL_LINKS.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-ink/80 hover:text-accent"
+            >
+              GitHub
+            </a>
+            <a
               href={SOCIAL_LINKS.instagram}
               target="_blank"
               rel="noopener noreferrer"
