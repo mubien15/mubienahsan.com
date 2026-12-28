@@ -171,7 +171,7 @@ export function SubscribeForm({
             onChange={(e) => setNewsletter(e.target.checked)}
             className="mt-1 h-4 w-4 shrink-0 accent-orange"
           />
-          <span>Also send me Frozen Truth, Mubien&apos;s free newsletter. Untick this if you only want the guide.</span>
+          <span>Also send me Frozen Truth, my free newsletter. Untick this if you only want the guide.</span>
         </label>
       ) : null}
 
