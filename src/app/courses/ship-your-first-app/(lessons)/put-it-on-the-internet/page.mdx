@@ -53,7 +53,7 @@ Then it uploads, builds, and prints a URL.
 Open it. That is your app, on the internet, reachable by anyone. That first load is a good moment and I would not rush past it.
 
 <Callout type="note" title="Preview versus production">
-  The CLI creates a preview by default. Preview does not automatically mean private: check Deployment Protection before putting sensitive content there. Use `--prod` to deploy to your production domain. Deployment URLs and rollback options depend on retention and project settings.
+  The first deployment of a new project is always production, so it goes live right away. After that, the CLI creates a preview by default. Preview does not automatically mean private: check Deployment Protection before putting sensitive content there. Use `--prod` to deploy to your production domain. Deployment URLs and rollback options depend on retention and project settings.
 </Callout>
 
 <Terminal command="npx vercel --prod" />
