@@ -12,7 +12,7 @@ export function AgentTeamDiagram() {
   return (
     <figure className="!my-8 rounded-3xl border border-line bg-surface p-5 sm:p-8">
       <div className="mx-auto w-fit rounded-2xl bg-accent px-6 py-3 text-center text-white">
-        <p className="font-display text-lg leading-tight">Chief of staff</p>
+        <p className="font-display text-lg leading-tight">Chief of Staff</p>
         <p className="text-sm">Coordinator</p>
       </div>
       <div aria-hidden className="mx-auto h-6 w-px bg-accent/40" />
