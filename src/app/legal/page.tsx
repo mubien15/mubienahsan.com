@@ -12,7 +12,7 @@ export const metadata: Metadata = pageMetadata("/legal", {
     "How this site handles newsletter and purchase information, the terms for digital products, which privacy laws may apply, and the limits of the material published here.",
 });
 
-const UPDATED = "28 December 2026";
+const UPDATED = "29 December 2026";
 const EMAIL = "hello@mubienahsan.com";
 
 /** Small helper so every section on this page looks the same. */
@@ -117,7 +117,7 @@ export default function LegalPage() {
           <ul className="my-4 list-disc space-y-2 pl-6 marker:text-accent">
             <li>Aggregate website traffic, including page views, estimated unique visitors, referrers, approximate location, device and browser information</li>
             <li>Vercel Web Analytics does not use tracking cookies; its visitor session identifier is discarded after 24 hours. The analytics integration excludes private and transaction routes and strips query strings and fragments from tracked page URLs.</li>
-            <li>Local browser storage may remember signup-related preferences and whether this browser has confirmed a newsletter subscription. It is not used to identify readers in analytics.</li>
+            <li>Local browser storage may remember signup-related preferences and whether this browser has confirmed a newsletter subscription. If you ask for the guide, your browser also remembers the email address you entered. None of this is used to identify readers in analytics.</li>
             <li>Newsletter signup, reader questions, AI workshop enquiries and purchases are handled separately as described below. I do not send form email addresses or purchase details as analytics events.</li>
             <li>No advertising and no sale of personal information.</li>
           </ul>
@@ -164,8 +164,7 @@ export default function LegalPage() {
             . If you write to me, I will have whatever you send: your address,
             your name if you give it, and the content of your message. I use it
             to reply to you and for nothing else. Writing to me will never put
-            you on the newsletter — that only happens if you sign up on this
-            site yourself — and I will not pass your message on.
+            you on the newsletter, and I will not pass your message on.
           </p>
           <p>
             Email is not a secure channel. Please do not send me anything
@@ -227,9 +226,10 @@ export default function LegalPage() {
             list.
           </p>
           <p>
-            All I hold is your email address, which signup placement you used,
-            and the date you signed up. No name, and nothing I have inferred
-            about you.
+            I hold your email address, which signup placement you used and the
+            date you signed up. Brevo also records when letters are opened and
+            links are clicked, which I use to see how many people read each
+            letter. I hold no name, and nothing I have inferred about you.
           </p>
           <p>
             The list runs on{" "}
@@ -273,8 +273,9 @@ export default function LegalPage() {
               privacy policy
             </a>
             . After successful payment, Stripe confirms the purchase to this site and I use the
-            checkout email only to send a signed, time-limited download link. No site account is
-            created and the payment does not add you to the newsletter.
+            checkout email only to send a signed, time-limited download link. Brevo delivers that
+            email for me, so it receives your address too. No site account is created and the payment
+            does not add you to the newsletter.
           </p>
           <p>
             Digital access is provided by email shortly after payment, so purchases are generally
@@ -284,9 +285,9 @@ export default function LegalPage() {
             excluded under applicable law.
           </p>
           <p>
-            The included single-purchaser licence allows your own work and internal work within one
-            organisation. It does not permit public sharing, resale, sublicensing, or distribution of
-            the reusable source files. The complete licence is included with the download.
+            The included single-purchaser licence allows your own work, including work for your
+            clients, and internal work within one organisation. It does not permit public sharing,
+            resale, sublicensing, or distribution of the reusable source files. The complete licence is included with the download.
           </p>
         </Section>
 
@@ -347,8 +348,7 @@ export default function LegalPage() {
         <Section id="children" title="Children">
           <p>
             This site is written for adults and is not directed at children. I
-            do not knowingly collect information about anyone, which includes
-            children.
+            do not knowingly collect information about children.
           </p>
         </Section>
 
