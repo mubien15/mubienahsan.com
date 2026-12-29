@@ -27,13 +27,14 @@ const LEFT_BAR: Record<Tone, string> = {
 
 export default function ProjectsPage() {
   const orderedProjects = [
+    ...PROJECTS.filter((project) => project.slug === "agent-team"),
     ...PROJECTS.filter((project) => project.slug === "ai-launch-review"),
     ...PROJECTS.filter((project) => project.slug === "ai-governance-agent"),
     ...PROJECTS.filter((project) => project.slug === "fable"),
     ...PROJECTS.filter((project) => project.slug === "northbound-notes"),
     ...PROJECTS.filter(
       (project) =>
-        !["ai-launch-review", "ai-governance-agent", "fable", "northbound-notes"].includes(project.slug)
+        !["agent-team", "ai-launch-review", "ai-governance-agent", "fable", "northbound-notes"].includes(project.slug)
     ),
   ];
 

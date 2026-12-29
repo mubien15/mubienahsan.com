@@ -45,6 +45,21 @@ export type Project = {
  */
 export const PROJECTS: Project[] = [
   {
+    slug: "agent-team",
+    name: "Agent Team",
+    tone: "accent",
+    tagline: "A chief of staff and eleven AI agents that help run my website",
+    what: "Eleven AI agents in six small teams, coordinated by one Chief of staff. They research, draft, check and monitor for my website and my newsletter, Frozen Truth, and nothing goes out without my approval.",
+    why: "I wanted AI to help me with more than I could get through chat windows. I am interested in the architecture of AI and AI agents, so I set out to architect a whole team of them.",
+    stack: ["AI agents", "CLAUDE.md", "Skills", "MCP", "Evaluation"],
+    internalUrl: "/projects/agent-team",
+    liveLabel: "Read the build story",
+    image: "/projects/agent-team.png",
+    status: "Live",
+    lessons:
+      "It's very important to get the orchestration and the architecture right. Building is easy, evaluation is separate, and a check that reports a mistake can be wrong too.",
+  },
+  {
     slug: "ai-launch-review",
     name: "AI Product Launch Review",
     tone: "grape",

@@ -38,6 +38,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL, lastModified: lastUpdated, changeFrequency: "weekly", priority: 1 },
     { url: `${SITE_URL}/courses`, lastModified: lastUpdated, changeFrequency: "weekly", priority: 0.9 },
     { url: `${SITE_URL}/projects`, lastModified: lastUpdated, changeFrequency: "monthly", priority: 0.8 },
+    { url: `${SITE_URL}/projects/agent-team`, lastModified: new Date("2026-12-29"), changeFrequency: "yearly", priority: 0.8 },
     { url: `${SITE_URL}/launch-review`, lastModified: lastUpdated, changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/launch-review/execution-kit`, lastModified: lastUpdated, changeFrequency: "monthly", priority: 0.8 },
     { url: `${SITE_URL}/launch-review/example`, lastModified: lastUpdated, changeFrequency: "monthly", priority: 0.7 },
