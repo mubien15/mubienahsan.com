@@ -32,6 +32,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticPages: MetadataRoute.Sitemap = [
     { url: `${SITE_URL}/lab`, lastModified: new Date("2026-12-04"), changeFrequency: "monthly", priority: 0.9 },
     { url: `${SITE_URL}/frozentruth`, lastModified: new Date("2026-12-05"), changeFrequency: "weekly", priority: 0.9 },
+    { url: `${SITE_URL}/frozentruth/building-an-ai-agent-is-the-easy-part`, lastModified: new Date("2026-12-27"), changeFrequency: "yearly", priority: 0.8 },
     { url: `${SITE_URL}/frozentruth/when-intelligence-becomes-cheaper`, lastModified: new Date("2026-12-05"), changeFrequency: "yearly", priority: 0.8 },
     { url: `${SITE_URL}/ai-workshop`, lastModified: workshopUpdated, changeFrequency: "monthly", priority: 0.9 },
     { url: SITE_URL, lastModified: lastUpdated, changeFrequency: "weekly", priority: 1 },
