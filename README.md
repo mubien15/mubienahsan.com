@@ -6,8 +6,8 @@ product, governance, and human questions that follow.
 
 ## Featured work
 
-- **[Career Support](https://mubienahsan.com/careers)** — individual preparation for students
-  and recent graduates entering risk consulting or internal audit, with a free practice guide.
+- **[AI Workshop](https://mubienahsan.com/ai-workshop)** — a live, individual 90-minute workshop:
+  bring a real problem, understand the technology, and build a practical solution together.
 - **[AI Product Launch Review](https://mubienahsan.com/launch-review)** — a browser-based review
   that turns an AI product description into explicit risks, evidence gaps, launch conditions,
   and a decision path.
