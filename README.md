@@ -59,9 +59,10 @@ npm run build
 Environment variables are managed outside the repository. Copy the names required by the route
 you are working on into a local `.env.local`; never commit credentials.
 
-The career enquiry route uses the existing `BREVO_API_KEY` to deliver enquiries to
-`hello@mubienahsan.com`. It does not add contacts to a newsletter or send automatic
-messages to applicants. With no key or a delivery error, the form offers direct email.
+The AI Workshop enquiry route uses the existing `BREVO_API_KEY` to deliver enquiries to the
+address in `WORKSHOP_ENQUIRY_EMAIL`. It does not add contacts to a newsletter or send automatic
+messages to the people who enquire. If either value is missing or delivery fails, the form asks
+them to try again later.
 
 ## Reuse
 
