@@ -6,6 +6,9 @@ product, governance, and human questions that follow.
 
 ## Featured work
 
+- **[Agent Team](https://mubienahsan.com/projects/agent-team)** — eleven AI agents in six small
+  teams, coordinated by one Chief of staff, that help run this website and the Frozen Truth
+  newsletter. Nothing goes out without my approval.
 - **[AI Workshop](https://mubienahsan.com/ai-workshop)** — a live, individual 90-minute workshop:
   bring a real problem, understand the technology, and build a practical solution together.
 - **[AI Product Launch Review](https://mubienahsan.com/launch-review)** — a browser-based review
