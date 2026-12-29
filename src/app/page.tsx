@@ -121,6 +121,7 @@ export default function Home() {
                   is the whole thing: the actual instructions I use, every
                   decision behind them, and the parts I got wrong. No code, and
                   you can have it running by the end of an evening.
+                  You&apos;ll need a paid Claude plan to run it.
                 </p>
               </div>
 
@@ -142,7 +143,7 @@ export default function Home() {
         <section id="flagship-research" className="scroll-mt-24">
           <h2 className="font-display text-3xl tracking-tight text-ink sm:text-4xl">Explore deeper</h2><p className="mb-5 mt-2 text-muted">Research, interactive experiments and things I have built.</p>
           <ResourceList resources={RESOURCES.filter(resource => ["/agents", "/lab#career-scenario", "/launch-review", "/projects/fable"].includes(resource.href))} />
-          <div className="mt-5 flex flex-wrap gap-3"><CtaLink href="/research" variant="secondary">All research →</CtaLink><CtaLink href="/projects" variant="secondary">All builds →</CtaLink><CtaLink href="/courses" variant="secondary">Free courses →</CtaLink><CtaLink href="/ai-workshop" variant="secondary">AI workshops →</CtaLink><CtaLink href="/launch-review/execution-kit" variant="secondary">Launch review execution kit →</CtaLink></div>
+          <div className="mt-5 flex flex-wrap gap-3"><CtaLink href="/research" variant="secondary">All research →</CtaLink><CtaLink href="/projects" variant="secondary">All builds →</CtaLink><CtaLink href="/courses" variant="secondary">Free courses →</CtaLink><CtaLink href="/ai-workshop" variant="secondary">AI Workshop →</CtaLink><CtaLink href="/launch-review/execution-kit" variant="secondary">Launch review execution kit →</CtaLink></div>
         </section>
       </Container>
       <Container className="py-10 sm:py-14"><ReaderQuestion /></Container>
